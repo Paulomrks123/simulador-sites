@@ -346,6 +346,7 @@ export const VisualPlate: React.FC<VisualPlateProps> = ({
     >
       {showPhoto ? (
         <motion.div
+          data-cinematic-photo="true"
           className="relative w-full h-full"
           initial={
             shouldAnimateReveal
