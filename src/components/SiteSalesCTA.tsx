@@ -29,18 +29,18 @@ export const SiteSalesCTA: React.FC<SiteSalesCTAProps> = ({ onRequestWhatsApp })
         className="text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl"
         style={{ fontFamily: 'var(--font-display)' }}
       >
-        Gostou de algum desses modelos de site?
+        Gostou desse layout?
       </h2>
 
       <p className="mx-auto mt-7 max-w-3xl text-xl font-semibold leading-relaxed text-[#ff982c] sm:text-2xl lg:text-3xl">
-        😃 Tenha um site profissional exclusivo, feito para valorizar sua marca e apresentar seu negócio ao mundo, por apenas R$ 450,00.
+        <span aria-hidden="true">😃 </span>Clique no botão abaixo e solicite a personalização do seu site.
       </p>
 
-      <p className="mt-5 text-lg text-slate-200 sm:text-xl">
-        Sem mensalidades e sem custos extras.
+      <p aria-hidden="true" className="mt-5 text-lg text-slate-200 sm:text-xl">
+        &nbsp;
       </p>
-      <p className="mt-3 text-lg text-slate-200 sm:text-xl">
-        Seu negócio merece um site só dele!
+      <p aria-hidden="true" className="mt-3 text-lg text-slate-200 sm:text-xl">
+        &nbsp;
       </p>
 
       <div className="mt-5 text-3xl" aria-hidden="true">🚀</div>

@@ -937,7 +937,7 @@ export const FinalConversionSection: React.FC<{
         animate={{ textShadow: ['0 0 18px rgba(147,197,253,.08)', '0 0 34px rgba(147,197,253,.24)', '0 0 18px rgba(147,197,253,.08)'] }}
         transition={{ opacity: { duration: 0.8 }, y: { duration: 0.8 }, filter: { duration: 0.8 }, textShadow: { duration: 4.5, repeat: Infinity, ease: 'easeInOut' } }}
       >
-        Gostou desse catálogo?
+        Gostou desse layout?
       </motion.h2>
 
       <motion.p
@@ -948,7 +948,7 @@ export const FinalConversionSection: React.FC<{
         transition={{ delay: 0.12, duration: 0.7 }}
       >
         <span className="mr-2 inline-block" aria-hidden="true">😀</span>
-        Tenha um catálogo digital exclusivo, feito para valorizar sua marca, por apenas R$ 450,00.
+        Clique no botão abaixo e solicite a personalização do seu site.
       </motion.p>
 
       <motion.div
@@ -958,8 +958,8 @@ export const FinalConversionSection: React.FC<{
         viewport={{ once: true, amount: 0.4 }}
         transition={{ delay: 0.22, duration: 0.7 }}
       >
-        <p>Sem mensalidades e sem custos extras.</p>
-        <p>Seu negócio merece uma vitrine só dele!</p>
+        <p aria-hidden="true">&nbsp;</p>
+        <p aria-hidden="true">&nbsp;</p>
       </motion.div>
 
       <motion.span className="mb-8 text-4xl" aria-hidden="true" animate={{ y: [0, -9, 0], rotate: [0, -7, 0] }} transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}>🚀</motion.span>
