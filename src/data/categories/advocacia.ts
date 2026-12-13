@@ -173,7 +173,8 @@ const bundle: CategoryBundle = {
             title: 'Estudo técnico e pareceres',
             subtitle: 'Pesquisa jurisprudencial e elaboração contratual',
             visual: {
-              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1600&q=85',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1600&q=85',
               alt: 'Símbolo institucional de equilíbrio jurídico',
               accentHex: '#102A4C',
               secondaryHex: '#C5A059',
@@ -187,7 +188,8 @@ const bundle: CategoryBundle = {
             title: 'Mediação e resolução consensual',
             subtitle: 'Busca técnica por segurança jurídica nas tratativas',
             visual: {
-              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=85',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=85',
               alt: 'Arquitetura institucional em azul-marinho',
               accentHex: '#1E3A5F',
               secondaryHex: '#B6934C',
@@ -201,7 +203,8 @@ const bundle: CategoryBundle = {
             title: 'Consultoria digital',
             subtitle: 'Atendimento estruturado por videoconferência',
             visual: {
-              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1600&q=85',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1600&q=85',
               alt: 'Atendimento jurídico contemporâneo',
               accentHex: '#C9A45C',
               secondaryHex: '#1E293B',
@@ -438,7 +441,8 @@ const bundle: CategoryBundle = {
             title: 'Biblioteca e pesquisa',
             subtitle: 'Fundamentação doutrinária e atualização legislativa',
             visual: {
-              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1600&q=85',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1600&q=85',
               alt: 'Equilíbrio jurídico em marfim e dourado',
               accentHex: '#8A6B2B',
               secondaryHex: '#102A4C',
@@ -452,7 +456,8 @@ const bundle: CategoryBundle = {
             title: 'Núcleo corporativo',
             subtitle: 'Análise de contratos e operações societárias',
             visual: {
-              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=85',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=85',
               alt: 'Arquitetura corporativa em azul-marinho',
               accentHex: '#C9A45C',
               secondaryHex: '#1E293B',
@@ -466,7 +471,8 @@ const bundle: CategoryBundle = {
             title: 'Atendimento reservado',
             subtitle: 'Privacidade e escuta qualificada',
             visual: {
-              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1600&q=85',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1600&q=85',
               alt: 'Composição institucional minimalista',
               accentHex: '#102A4C',
               secondaryHex: '#C9A45C',
@@ -692,7 +698,8 @@ const bundle: CategoryBundle = {
             title: 'Equilíbrio técnico',
             subtitle: 'Análise imparcial e fundamentada',
             visual: {
-              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1600&q=85',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1600&q=85',
               alt: 'Símbolo jurídico limpo',
               accentHex: '#0F2342',
               secondaryHex: '#CBD5E1',
