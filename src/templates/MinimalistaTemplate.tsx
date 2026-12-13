@@ -494,7 +494,8 @@ export const MinimalistaTemplate: React.FC<SiteTemplateProps> = ({
         className="relative isolate overflow-hidden py-14 @3xl:py-20 px-4 @3xl:px-8 border-t text-center"
         style={{ backgroundColor: palette.surfaceBg, borderColor: palette.borderSubtle }}
       >
-        <CinematicReveal className="max-w-xl mx-auto space-y-4">
+        <CloudAtmosphere palette={palette} />
+        <CinematicReveal className="relative z-10 max-w-xl mx-auto space-y-4">
           <h2
             className="font-semibold tracking-tight"
             style={{
