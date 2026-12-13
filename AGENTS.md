@@ -35,3 +35,4 @@ use the editor.
 - Import photographs via src/assets/images/*.asset.json URLs; source-directory image strings do not survive publication.
 - Treat template enquiries and maps as explicitly illustrative simulations, not real submissions or geolocation; they showcase proposed sites.
 - Keep browser capability detection in effects and test-number overrides ephemeral; initial HTML must match hydration and test numbers must not become production settings.
+- Keep the official WhatsApp destination in src/config/krya.ts and hide session-override controls when overrides are disabled; visitors must not change the business contact.

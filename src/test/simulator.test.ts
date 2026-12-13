@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CATEGORY_REGISTRY } from '../data/categoryRegistry';
 import { personalizeBundle, replaceCompanyToken } from '../utils/personalize';
-import { buildWhatsAppMessage, buildWhatsAppUrl, saveSessionWhatsAppOverride, getActiveWhatsAppNumber } from '../config/krya';
+import { KRYA_CONFIG, buildWhatsAppMessage, buildWhatsAppUrl, saveSessionWhatsAppOverride, getActiveWhatsAppNumber } from '../config/krya';
 
 describe('Imported KRYA simulator rules', () => {
   it('provides ten categories with three distinct complete site styles each', async () => {
@@ -42,10 +42,16 @@ describe('Imported KRYA simulator rules', () => {
     expect(buildWhatsAppUrl('+55 (11) 99999-0000', message)).toBe(`https://wa.me/5511999990000?text=${encodeURIComponent(message)}`);
     expect(buildWhatsAppUrl('', message)).toBeNull();
   });
-  it('uses only a temporary override when no official number is configured', () => {
+  it('uses the official KRYA number for requests', () => {
+    expect(getActiveWhatsAppNumber()).toBe('5561993086986');
+    const message = buildWhatsAppMessage('Clínica Aurora', 'Fisioterapia', 'Modelo 2: Premium');
+    expect(buildWhatsAppUrl(getActiveWhatsAppNumber(), message)).toBe(`https://wa.me/5561993086986?text=${encodeURIComponent(message)}`);
+  });
+  it('does not replace or remove the official number with a temporary override', () => {
+    expect(KRYA_CONFIG.allowSessionOverride).toBe(false);
     saveSessionWhatsAppOverride('+55 11 99999-0000');
-    expect(getActiveWhatsAppNumber()).toBe('5511999990000');
+    expect(getActiveWhatsAppNumber()).toBe('5561993086986');
     saveSessionWhatsAppOverride('');
-    expect(getActiveWhatsAppNumber()).toBe('');
+    expect(getActiveWhatsAppNumber()).toBe('5561993086986');
   });
 });

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { X, MessageCircle, Copy, Check, ExternalLink, AlertCircle } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
+  KRYA_CONFIG,
   buildWhatsAppMessage,
   buildWhatsAppUrl,
   getActiveWhatsAppNumber,
@@ -113,13 +114,13 @@ export const WhatsAppActionModal: React.FC<WhatsAppActionModalProps> = ({
                     <p>
                       O atendimento direto ficará disponível quando a KRYA informar seu número oficial.
                     </p>
-                    <button
+                    {KRYA_CONFIG.allowSessionOverride && <button
                       type="button"
                       onClick={() => setShowTester((v) => !v)}
                       className="text-amber-200 underline underline-offset-2 font-medium"
                     >
                       {showTester ? 'Ocultar teste de número' : 'Informar número para testar agora'}
-                    </button>
+                    </button>}
                   </div>
                 </div>
               ) : (
@@ -128,17 +129,17 @@ export const WhatsAppActionModal: React.FC<WhatsAppActionModalProps> = ({
                     <p className="font-semibold text-emerald-200">WhatsApp configurado</p>
                     <p className="mt-0.5 font-mono text-emerald-100/80">+{activeNumber}</p>
                   </div>
-                  <button
+                  {KRYA_CONFIG.allowSessionOverride && <button
                     type="button"
                     onClick={handleClearNumber}
                     className="text-[11px] text-slate-300 hover:text-white underline underline-offset-2"
                   >
                     Remover número de teste
-                  </button>
+                  </button>}
                 </div>
               )}
 
-              {!whatsappUrl && showTester && (
+              {KRYA_CONFIG.allowSessionOverride && !whatsappUrl && showTester && (
                 <form onSubmit={handleSaveNumber} className="space-y-2.5 p-4 rounded-xl bg-[#070B14] border border-white/10">
                   <label className="block text-xs font-medium text-slate-300">
                     Número de WhatsApp para teste (somente dígitos com DDI e DDD)

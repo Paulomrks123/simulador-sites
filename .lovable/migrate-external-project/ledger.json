@@ -45,10 +45,10 @@
     },
     {
       "capability": "external providers",
-      "source": "WhatsApp outbound links, number empty",
+      "source": "WhatsApp outbound links, official number supplied",
       "outcome": "preserve",
-      "status": "pending",
-      "next_action": "User must supply official WhatsApp number"
+      "status": "verified",
+      "next_action": ""
     },
     {
       "capability": "public endpoints",

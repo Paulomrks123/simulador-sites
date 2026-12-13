@@ -12,8 +12,8 @@ export interface KryaConfig {
 export const KRYA_CONFIG: KryaConfig = {
   brandName: 'KRYA',
   platformName: 'KRYA Site Simulator',
-  whatsappNumber: '',
-  allowSessionOverride: true,
+  whatsappNumber: '5561993086986',
+  allowSessionOverride: false,
 };
 
 let temporaryWhatsAppNumber = '';
