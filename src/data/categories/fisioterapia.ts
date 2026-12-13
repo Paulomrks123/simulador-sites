@@ -191,7 +191,8 @@ const bundle: CategoryBundle = {
             title: 'Terapia manual e alívio de tensões',
             subtitle: 'Atendimento direcionado à mobilidade tecidual',
             visual: {
-              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=1600&q=85',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=1600&q=85',
               alt: 'Representação de terapia manual',
               accentHex: '#1E40AF',
               secondaryHex: '#93C5FD',
@@ -205,7 +206,8 @@ const bundle: CategoryBundle = {
             title: 'Reabilitação esportiva',
             subtitle: 'Progressão gradual de gestos e estabilidade',
             visual: {
-              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=1600&q=85',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=1600&q=85',
               alt: 'Representação de reabilitação esportiva',
               accentHex: '#0369A1',
               secondaryHex: '#7DD3FC',
@@ -448,7 +450,8 @@ const bundle: CategoryBundle = {
             title: 'Consultório de avaliação',
             subtitle: 'Privacidade para diagnóstico funcional detalhado',
             visual: {
-              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=1600&q=85',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=1600&q=85',
               alt: 'Consultório de avaliação fisioterapêutica',
               accentHex: '#60A5FA',
               secondaryHex: '#1E3A5F',
@@ -710,7 +713,8 @@ const bundle: CategoryBundle = {
             title: 'Zona de mobilidade',
             subtitle: 'Superfícies limpas para exercícios guiados',
             visual: {
-              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=1600&q=85',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=1600&q=85',
               alt: 'Zona de mobilidade minimalista',
               accentHex: '#0369A1',
               secondaryHex: '#BAE6FD',
