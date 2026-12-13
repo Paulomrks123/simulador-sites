@@ -15,7 +15,7 @@ import {
   Check,
   MessageCircle,
 } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { CATEGORY_REGISTRY } from '../data/categoryRegistry';
 import { CategoryId } from '../types/simulator';
 import {
@@ -70,6 +70,7 @@ export const HomeSetup: React.FC<HomeSetupProps> = ({
 }) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const heroRef = useRef<HTMLElement>(null);
+  const reduceMotion = useReducedMotion();
   const nicheBoxRef = useRef<HTMLDivElement>(null);
 
   const [draftCategoryId, setDraftCategoryId] = useState<CategoryId | null>(
@@ -189,16 +190,39 @@ export const HomeSetup: React.FC<HomeSetupProps> = ({
             cursorFactor={7}
             className="relative z-10 text-center max-w-xl mx-auto space-y-3 sm:space-y-3.5 mb-7 sm:mb-8"
           >
-            <KineticHeadline
-              text="Seu próximo site começa aqui."
-              as="h1"
-              delay={0.04}
-              className="font-semibold tracking-tight leading-[1.06] text-[#F5EFE3] max-w-md mx-auto"
-              style={{
-                fontFamily: 'var(--font-serif-editorial)',
-                fontSize: 'clamp(2.15rem, 5vw, 3.65rem)',
+            <motion.div
+              className="relative isolate"
+              animate={reduceMotion ? undefined : {
+                filter: ['drop-shadow(0 0 0px rgba(229,154,56,0))', 'drop-shadow(0 0 18px rgba(229,154,56,.18))', 'drop-shadow(0 0 0px rgba(229,154,56,0))'],
               }}
-            />
+              transition={reduceMotion ? { duration: 0 } : { duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
+            >
+              <motion.span
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-x-8 top-1/2 -z-10 h-20 -translate-y-1/2 rounded-full blur-3xl"
+                style={{ background: 'radial-gradient(ellipse, rgba(229,154,56,.18) 0%, rgba(212,175,55,.07) 42%, transparent 72%)' }}
+                animate={reduceMotion ? undefined : { opacity: [.28, .72, .28], scale: [.92, 1.08, .92] }}
+                transition={reduceMotion ? { duration: 0 } : { duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
+              />
+              <KineticHeadline
+                text="Seu próximo site começa aqui."
+                as="h1"
+                delay={0.04}
+                className="relative font-semibold tracking-tight leading-[1.06] text-[#F5EFE3] max-w-md mx-auto"
+                style={{
+                  fontFamily: 'var(--font-serif-editorial)',
+                  fontSize: 'clamp(2.15rem, 5vw, 3.65rem)',
+                }}
+              />
+              <motion.span
+                aria-hidden="true"
+                className="mx-auto mt-3 block h-px w-24 sm:w-32"
+                style={{ background: 'linear-gradient(90deg, transparent, #E5A044, #F7D98B, #E5A044, transparent)' }}
+                initial={reduceMotion ? false : { scaleX: 0, opacity: 0 }}
+                animate={reduceMotion ? undefined : { scaleX: [0, 1, 1], opacity: [0, .9, .55] }}
+                transition={reduceMotion ? { duration: 0 } : { duration: 1.25, delay: .55, ease: CINEMATIC_EASE }}
+              />
+            </motion.div>
 
             <HeroEntrance delay={0.14}>
               <p
@@ -458,8 +482,29 @@ export const HomeSetup: React.FC<HomeSetupProps> = ({
         </HeroDepthStage>
       </main>
 
-      <footer className="relative z-10 border-t border-white/[0.08] py-5 krya-safe-px krya-safe-pb">
-        <div className="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#7D7566] text-center sm:text-left">
+      <footer className="relative z-10 isolate overflow-hidden border-t border-white/[0.08] bg-[#070A10] py-8 krya-safe-px krya-safe-pb">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-px h-16 sm:h-20 overflow-hidden">
+          <motion.svg
+            viewBox="0 0 1440 120"
+            preserveAspectRatio="none"
+            className="absolute inset-0 h-full w-[110%]"
+            animate={reduceMotion ? undefined : { x: ['-2%', '0%', '-2%'] }}
+            transition={reduceMotion ? { duration: 0 } : { duration: 12, repeat: Infinity, ease: 'easeInOut' }}
+          >
+            <path d="M0 48 C150 8 260 8 390 45 S640 94 790 46 S1080 4 1220 42 S1370 68 1440 38 L1440 120 L0 120Z" fill="#10213A" opacity=".9" />
+          </motion.svg>
+          <motion.svg
+            viewBox="0 0 1440 120"
+            preserveAspectRatio="none"
+            className="absolute inset-0 h-full w-[112%]"
+            animate={reduceMotion ? undefined : { x: ['0%', '-2.5%', '0%'] }}
+            transition={reduceMotion ? { duration: 0 } : { duration: 16, repeat: Infinity, ease: 'easeInOut' }}
+          >
+            <path d="M0 68 C170 110 270 12 430 50 S680 112 850 62 S1100 12 1260 58 S1390 82 1440 56 L1440 120 L0 120Z" fill="#070A10" />
+          </motion.svg>
+          <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#D4AF37]/25 to-transparent" />
+        </div>
+        <div className="relative z-10 max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 pt-8 text-xs text-[#7D7566] text-center sm:text-left">
           <span>KRYA Site Simulator · Demonstrações comerciais prontas</span>
           <span>10 nichos · 30 sites completos personalizados</span>
         </div>
