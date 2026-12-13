@@ -3,7 +3,6 @@ import { CategoryBundle } from '../../types/simulator';
 import NAIL_PHOTO_ASSET from '../../assets/images/nail_designer_manicure_1797190933957.jpg.asset.json';
 const NAIL_PHOTO = NAIL_PHOTO_ASSET.url;
 const NAIL_PHOTO_DETAIL_2 = 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1600&q=85';
-const NAIL_PHOTO_DETAIL_3 = 'https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=1600&q=85';
 
 const bundle: CategoryBundle = {
   id: 'nail-designer',
