@@ -358,38 +358,31 @@
 }
 
 
-/* Assinatura cinematográfica por segmento: cada profissão herda o próprio acento,
-   mantendo as animações leves e respeitando a preferência por movimento reduzido. */
+/* Assinatura cinematográfica por segmento: acento visual sem animar filtros pesados. */
 .site-demo-shell {
   --site-glow-strength: 0.18;
   --site-drift-duration: 20s;
   isolation: isolate;
 }
-
-.site-demo-shell section {
-  scroll-margin-top: 5.5rem;
-}
-
-.site-demo-shell img:first-of-type {
-  filter: saturate(1.035)
-    drop-shadow(0 18px 34px color-mix(in srgb, var(--site-accent) calc(var(--site-glow-strength) * 100%), transparent));
-  animation: site-photo-breath var(--site-drift-duration) ease-in-out infinite alternate;
-  transform-origin: center;
-}
-
+.site-demo-shell section { scroll-margin-top: 5.5rem; }
 .site-demo-shell h1 {
   text-shadow: 0 12px 36px color-mix(in srgb, var(--site-accent) 10%, transparent);
 }
-
+.site-demo-shell [data-cinematic-photo="true"] {
+  position: relative;
+  isolation: isolate;
+  transform: translateZ(0);
+  box-shadow: 0 18px 42px color-mix(in srgb, var(--site-accent) calc(var(--site-glow-strength) * 100%), transparent);
+}
+.site-demo-shell [data-cinematic-photo="true"] img {
+  transform: scale(1.015) translateZ(0);
+  transform-origin: center;
+  transition: transform 900ms cubic-bezier(.16,1,.3,1), filter 650ms ease;
+  backface-visibility: hidden;
+}
 @keyframes site-photo-breath {
-  0% {
-    filter: saturate(1.02)
-      drop-shadow(0 14px 28px color-mix(in srgb, var(--site-accent) 10%, transparent));
-  }
-  100% {
-    filter: saturate(1.09)
-      drop-shadow(0 24px 42px color-mix(in srgb, var(--site-accent) 26%, transparent));
-  }
+  0%, 100% { transform: scale(1.015) translate3d(0, 0, 0); }
+  50% { transform: scale(1.045) translate3d(0, -5px, 0); }
 }
 
 /* Movimento e intensidade próprios para os dez segmentos atendidos. */
@@ -435,15 +428,16 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .site-demo-shell .group:hover img:first-of-type {
-    filter: saturate(1.12)
-      drop-shadow(0 28px 46px color-mix(in srgb, var(--site-accent) 30%, transparent));
+  .site-demo-shell .group:hover [data-cinematic-photo="true"] img {
+    transform: scale(1.065) translate3d(0, -3px, 0);
+    filter: saturate(1.08) contrast(1.025);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-demo-shell img:first-of-type {
+  .site-demo-shell [data-cinematic-photo="true"] img {
     animation: none !important;
+    transform: none !important;
   }
 }
 
@@ -451,15 +445,9 @@
 .site-demo-shell img {
   backface-visibility: hidden;
   transform: translateZ(0);
-  transition:
-    transform 850ms cubic-bezier(0.16, 1, 0.3, 1),
-    filter 650ms ease;
+  transition: transform 850ms cubic-bezier(0.16, 1, 0.3, 1), filter 650ms ease;
 }
-
-.site-demo-shell section [class*="overflow-hidden"] img,
-.site-demo-shell section .group img {
-  will-change: transform;
-}
+.site-demo-shell [data-cinematic-photo="true"] img { will-change: transform; }
 
 @media (hover: hover) and (pointer: fine) {
   .site-demo-shell section .group:hover img {
@@ -471,15 +459,11 @@
   }
 }
 
-.site-demo-shell [data-cinematic-photo="true"] {
-  position: relative;
-  isolation: isolate;
-}
-
 .site-demo-shell [data-cinematic-photo="true"]::after {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 1;
   pointer-events: none;
   background: linear-gradient(180deg, transparent 48%, color-mix(in srgb, var(--site-accent) 13%, transparent));
   opacity: .42;
