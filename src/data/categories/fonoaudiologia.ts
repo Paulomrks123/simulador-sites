@@ -173,7 +173,8 @@ const bundle: CategoryBundle = {
             title: 'Treinamento e cuidado vocal',
             subtitle: 'Exercícios de respiração e projeção saudável',
             visual: {
-              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=85',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=85',
               alt: 'Representação de terapia vocal',
               accentHex: '#0284C7',
               secondaryHex: '#A7F3D0',
@@ -187,7 +188,8 @@ const bundle: CategoryBundle = {
             title: 'Avaliação auditiva e atenção',
             subtitle: 'Ambiente silencioso para testes e estimulação',
             visual: {
-              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=85',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=85',
               alt: 'Ambiente de estimulação auditiva',
               accentHex: '#0F766E',
               secondaryHex: '#7DD3FC',
@@ -201,7 +203,8 @@ const bundle: CategoryBundle = {
             title: 'Acolhimento familiar',
             subtitle: 'Devolutivas claras e planejamento conjunto',
             visual: {
-              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1600&q=85',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1600&q=85',
               alt: 'Espaço de acolhimento familiar',
               accentHex: '#0369A1',
               secondaryHex: '#99F6E4',
@@ -423,7 +426,8 @@ const bundle: CategoryBundle = {
             title: 'Estúdio de voz e fala',
             subtitle: 'Acústica equilibrada para exercícios vocais',
             visual: {
-              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=85',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=85',
               alt: 'Estúdio de terapia vocal',
               accentHex: '#5EEAD4',
               secondaryHex: '#0E313B',
@@ -452,7 +456,8 @@ const bundle: CategoryBundle = {
             title: 'Atendimento a adultos',
             subtitle: 'Privacidade e foco em comunicação clara',
             visual: {
-              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1600&q=85',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1600&q=85',
               alt: 'Consultório adulto',
               accentHex: '#2DD4BF',
               secondaryHex: '#145365',
@@ -466,7 +471,8 @@ const bundle: CategoryBundle = {
             title: 'Avaliação e escuta',
             subtitle: 'Recepção calma e atendimento pontual',
             visual: {
-              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=85',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=85',
               alt: 'Recepção clínica tranquila',
               accentHex: '#0E7490',
               secondaryHex: '#BAE6FD',
@@ -692,7 +698,8 @@ const bundle: CategoryBundle = {
             title: 'Estímulo de linguagem',
             subtitle: 'Sessões planejadas para cada idade',
             visual: {
-              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=85',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=85',
               alt: 'Estímulo acústico minimalista',
               accentHex: '#0E7490',
               secondaryHex: '#6EE7B7',
