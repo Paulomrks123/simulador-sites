@@ -206,7 +206,8 @@ const bundle: CategoryBundle = {
             title: 'Terraço de descanso',
             subtitle: 'Espaço reservado para café da manhã e leitura',
             visual: {
-              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=85',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=85',
               alt: 'Ilustração arquitetônica de terraço e jardim',
               accentHex: '#3D6150',
               secondaryHex: '#D8C7AE',
@@ -474,7 +475,8 @@ const bundle: CategoryBundle = {
             title: 'Terraço privativo',
             subtitle: 'Vista aberta para momentos de descanso',
             visual: {
-              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=85',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=85',
               alt: 'Terraço exclusivo de pousada boutique',
               accentHex: '#D1B382',
               secondaryHex: '#2C473E',
@@ -695,7 +697,8 @@ const bundle: CategoryBundle = {
             title: 'Arquitetura das suítes',
             subtitle: 'Linhas leves e luz natural',
             visual: {
-              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=85',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=85',
               alt: 'Terraço e arquitetura leve',
               accentHex: '#255C6B',
               secondaryHex: '#C2D4D6',
