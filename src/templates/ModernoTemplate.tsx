@@ -620,8 +620,9 @@ export const ModernoTemplate: React.FC<SiteTemplateProps> = ({
       </section>
 
       {/* Closing CTA */}
-      <section className="pb-12 @3xl:pb-20 px-4 @3xl:px-8">
-        <CinematicReveal>
+      <section className="relative isolate overflow-hidden pb-12 @3xl:pb-20 px-4 @3xl:px-8">
+        <CloudAtmosphere palette={palette} />
+        <CinematicReveal className="relative z-10">
           <div
             className="max-w-6xl mx-auto rounded-2xl p-6 @3xl:p-12 border flex flex-col @5xl:flex-row @5xl:items-center justify-between gap-6"
             style={{ backgroundColor: palette.surfaceAltBg, borderColor: palette.borderSubtle }}
