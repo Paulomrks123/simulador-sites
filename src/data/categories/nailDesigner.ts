@@ -173,7 +173,8 @@ const bundle: CategoryBundle = {
             title: 'Paleta nude e rosé',
             subtitle: 'Variações de subtom para diferentes tons de pele',
             visual: {
-              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=1600&q=85',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=1600&q=85',
               alt: 'Paleta editorial de esmaltes nude e rosé',
               accentHex: '#9E5B56',
               secondaryHex: '#E2C4BA',
@@ -187,7 +188,8 @@ const bundle: CategoryBundle = {
             title: 'Curvatura e simetria',
             subtitle: 'Construção precisa em gel com aspecto natural',
             visual: {
-              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1600&q=85',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1600&q=85',
               alt: 'Ilustração de formatos e curvatura de unhas',
               accentHex: '#8C4B46',
               secondaryHex: '#D9B8AF',
@@ -438,7 +440,8 @@ const bundle: CategoryBundle = {
             title: 'Paleta signature',
             subtitle: 'Nudes quentes, rosés leitosos e tons champagne',
             visual: {
-              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=1600&q=85',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=1600&q=85',
               alt: 'Paleta signature em rosé e champagne',
               accentHex: '#E2B4A8',
               secondaryHex: '#261C1B',
@@ -452,7 +455,8 @@ const bundle: CategoryBundle = {
             title: 'Arquitetura da lâmina',
             subtitle: 'Formatos equilibrados para beleza e durabilidade',
             visual: {
-              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1600&q=85',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1600&q=85',
               alt: 'Estudo de formatos de unhas',
               accentHex: '#7D423E',
               secondaryHex: '#DFC4BC',
@@ -692,7 +696,8 @@ const bundle: CategoryBundle = {
             title: 'Formatos e proporções',
             subtitle: 'Escolha sob medida para suas mãos',
             visual: {
-              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1600&q=85',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1600&q=85',
               alt: 'Desenho minimalista de unhas',
               accentHex: '#1A1615',
               secondaryHex: '#D8B7AC',
