@@ -3,7 +3,6 @@ import { CategoryBundle } from '../../types/simulator';
 import TOURISM_PHOTO_ASSET from '../../assets/images/tourism_coastal_expedition_1797190932924.jpg.asset.json';
 const TOURISM_PHOTO = TOURISM_PHOTO_ASSET.url;
 const TOURISM_PHOTO_DETAIL_2 = 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=85';
-const TOURISM_PHOTO_DETAIL_3 = 'https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1600&q=85';
 import TOURISM_ALPINE_PHOTO_ASSET from '../../assets/images/tourism_alpine_vista_1797196176962.jpg.asset.json';
 const TOURISM_ALPINE_PHOTO = TOURISM_ALPINE_PHOTO_ASSET.url;
 
