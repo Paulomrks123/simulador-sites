@@ -59,12 +59,14 @@ export const ModernoTemplate: React.FC<SiteTemplateProps> = ({
 
   return (
     <div
-      className="min-h-full w-full overflow-x-clip"
+      className="site-demo-shell min-h-full w-full overflow-x-clip"
+      data-site-signature={categoryName}
       style={{
         backgroundColor: palette.pageBg,
         color: palette.textPrimary,
         fontFamily: 'var(--font-body)',
-      }}
+        '--site-accent': model.hero.visual.accentHex,
+      } as React.CSSProperties}
     >
       {/* Top Bar Contract: 3 zones */}
       <header
