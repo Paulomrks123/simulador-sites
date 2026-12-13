@@ -137,27 +137,6 @@ export const HomeSetup: React.FC<HomeSetupProps> = ({
         secondaryGlow="rgba(212, 175, 55, 0.12)"
       />
 
-      {/* Clean Single-Row Brand Header */}
-      <header className="relative z-30 border-b border-white/[0.08] bg-[#070705]/85 backdrop-blur-xl sticky top-0">
-        <div className="max-w-[1440px] mx-auto krya-safe-px h-14 sm:h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5 whitespace-nowrap shrink-0">
-            <span className="inline-flex items-center justify-center w-7 h-7 rounded-md bg-gradient-to-br from-[#F0D57E] via-[#D4AF37] to-[#8F6C1A] text-[#070705] font-bold text-xs tracking-tighter shadow-md shadow-[#D4AF37]/20">
-              K
-            </span>
-            <span
-              className="text-base font-bold tracking-[0.18em] text-[#FAF5EB]"
-              style={{ fontFamily: 'var(--font-display)' }}
-            >
-              KRYA
-            </span>
-          </div>
-
-          <span className="text-[11px] sm:text-xs text-[#A89E89] whitespace-nowrap shrink-0">
-            Simulador de Sites
-          </span>
-        </div>
-      </header>
-
       {/* Single-Page Centered Hero + Setup Card */}
       <main className="relative z-10 flex-1 flex items-center justify-center">
         <HeroDepthStage
