@@ -2,6 +2,8 @@ import { CategoryBundle } from '../../types/simulator';
 
 import ADV_PHOTO_ASSET from '../../assets/images/adv_law_boardroom_1797196175847.jpg.asset.json';
 const ADV_PHOTO = ADV_PHOTO_ASSET.url;
+const ADV_PHOTO_DETAIL_2 = 'https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=1600&q=85';
+const ADV_PHOTO_DETAIL_3 = 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1600&q=85';
 
 const bundle: CategoryBundle = {
   id: 'advocacia',
