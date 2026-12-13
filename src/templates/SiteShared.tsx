@@ -51,13 +51,15 @@ export const DemoInquiryModal: React.FC<DemoInquiryModalProps> = ({
 
   const message = [
     `Olá! Eu gostei do Layout: ${layoutLabel}`,
-    `Meu Nicho: ${categoryName || 'Não informado'}`,
-    `Loja: ${companyName.trim() || 'Não informado'}`,
-    'Vamos personalizar para ficar a cara da minha empresa.',
-    'Fico aguardando resposta.',
+    '',
+    `Meu Nicho: ${categoryName || ''}`,
+    `Empresa: ${companyName.trim() || ''}`,
+    '',
+    'vamos personalizar para ficar a cara da minha empresa',
+    'Fico aguardando resposta',
     '',
     `Nome: ${visitorName.trim()}`,
-  ].join('\\n');
+  ].join('\n');
 
   const whatsappUrl = visitorName.trim() && whatsappNumber
     ? buildWhatsAppUrl(whatsappNumber, message)
