@@ -4,7 +4,6 @@ import { AnimatePresence, motion } from 'motion/react';
 import { GalleryItem, SiteModelData } from '../types/simulator';
 import { VisualPlate } from '../components/VisualPlate';
 import {
-  CloudAtmosphere,
   FinalConversionSection,
   DemoInquiryModal,
   GalleryHoverHint,
