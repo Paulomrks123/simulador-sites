@@ -2,6 +2,8 @@ import { CategoryBundle } from '../../types/simulator';
 
 import HOTEL_PHOTO_ASSET from '../../assets/images/hotel_boutique_resort_1797190932014.jpg.asset.json';
 const HOTEL_PHOTO = HOTEL_PHOTO_ASSET.url;
+const HOTEL_PHOTO_DETAIL_2 = 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=85';
+const HOTEL_PHOTO_DETAIL_3 = 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1600&q=85';
 import HOTEL_SUITE_PHOTO_ASSET from '../../assets/images/hotel_luxury_suite_1797196175728.jpg.asset.json';
 const HOTEL_SUITE_PHOTO = HOTEL_SUITE_PHOTO_ASSET.url;
 
@@ -176,7 +178,7 @@ const bundle: CategoryBundle = {
             subtitle: 'Arquitetura natural integrada à paisagem',
             visual: {
               kind: 'photo',
-              src: HOTEL_PHOTO,
+              src: HOTEL_PHOTO_DETAIL_2,
               alt: 'Fachada em pedra natural com varandas',
               accentHex: '#1F4E5F',
               secondaryHex: '#C2A882',
