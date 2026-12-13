@@ -102,8 +102,8 @@ export const DemoInquiryModal: React.FC<DemoInquiryModalProps> = ({
                 <p className="text-xs font-semibold tracking-wide" style={{ color: palette.accentText }}>
                   KRYA · PERSONALIZAÇÃO DE SITE
                 </p>
-                <h3 className="mt-1 text-lg font-semibold">Qual é o seu nome?</h3>
-                <p className="mt-1 text-sm" style={{ color: palette.textSecondary }}>
+                <h3 className="mt-1 text-lg font-semibold text-white">Qual é o seu nome?</h3>
+                <p className="mt-1 text-sm text-white">
                   Os dados do site e do layout serão preenchidos automaticamente.
                 </p>
               </div>
@@ -112,7 +112,7 @@ export const DemoInquiryModal: React.FC<DemoInquiryModalProps> = ({
                 onClick={resetAndClose}
                 aria-label="Fechar"
                 className="flex min-h-9 min-w-9 items-center justify-center rounded-lg"
-                style={{ color: palette.textMuted }}
+                style={{ color: "#FFFFFF" }}
               >
                 <X className="h-5 w-5" />
               </button>
@@ -129,7 +129,7 @@ export const DemoInquiryModal: React.FC<DemoInquiryModalProps> = ({
               }}
             >
               <div>
-                <label htmlFor="krya-visitor-name" className="mb-1.5 block text-xs font-semibold" style={{ color: palette.textSecondary }}>
+                <label htmlFor="krya-visitor-name" className="mb-1.5 block text-xs font-semibold text-white">
                   Seu nome
                 </label>
                 <input
@@ -141,7 +141,7 @@ export const DemoInquiryModal: React.FC<DemoInquiryModalProps> = ({
                   value={visitorName}
                   onChange={(event) => setVisitorName(event.target.value)}
                   placeholder="Digite somente seu nome"
-                  className="min-h-12 w-full rounded-xl border px-4 py-3 text-sm outline-none focus:ring-2"
+                  className="min-h-12 w-full rounded-xl border px-4 py-3 text-sm text-white placeholder:text-white/60 outline-none focus:ring-2"
                   style={{
                     backgroundColor: palette.pageBg,
                     borderColor: palette.borderSubtle,
@@ -162,7 +162,7 @@ export const DemoInquiryModal: React.FC<DemoInquiryModalProps> = ({
                   <span>Enviar direto para o WhatsApp</span>
                 </button>
               ) : (
-                <p className="rounded-xl border p-3 text-sm" style={{ borderColor: palette.accentBorder, color: palette.textSecondary }}>
+                <p className="rounded-xl border p-3 text-sm" style={{ borderColor: palette.accentBorder, color: "#FFFFFF" }}>
                   O WhatsApp da KRYA ainda não está configurado.
                 </p>
               )}
@@ -848,33 +848,26 @@ export const FinalConversionSection: React.FC<{
   const reduceMotion = useReducedMotion();
   return (
   <section className="krya-final-cta relative isolate overflow-hidden text-center px-4 sm:px-6 py-20 sm:py-24 lg:py-28" style={{ background: 'linear-gradient(180deg, #0A162B 0%, #081225 48%, #070D1B 100%)', color: '#F8FAFC' }}>
-    {/* Ondas ilustradas estilo desenho animado, totalmente visíveis e em movimento contínuo. */}
-    <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-24 sm:h-28 overflow-hidden" aria-hidden="true">
+    {/* Onda superior redesenhada: traço limpo, curvas amplas e movimento suave. */}
+    <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-20 sm:h-24 overflow-hidden" aria-hidden="true">
       <motion.svg
-        viewBox="0 0 2880 120"
+        viewBox="0 0 2880 100"
         preserveAspectRatio="none"
-        className="absolute inset-0 h-full w-[200%]"
+        className="absolute -top-3 left-0 h-full w-[200%]"
         animate={reduceMotion ? { x: '0%' } : { x: ['0%', '-50%'] }}
-        transition={reduceMotion ? { duration: 0 } : { duration: 12, repeat: Infinity, ease: 'linear' }}
+        transition={reduceMotion ? { duration: 0 } : { duration: 20, repeat: Infinity, ease: 'linear' }}
       >
-        <g fill="none" stroke="#FFFFFF" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M0 54 C70 4 140 4 210 54 S350 104 420 54 S560 4 630 54 S770 104 840 54 S980 4 1050 54 S1190 104 1260 54 S1400 4 1440 32 L1440 54 C1370 104 1300 104 1230 54 S1090 4 1020 54 S880 104 810 54 S670 4 600 54 S460 104 390 54 S250 4 180 54 S40 104 0 78 Z" strokeWidth="3.2" opacity="0.96" />
-          <path transform="translate(1440 0)" d="M0 54 C70 4 140 4 210 54 S350 104 420 54 S560 4 630 54 S770 104 840 54 S980 4 1050 54 S1190 104 1260 54 S1400 4 1440 32 L1440 54 C1370 104 1300 104 1230 54 S1090 4 1020 54 S880 104 810 54 S670 4 600 54 S460 104 390 54 S250 4 180 54 S40 104 0 78 Z" strokeWidth="3.2" opacity="0.96" />
+        <g fill="none" stroke="#FFFFFF" strokeLinecap="round">
+          <path d="M0 42 C120 4 240 4 360 42 S600 80 720 42 S960 4 1080 42 S1320 80 1440 42" strokeWidth="3" opacity="0.9" />
+          <path d="M1440 42 C1560 4 1680 4 1800 42 S2040 80 2160 42 S2400 4 2520 42 S2760 80 2880 42" strokeWidth="3" opacity="0.9" />
+          <path d="M0 65 C150 30 270 30 420 65 S690 100 840 65 S1110 30 1260 65 S1380 82 1440 65" strokeWidth="1.8" opacity="0.48" />
+          <path d="M1440 65 C1590 30 1710 30 1860 65 S2130 100 2280 65 S2550 30 2700 65 S2820 82 2880 65" strokeWidth="1.8" opacity="0.48" />
         </g>
-        <g fill="none" stroke="#FFFFFF" strokeLinecap="round" opacity="0.62">
-          <path d="M0 78 C95 38 175 38 270 78 S445 118 540 78 S715 38 810 78 S985 118 1080 78 S1255 38 1350 78 S1420 98 1440 88" strokeWidth="2" />
-          <path transform="translate(1440 0)" d="M0 78 C95 38 175 38 270 78 S445 118 540 78 S715 38 810 78 S985 118 1080 78 S1255 38 1350 78 S1420 98 1440 88" strokeWidth="2" />
-        </g>
-        <g fill="#FFFFFF" opacity="0.8">
-          <circle cx="190" cy="18" r="3" /><circle cx="760" cy="18" r="2.5" /><circle cx="1320" cy="22" r="3" />
-          <circle cx="1630" cy="18" r="3" /><circle cx="2200" cy="18" r="2.5" /><circle cx="2760" cy="22" r="3" />
+        <g fill="#FFFFFF" opacity="0.7">
+          <circle cx="250" cy="15" r="2.5" /><circle cx="920" cy="18" r="2" /><circle cx="1210" cy="12" r="2.5" />
+          <circle cx="1690" cy="15" r="2.5" /><circle cx="2360" cy="18" r="2" /><circle cx="2650" cy="12" r="2.5" />
         </g>
       </motion.svg>
-      <motion.div
-        className="absolute inset-0"
-        animate={reduceMotion ? { y: 0 } : { y: [0, 5, 0] }}
-        transition={reduceMotion ? { duration: 0 } : { duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-      />
     </div>
 
     <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center">
