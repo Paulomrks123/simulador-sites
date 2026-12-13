@@ -688,10 +688,11 @@ export const ModernoTemplate: React.FC<SiteTemplateProps> = ({
         isOpen={inquiryState.open}
         onClose={() => setInquiryState((s) => ({ ...s, open: false }))}
         companyName={companyName}
+        categoryName={categoryName}
+        layoutLabel="1. Moderno"
         actionLabel={inquiryState.label}
         serviceName={inquiryState.service}
         palette={palette}
-        onRequestKryaSite={onRequestKryaSite}
       />
 
       <GalleryLightbox
