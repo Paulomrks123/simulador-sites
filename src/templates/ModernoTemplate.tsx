@@ -59,12 +59,14 @@ export const ModernoTemplate: React.FC<SiteTemplateProps> = ({
 
   return (
     <div
-      className="min-h-full w-full overflow-x-clip"
+      className="site-demo-shell min-h-full w-full overflow-x-clip"
+      data-site-signature={categoryName}
       style={{
         backgroundColor: palette.pageBg,
         color: palette.textPrimary,
         fontFamily: 'var(--font-body)',
-      }}
+        '--site-accent': model.hero.visual.accentHex,
+      } as React.CSSProperties}
     >
       {/* Top Bar Contract: 3 zones */}
       <header
@@ -640,11 +642,11 @@ export const ModernoTemplate: React.FC<SiteTemplateProps> = ({
             </div>
             <button
               type="button"
-              onClick={() => openInquiry(model.closingSection.ctaLabel)}
-              className="krya-metallic-cta min-h-[46px] max-w-full inline-flex items-center justify-center gap-2 px-5 @3xl:px-6 py-3.5 rounded-xl text-[13px] @3xl:text-sm font-semibold text-center whitespace-normal min-[360px]:whitespace-nowrap shrink-0 transition-transform hover:opacity-95 active:scale-[0.98]"
-              style={{ backgroundColor: palette.accentBg, color: btnTextOnAccent }}
+              onClick={() => openInquiry('Quero criar meu site')}
+              className="krya-metallic-cta min-h-[52px] max-w-full inline-flex items-center justify-center gap-2.5 px-7 @3xl:px-9 py-4 rounded-full text-sm @3xl:text-base font-bold tracking-wide text-center whitespace-normal min-[360px]:whitespace-nowrap shadow-lg shadow-[#D4AF37]/20 transition-all duration-300 hover:brightness-110 hover:-translate-y-0.5 active:scale-[0.98]"
+              style={{ background: 'linear-gradient(110deg, #F1D98A 0%, #D4AF37 48%, #B88A24 100%)', color: '#101114' }}
             >
-              <span>{model.closingSection.ctaLabel}</span>
+              <span>Quero criar meu site</span>
               <ArrowRight className="w-4 h-4 shrink-0" />
             </button>
           </div>

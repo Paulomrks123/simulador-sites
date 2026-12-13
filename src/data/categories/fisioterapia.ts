@@ -2,6 +2,9 @@ import { CategoryBundle } from '../../types/simulator';
 
 import FISIO_PHOTO_ASSET from '../../assets/images/fisio_rehab_studio_1797196175700.jpg.asset.json';
 const FISIO_PHOTO = FISIO_PHOTO_ASSET.url;
+const FISIO_MOVEMENT_PHOTO = 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1600&q=85';
+const FISIO_CLINIC_PHOTO = 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1600&q=85';
+const FISIO_RECOVERY_PHOTO = 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1600&q=85';
 
 const bundle: CategoryBundle = {
   id: 'fisioterapia',
@@ -174,8 +177,8 @@ const bundle: CategoryBundle = {
             subtitle: 'Recursos para fortalecimento e recuperação articular',
             visual: {
               kind: 'photo',
-              src: FISIO_PHOTO,
-              alt: 'Área iluminada de exercícios terapêuticos da {{EMPRESA}}',
+              src: FISIO_MOVEMENT_PHOTO,
+              alt: 'Sessão de exercícios orientados e reabilitação funcional na {{EMPRESA}}',
               accentHex: '#0284C7',
               secondaryHex: '#BAE6FD',
               surfaceHex: '#F0F9FF',
@@ -188,7 +191,8 @@ const bundle: CategoryBundle = {
             title: 'Terapia manual e alívio de tensões',
             subtitle: 'Atendimento direcionado à mobilidade tecidual',
             visual: {
-              kind: 'fisio-biomechanics',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=1600&q=85',
               alt: 'Representação de terapia manual',
               accentHex: '#1E40AF',
               secondaryHex: '#93C5FD',
@@ -202,7 +206,8 @@ const bundle: CategoryBundle = {
             title: 'Reabilitação esportiva',
             subtitle: 'Progressão gradual de gestos e estabilidade',
             visual: {
-              kind: 'fisio-recovery',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=1600&q=85',
               alt: 'Representação de reabilitação esportiva',
               accentHex: '#0369A1',
               secondaryHex: '#7DD3FC',
@@ -445,7 +450,8 @@ const bundle: CategoryBundle = {
             title: 'Consultório de avaliação',
             subtitle: 'Privacidade para diagnóstico funcional detalhado',
             visual: {
-              kind: 'fisio-biomechanics',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=1600&q=85',
               alt: 'Consultório de avaliação fisioterapêutica',
               accentHex: '#60A5FA',
               secondaryHex: '#1E3A5F',
@@ -460,8 +466,8 @@ const bundle: CategoryBundle = {
             subtitle: 'Exercícios assistidos e progressão de força',
             visual: {
               kind: 'photo',
-              src: FISIO_PHOTO,
-              alt: 'Sessão guiada de reabilitação funcional na {{EMPRESA}}',
+              src: FISIO_RECOVERY_PHOTO,
+              alt: 'Exercícios de mobilidade e recuperação funcional na {{EMPRESA}}',
               accentHex: '#2563EB',
               secondaryHex: '#93C5FD',
               surfaceHex: '#EFF6FF',
@@ -693,7 +699,7 @@ const bundle: CategoryBundle = {
             subtitle: 'Luz natural e amplitude de espaço',
             visual: {
               kind: 'photo',
-              src: FISIO_PHOTO,
+              src: FISIO_CLINIC_PHOTO,
               alt: 'Consultório iluminado de fisioterapia da {{EMPRESA}}',
               accentHex: '#0284C7',
               secondaryHex: '#CBD5E1',
@@ -707,7 +713,8 @@ const bundle: CategoryBundle = {
             title: 'Zona de mobilidade',
             subtitle: 'Superfícies limpas para exercícios guiados',
             visual: {
-              kind: 'fisio-recovery',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=1600&q=85',
               alt: 'Zona de mobilidade minimalista',
               accentHex: '#0369A1',
               secondaryHex: '#BAE6FD',

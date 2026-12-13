@@ -2,6 +2,7 @@ import { CategoryBundle } from '../../types/simulator';
 
 import TOURISM_PHOTO_ASSET from '../../assets/images/tourism_coastal_expedition_1797190932924.jpg.asset.json';
 const TOURISM_PHOTO = TOURISM_PHOTO_ASSET.url;
+const TOURISM_PHOTO_DETAIL_2 = 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=85';
 import TOURISM_ALPINE_PHOTO_ASSET from '../../assets/images/tourism_alpine_vista_1797196176962.jpg.asset.json';
 const TOURISM_ALPINE_PHOTO = TOURISM_ALPINE_PHOTO_ASSET.url;
 
@@ -175,7 +176,8 @@ const bundle: CategoryBundle = {
             title: 'Roteiros de arquipélago',
             subtitle: 'Combinações de praia, trilhas leves e gastronomia local',
             visual: {
-              kind: 'turismo-archipelago',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1600&q=85',
               alt: 'Mapa estilizado de arquipélago turístico',
               accentHex: '#0EA5E9',
               secondaryHex: '#2DD4BF',
@@ -205,7 +207,7 @@ const bundle: CategoryBundle = {
             subtitle: 'Viagens românticas e férias em família',
             visual: {
               kind: 'photo',
-              src: TOURISM_PHOTO,
+              src: TOURISM_PHOTO_DETAIL_2,
               alt: 'Praia tropical cercada por vegetação',
               accentHex: '#0D9488',
               secondaryHex: '#38BDF8',
@@ -443,7 +445,8 @@ const bundle: CategoryBundle = {
             title: 'Rotas tropicais',
             subtitle: 'Planejamento marítimo e ilhas conectadas',
             visual: {
-              kind: 'turismo-archipelago',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1600&q=85',
               alt: 'Arquipélago em azul profundo e turquesa',
               accentHex: '#2DD4BF',
               secondaryHex: '#0C4A6E',
@@ -694,7 +697,8 @@ const bundle: CategoryBundle = {
             title: 'Roteiros integrados',
             subtitle: 'Conexões e paradas planejadas',
             visual: {
-              kind: 'turismo-archipelago',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1600&q=85',
               alt: 'Roteiro minimalista de ilhas',
               accentHex: '#0284C7',
               secondaryHex: '#5EEAD4',

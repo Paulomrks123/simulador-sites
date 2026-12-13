@@ -356,3 +356,148 @@
 .krya-scrollbar::-webkit-scrollbar-thumb:hover {
   background: rgba(212, 175, 55, 0.45);
 }
+
+
+/* Assinatura cinematográfica por segmento: cada profissão herda o próprio acento,
+   mantendo as animações leves e respeitando a preferência por movimento reduzido. */
+.site-demo-shell {
+  --site-glow-strength: 0.18;
+  --site-drift-duration: 20s;
+  isolation: isolate;
+}
+
+.site-demo-shell section {
+  scroll-margin-top: 5.5rem;
+}
+
+.site-demo-shell img:first-of-type {
+  filter: saturate(1.035)
+    drop-shadow(0 18px 34px color-mix(in srgb, var(--site-accent) calc(var(--site-glow-strength) * 100%), transparent));
+  animation: site-photo-breath var(--site-drift-duration) ease-in-out infinite alternate;
+  transform-origin: center;
+}
+
+.site-demo-shell h1 {
+  text-shadow: 0 12px 36px color-mix(in srgb, var(--site-accent) 10%, transparent);
+}
+
+@keyframes site-photo-breath {
+  0% {
+    filter: saturate(1.02)
+      drop-shadow(0 14px 28px color-mix(in srgb, var(--site-accent) 10%, transparent));
+  }
+  100% {
+    filter: saturate(1.09)
+      drop-shadow(0 24px 42px color-mix(in srgb, var(--site-accent) 26%, transparent));
+  }
+}
+
+/* Movimento e intensidade próprios para os dez segmentos atendidos. */
+.site-demo-shell[data-site-signature="Fisioterapia"] {
+  --site-glow-strength: 0.2;
+  --site-drift-duration: 18s;
+}
+.site-demo-shell[data-site-signature="Psicologia"] {
+  --site-glow-strength: 0.13;
+  --site-drift-duration: 26s;
+}
+.site-demo-shell[data-site-signature="Nutrição"] {
+  --site-glow-strength: 0.2;
+  --site-drift-duration: 21s;
+}
+.site-demo-shell[data-site-signature="Estúdio de tatuagem"] {
+  --site-glow-strength: 0.25;
+  --site-drift-duration: 15s;
+}
+.site-demo-shell[data-site-signature="Fonoaudiologia"] {
+  --site-glow-strength: 0.17;
+  --site-drift-duration: 23s;
+}
+.site-demo-shell[data-site-signature="Advocacia"] {
+  --site-glow-strength: 0.14;
+  --site-drift-duration: 29s;
+}
+.site-demo-shell[data-site-signature="Hotéis e pousadas"] {
+  --site-glow-strength: 0.24;
+  --site-drift-duration: 31s;
+}
+.site-demo-shell[data-site-signature="Agências de turismo"] {
+  --site-glow-strength: 0.25;
+  --site-drift-duration: 17s;
+}
+.site-demo-shell[data-site-signature="Odontologia"] {
+  --site-glow-strength: 0.16;
+  --site-drift-duration: 20s;
+}
+.site-demo-shell[data-site-signature="Nail designer"] {
+  --site-glow-strength: 0.2;
+  --site-drift-duration: 22s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-demo-shell .group:hover img:first-of-type {
+    filter: saturate(1.12)
+      drop-shadow(0 28px 46px color-mix(in srgb, var(--site-accent) 30%, transparent));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-demo-shell img:first-of-type {
+    animation: none !important;
+  }
+}
+
+/* Final polish: photography and gallery motion across every institutional category. */
+.site-demo-shell img {
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  transition:
+    transform 850ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 650ms ease;
+}
+
+.site-demo-shell section [class*="overflow-hidden"] img,
+.site-demo-shell section .group img {
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-demo-shell section .group:hover img {
+    transform: scale(1.045) translateZ(0);
+    filter: saturate(1.12) contrast(1.025);
+  }
+  .site-demo-shell section a:hover img {
+    transform: scale(1.035) translateZ(0);
+  }
+}
+
+.site-demo-shell [data-cinematic-photo="true"] {
+  position: relative;
+  isolation: isolate;
+}
+
+.site-demo-shell [data-cinematic-photo="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 48%, color-mix(in srgb, var(--site-accent) 13%, transparent));
+  opacity: .42;
+  transition: opacity 500ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-demo-shell [data-cinematic-photo="true"]:hover::after {
+    opacity: .72;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-demo-shell img,
+  .site-demo-shell section .group:hover img,
+  .site-demo-shell section a:hover img {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+

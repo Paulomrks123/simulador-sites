@@ -2,6 +2,7 @@ import { CategoryBundle } from '../../types/simulator';
 
 import HOTEL_PHOTO_ASSET from '../../assets/images/hotel_boutique_resort_1797190932014.jpg.asset.json';
 const HOTEL_PHOTO = HOTEL_PHOTO_ASSET.url;
+const HOTEL_PHOTO_DETAIL_2 = 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=85';
 import HOTEL_SUITE_PHOTO_ASSET from '../../assets/images/hotel_luxury_suite_1797196175728.jpg.asset.json';
 const HOTEL_SUITE_PHOTO = HOTEL_SUITE_PHOTO_ASSET.url;
 
@@ -176,7 +177,7 @@ const bundle: CategoryBundle = {
             subtitle: 'Arquitetura natural integrada à paisagem',
             visual: {
               kind: 'photo',
-              src: HOTEL_PHOTO,
+              src: HOTEL_PHOTO_DETAIL_2,
               alt: 'Fachada em pedra natural com varandas',
               accentHex: '#1F4E5F',
               secondaryHex: '#C2A882',
@@ -205,7 +206,8 @@ const bundle: CategoryBundle = {
             title: 'Terraço de descanso',
             subtitle: 'Espaço reservado para café da manhã e leitura',
             visual: {
-              kind: 'hotel-terrace',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=85',
               alt: 'Ilustração arquitetônica de terraço e jardim',
               accentHex: '#3D6150',
               secondaryHex: '#D8C7AE',
@@ -473,7 +475,8 @@ const bundle: CategoryBundle = {
             title: 'Terraço privativo',
             subtitle: 'Vista aberta para momentos de descanso',
             visual: {
-              kind: 'hotel-terrace',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=85',
               alt: 'Terraço exclusivo de pousada boutique',
               accentHex: '#D1B382',
               secondaryHex: '#2C473E',
@@ -694,7 +697,8 @@ const bundle: CategoryBundle = {
             title: 'Arquitetura das suítes',
             subtitle: 'Linhas leves e luz natural',
             visual: {
-              kind: 'hotel-terrace',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=85',
               alt: 'Terraço e arquitetura leve',
               accentHex: '#255C6B',
               secondaryHex: '#C2D4D6',

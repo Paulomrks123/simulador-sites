@@ -2,6 +2,7 @@ import { CategoryBundle } from '../../types/simulator';
 
 import TATTOO_PHOTO_ASSET from '../../assets/images/tattoo_studio_craft_1797190933166.jpg.asset.json';
 const TATTOO_PHOTO = TATTOO_PHOTO_ASSET.url;
+const TATTOO_PHOTO_DETAIL_2 = 'https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&w=1600&q=85';
 
 const bundle: CategoryBundle = {
   id: 'tatuagem',
@@ -173,7 +174,7 @@ const bundle: CategoryBundle = {
             subtitle: 'Flash sheets e rascunhos botânicos exclusivos',
             visual: {
               kind: 'photo',
-              src: TATTOO_PHOTO,
+              src: TATTOO_PHOTO_DETAIL_2,
               alt: 'Desenhos botânicos de tatuagem em papel algodão',
               accentHex: '#D4D4D8',
               secondaryHex: '#27272A',
@@ -187,7 +188,8 @@ const bundle: CategoryBundle = {
             title: 'Geometria sacra e simetria',
             subtitle: 'Linhas precisas e equilíbrio estrutural',
             visual: {
-              kind: 'tattoo-geometry',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&w=1600&q=85',
               alt: 'Composição geométrica para tatuagem',
               accentHex: '#E4E4E7',
               secondaryHex: '#71717A',
@@ -201,7 +203,8 @@ const bundle: CategoryBundle = {
             title: 'Minimalismo em traço fino',
             subtitle: 'Símbolos e composições sutis de alto impacto',
             visual: {
-              kind: 'tattoo-flash',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=1600&q=85',
               alt: 'Estudo de composição fine line',
               accentHex: '#D4D4D8',
               secondaryHex: '#52525B',
@@ -441,7 +444,8 @@ const bundle: CategoryBundle = {
             title: 'Simetria e gravura',
             subtitle: 'Estudos geométricos de alto contraste',
             visual: {
-              kind: 'tattoo-geometry',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&w=1600&q=85',
               alt: 'Gravura geométrica em bronze e grafite',
               accentHex: '#D6B98E',
               secondaryHex: '#52525B',
@@ -455,7 +459,8 @@ const bundle: CategoryBundle = {
             title: 'Pranchas botânicas',
             subtitle: 'Cadernos de estudo e flashs exclusivos',
             visual: {
-              kind: 'tattoo-flash',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=1600&q=85',
               alt: 'Prancha de estudos fine line',
               accentHex: '#C8A97E',
               secondaryHex: '#3F3F46',
@@ -695,7 +700,8 @@ const bundle: CategoryBundle = {
             title: 'Geometria essencial',
             subtitle: 'Equilíbrio de linhas e pontos',
             visual: {
-              kind: 'tattoo-geometry',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&w=1600&q=85',
               alt: 'Geometria essencial em preto',
               accentHex: '#18181B',
               secondaryHex: '#71717A',
