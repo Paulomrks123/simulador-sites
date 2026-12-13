@@ -173,7 +173,7 @@ const bundle: CategoryBundle = {
             title: 'Planejamento semanal',
             subtitle: 'Organização de refeições sem improviso',
             visual: {
-              kind: 'nutri-plan',
+              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1600&q=85',
               alt: 'Planejamento nutricional estruturado',
               accentHex: '#15803D',
               secondaryHex: '#BBF7D0',
@@ -187,7 +187,7 @@ const bundle: CategoryBundle = {
             title: 'Equilíbrio metabólico',
             subtitle: 'Combinações inteligentes de fibras, proteínas e gorduras boas',
             visual: {
-              kind: 'nutri-botanical',
+              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1600&q=85',
               alt: 'Composição botânica nutricional',
               accentHex: '#047857',
               secondaryHex: '#6EE7B7',
@@ -443,7 +443,7 @@ const bundle: CategoryBundle = {
             title: 'Botânica e vitalidade',
             subtitle: 'Combinações ricas em micronutrientes e fibras',
             visual: {
-              kind: 'nutri-botanical',
+              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1600&q=85',
               alt: 'Ilustração botânica orgânica',
               accentHex: '#6EE7B7',
               secondaryHex: '#1D422E',
@@ -457,7 +457,7 @@ const bundle: CategoryBundle = {
             title: 'Arquitetura da rotina',
             subtitle: 'Refeições planejadas para semanas produtivas',
             visual: {
-              kind: 'nutri-plan',
+              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1600&q=85',
               alt: 'Arquitetura de planejamento alimentar',
               accentHex: '#1D422E',
               secondaryHex: '#B6C9BA',
@@ -697,7 +697,7 @@ const bundle: CategoryBundle = {
             title: 'Organização alimentar',
             subtitle: 'Planejamento leve para toda a semana',
             visual: {
-              kind: 'nutri-plan',
+              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1600&q=85',
               alt: 'Ilustração minimalista de planejamento alimentar',
               accentHex: '#2E6F4E',
               secondaryHex: '#D8E7DB',
