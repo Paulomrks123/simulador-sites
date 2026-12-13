@@ -899,3 +899,86 @@ export const CloudAtmosphere: React.FC<{ palette: ModelPalette }> = ({ palette }
     </motion.svg>
   </div>
 );
+
+
+/** CTA final de conversão inspirado na referência enviada: ondas, título cinético e botão WhatsApp. */
+export const FinalConversionSection: React.FC<{
+  onClick: () => void;
+  layoutLabel: string;
+}> = ({ onClick, layoutLabel }) => (
+  <section className="krya-final-cta relative isolate overflow-hidden text-center px-4 sm:px-6 py-20 sm:py-24 lg:py-28" style={{ background: 'linear-gradient(180deg, #0A162B 0%, #081225 48%, #070D1B 100%)', color: '#F8FAFC' }}>
+    <div className="pointer-events-none absolute inset-x-0 top-0 h-36 sm:h-48 overflow-hidden" aria-hidden="true">
+      <motion.svg viewBox="0 0 1440 260" preserveAspectRatio="none" className="absolute inset-0 h-full w-[112%] opacity-95" animate={{ x: ['-2%', '0%', '-2%'] }} transition={{ duration: 13, repeat: Infinity, ease: 'easeInOut' }}>
+        <path d="M0 86 C125 18 210 28 330 76 S535 142 660 78 S875 22 1000 78 S1210 130 1320 72 S1400 48 1440 58 L1440 260 L0 260Z" fill="#102A50" />
+      </motion.svg>
+      <motion.svg viewBox="0 0 1440 260" preserveAspectRatio="none" className="absolute inset-0 h-full w-[115%] opacity-90" animate={{ x: ['0%', '-2.5%', '0%'] }} transition={{ duration: 17, repeat: Infinity, ease: 'easeInOut' }}>
+        <path d="M0 126 C110 82 205 164 330 130 S520 70 650 126 S850 180 980 126 S1160 82 1290 130 S1390 142 1440 112 L1440 260 L0 260Z" fill="#09162B" />
+      </motion.svg>
+      <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-blue-300/20 to-transparent" />
+    </div>
+
+    <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center">
+      <motion.p
+        className="mb-8 text-base font-semibold tracking-wide text-blue-200 sm:mb-9 sm:text-xl lg:text-2xl"
+        initial={{ opacity: 0, y: 14 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.5 }}
+        transition={{ duration: 0.65 }}
+      >
+        Layout selecionado: {layoutLabel}
+      </motion.p>
+
+      <motion.h2
+        className="krya-final-title mb-7 max-w-5xl text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl"
+        style={{ fontFamily: 'var(--font-serif-editorial, var(--font-display, Georgia, serif))', textWrap: 'balance', textShadow: '0 0 28px rgba(147,197,253,.10)' }}
+        initial={{ opacity: 0, y: 24, filter: 'blur(8px)' }}
+        whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+        viewport={{ once: true, amount: 0.45 }}
+        animate={{ textShadow: ['0 0 18px rgba(147,197,253,.08)', '0 0 34px rgba(147,197,253,.24)', '0 0 18px rgba(147,197,253,.08)'] }}
+        transition={{ opacity: { duration: 0.8 }, y: { duration: 0.8 }, filter: { duration: 0.8 }, textShadow: { duration: 4.5, repeat: Infinity, ease: 'easeInOut' } }}
+      >
+        Gostou desse catálogo?
+      </motion.h2>
+
+      <motion.p
+        className="mb-5 max-w-4xl text-xl font-medium leading-relaxed text-orange-400 sm:text-2xl md:text-3xl lg:text-4xl"
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.4 }}
+        transition={{ delay: 0.12, duration: 0.7 }}
+      >
+        <span className="mr-2 inline-block" aria-hidden="true">😀</span>
+        Tenha um catálogo digital exclusivo, feito para valorizar sua marca, por apenas R$ 450,00.
+      </motion.p>
+
+      <motion.div
+        className="mb-8 space-y-2 text-base leading-relaxed text-slate-200 sm:text-xl md:text-2xl"
+        initial={{ opacity: 0, y: 14 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.4 }}
+        transition={{ delay: 0.22, duration: 0.7 }}
+      >
+        <p>Sem mensalidades e sem custos extras.</p>
+        <p>Seu negócio merece uma vitrine só dele!</p>
+      </motion.div>
+
+      <motion.span className="mb-8 text-4xl" aria-hidden="true" animate={{ y: [0, -9, 0], rotate: [0, -7, 0] }} transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}>🚀</motion.span>
+
+      <motion.button
+        type="button"
+        onClick={onClick}
+        className="krya-final-cta-button inline-flex min-h-[76px] w-full max-w-[620px] items-center justify-center gap-4 rounded-full px-7 py-5 text-xl font-bold text-[#052014] shadow-[0_14px_38px_rgba(34,197,94,.22)] transition-all duration-300 hover:-translate-y-1 hover:brightness-105 active:scale-[.98] sm:min-h-[92px] sm:text-2xl"
+        style={{ background: 'linear-gradient(110deg, #24D66B 0%, #18C964 100%)' }}
+        whileHover={{ scale: 1.025 }}
+        whileTap={{ scale: 0.98 }}
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.4 }}
+        transition={{ delay: 0.3, duration: 0.65 }}
+      >
+        <MessageSquare className="h-7 w-7 shrink-0 sm:h-9 sm:w-9" strokeWidth={2.2} />
+        <span>Construa minha loja</span>
+      </motion.button>
+    </div>
+  </section>
+);
