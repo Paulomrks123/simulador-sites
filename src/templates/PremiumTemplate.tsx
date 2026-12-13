@@ -625,11 +625,6 @@ export const PremiumTemplate: React.FC<SiteTemplateProps> = ({
         variant="premium"
       />
 
-      <FinalConversionSection
-        layoutLabel="2. Luxo"
-        onClick={() => openInquiry('Construa minha loja')}
-      />
-
       {/* Footer */}
       <footer
         className="py-10 px-4 @3xl:px-10 border-t"
@@ -657,6 +652,11 @@ export const PremiumTemplate: React.FC<SiteTemplateProps> = ({
           <span>Modelo Premium · Demonstração comercial</span>
         </div>
       </footer>
+
+      <FinalConversionSection
+        layoutLabel="2. Luxo"
+        onClick={() => openInquiry('Quero meu site')}
+      />
 
       <DemoInquiryModal
         isOpen={inquiryState.open}
