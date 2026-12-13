@@ -848,24 +848,24 @@ export const FinalConversionSection: React.FC<{
   const reduceMotion = useReducedMotion();
   return (
   <section className="krya-final-cta relative isolate overflow-hidden text-center px-4 sm:px-6 py-20 sm:py-24 lg:py-28" style={{ background: 'linear-gradient(180deg, #0A162B 0%, #081225 48%, #070D1B 100%)', color: '#F8FAFC' }}>
-    {/* Onda superior redesenhada: traço limpo, curvas amplas e movimento suave. */}
-    <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-20 sm:h-24 overflow-hidden" aria-hidden="true">
+    {/* Divisor delicado com duas ondas contínuas: branca acima e azul abaixo. */}
+    <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-9 sm:h-11 overflow-hidden" aria-hidden="true">
       <motion.svg
-        viewBox="0 0 2880 100"
+        viewBox="0 0 2880 54"
         preserveAspectRatio="none"
-        className="absolute -top-3 left-0 h-full w-[200%]"
+        className="absolute inset-0 h-full w-[200%]"
         animate={reduceMotion ? { x: '0%' } : { x: ['0%', '-50%'] }}
-        transition={reduceMotion ? { duration: 0 } : { duration: 20, repeat: Infinity, ease: 'linear' }}
+        transition={reduceMotion ? { duration: 0 } : { duration: 24, repeat: Infinity, ease: 'linear' }}
       >
-        <g fill="none" stroke="#FFFFFF" strokeLinecap="round">
-          <path d="M0 42 C120 4 240 4 360 42 S600 80 720 42 S960 4 1080 42 S1320 80 1440 42" strokeWidth="3" opacity="0.9" />
-          <path d="M1440 42 C1560 4 1680 4 1800 42 S2040 80 2160 42 S2400 4 2520 42 S2760 80 2880 42" strokeWidth="3" opacity="0.9" />
-          <path d="M0 65 C150 30 270 30 420 65 S690 100 840 65 S1110 30 1260 65 S1380 82 1440 65" strokeWidth="1.8" opacity="0.48" />
-          <path d="M1440 65 C1590 30 1710 30 1860 65 S2130 100 2280 65 S2550 30 2700 65 S2820 82 2880 65" strokeWidth="1.8" opacity="0.48" />
-        </g>
-        <g fill="#FFFFFF" opacity="0.7">
-          <circle cx="250" cy="15" r="2.5" /><circle cx="920" cy="18" r="2" /><circle cx="1210" cy="12" r="2.5" />
-          <circle cx="1690" cy="15" r="2.5" /><circle cx="2360" cy="18" r="2" /><circle cx="2650" cy="12" r="2.5" />
+        <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M0 19 C120 7 240 7 360 19 S600 31 720 19 S960 7 1080 19 S1320 31 1440 19"
+            stroke="#FFFFFF" strokeWidth="1.6" opacity="0.92" />
+          <path d="M1440 19 C1560 7 1680 7 1800 19 S2040 31 2160 19 S2400 7 2520 19 S2760 31 2880 19"
+            stroke="#FFFFFF" strokeWidth="1.6" opacity="0.92" />
+          <path d="M0 27 C120 15 240 15 360 27 S600 39 720 27 S960 15 1080 27 S1320 39 1440 27"
+            stroke="#8CCBFF" strokeWidth="1.8" opacity="0.9" />
+          <path d="M1440 27 C1560 15 1680 15 1800 27 S2040 39 2160 27 S2400 15 2520 27 S2760 39 2880 27"
+            stroke="#8CCBFF" strokeWidth="1.8" opacity="0.9" />
         </g>
       </motion.svg>
     </div>
