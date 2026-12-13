@@ -2,6 +2,8 @@ import { CategoryBundle } from '../../types/simulator';
 
 import FONO_PHOTO_ASSET from '../../assets/images/fono_speech_clinic_1797196176828.jpg.asset.json';
 const FONO_PHOTO = FONO_PHOTO_ASSET.url;
+const FONO_PHOTO_DETAIL_2 = 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1600&q=85';
+const FONO_PHOTO_DETAIL_3 = 'https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1600&q=85';
 
 const bundle: CategoryBundle = {
   id: 'fonoaudiologia',
