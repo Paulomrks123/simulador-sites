@@ -501,3 +501,151 @@
   }
 }
 
+
+
+/* KRYA RESPONSIVE SYSTEM — página principal, comparação e todos os sites demonstrativos.
+   Breakpoints reais de viewport + container; cobre celulares compactos, tablets e telas amplas. */
+:root {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #root { width: 100%; min-width: 320px; max-width: 100%; }
+body { margin: 0; }
+img, video, canvas, iframe, svg { max-width: 100%; }
+button, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+main, section, header, footer, nav, article { min-width: 0; }
+.site-demo-shell { width: 100%; max-width: 100%; overflow-x: clip; }
+.site-demo-shell * { min-width: 0; }
+.site-demo-shell img { height: auto; }
+.site-demo-shell button, .site-demo-shell a { touch-action: manipulation; }
+.site-demo-shell input, .site-demo-shell textarea, .site-demo-shell select { max-width: 100%; }
+
+/* Tablets em retrato e paisagem estreita */
+@media (max-width: 1023px) {
+  .site-demo-shell .max-w-6xl { width: 100%; }
+  .site-demo-shell section { scroll-margin-top: 4.5rem; }
+  .site-demo-shell .grid { min-width: 0; }
+  .site-demo-shell [class*="col-span-"] { min-width: 0; }
+}
+
+/* Smartphones e telas estreitas */
+@media (max-width: 639px) {
+  html { scroll-padding-top: 4rem; }
+  .site-demo-shell { font-size: 15px; }
+  .site-demo-shell header > div,
+  .site-demo-shell header .max-w-6xl {
+    min-height: 3.5rem;
+    height: auto;
+    gap: .5rem;
+  }
+  .site-demo-shell header button { max-width: 100%; }
+  .site-demo-shell section { scroll-margin-top: 4rem; }
+  .site-demo-shell section.py-12,
+  .site-demo-shell section[class*="py-16"],
+  .site-demo-shell section[class*="py-20"] { padding-top: 2.75rem; padding-bottom: 2.75rem; }
+  .site-demo-shell .max-w-6xl,
+  .site-demo-shell .max-w-5xl,
+  .site-demo-shell .max-w-4xl,
+  .site-demo-shell .max-w-3xl,
+  .site-demo-shell .max-w-2xl {
+    max-width: 100%;
+  }
+  .site-demo-shell .max-w-6xl.mx-auto,
+  .site-demo-shell .max-w-5xl.mx-auto,
+  .site-demo-shell .max-w-4xl.mx-auto,
+  .site-demo-shell .max-w-3xl.mx-auto,
+  .site-demo-shell .max-w-2xl.mx-auto {
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+  .site-demo-shell .grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 1.125rem;
+  }
+  .site-demo-shell [class*="col-span-"] { grid-column: auto / span 1 !important; }
+  .site-demo-shell h1 {
+    font-size: clamp(1.8rem, 8vw, 2.55rem) !important;
+    line-height: 1.08;
+    letter-spacing: -.035em;
+  }
+  .site-demo-shell h2 {
+    font-size: clamp(1.35rem, 6vw, 1.9rem);
+    line-height: 1.15;
+  }
+  .site-demo-shell h3 { font-size: clamp(1.05rem, 4.8vw, 1.3rem); }
+  .site-demo-shell p { overflow-wrap: anywhere; }
+  .site-demo-shell .flex-wrap { row-gap: .65rem; }
+  .site-demo-shell .krya-metallic-cta,
+  .site-demo-shell button[class*="min-h-"] { min-height: 44px; }
+  .site-demo-shell .rounded-2xl { border-radius: 1rem; }
+  .site-demo-shell .p-8 { padding: 1.125rem; }
+  .site-demo-shell .p-6 { padding: 1rem; }
+  .site-demo-shell .p-5 { padding: .9rem; }
+  .site-demo-shell .gap-8 { gap: 1.25rem; }
+  .site-demo-shell .gap-12 { gap: 1.5rem; }
+  .site-demo-shell .aspect-[4\/3] { aspect-ratio: 4 / 3; }
+  .site-demo-shell .aspect-[16\/10] { aspect-ratio: 16 / 10; }
+  .site-demo-shell form .grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .site-demo-shell input,
+  .site-demo-shell textarea,
+  .site-demo-shell select { width: 100%; min-height: 46px; font-size: 16px; }
+  .site-demo-shell textarea { min-height: 108px; }
+  .site-demo-shell [role="dialog"] { padding: .75rem; }
+  .site-demo-shell [role="dialog"] > div { max-height: calc(100dvh - 1.5rem); overflow-y: auto; }
+  .site-demo-shell footer,
+  .site-demo-shell [class*="footer"] { overflow-wrap: anywhere; }
+  .site-demo-shell .sticky { top: 0; }
+  .site-demo-shell .shadow-2xl { box-shadow: 0 14px 34px -18px rgba(0,0,0,.55); }
+}
+
+/* Celulares compactos: 320–359px, sem botões ou cabeçalhos cortados */
+@media (max-width: 359px) {
+  .site-demo-shell header .max-w-6xl { padding-left: .7rem; padding-right: .7rem; }
+  .site-demo-shell header button { font-size: .72rem; }
+  .site-demo-shell .max-w-6xl.mx-auto,
+  .site-demo-shell .max-w-5xl.mx-auto,
+  .site-demo-shell .max-w-4xl.mx-auto,
+  .site-demo-shell .max-w-3xl.mx-auto,
+  .site-demo-shell .max-w-2xl.mx-auto {
+    padding-left: .75rem;
+    padding-right: .75rem;
+  }
+  .site-demo-shell .px-4 { padding-left: .75rem; padding-right: .75rem; }
+  .site-demo-shell .px-5,
+  .site-demo-shell .px-6 { padding-left: .85rem; padding-right: .85rem; }
+  .site-demo-shell .flex-wrap > button { flex: 1 1 100%; width: 100%; }
+}
+
+/* Página principal e comparação: fluid layout e controles acessíveis em touch */
+@media (max-width: 639px) {
+  body > div { max-width: 100vw; }
+  main { min-width: 0; }
+  main .max-w-\[1440px\],
+  main .max-w-\[1200px\],
+  main .max-w-\[1280px\] { width: 100%; max-width: 100%; }
+  main .grid { min-width: 0; }
+  main [class*="grid-cols-"] { min-width: 0; }
+  main button, main a { min-height: 42px; }
+  main input, main select, main textarea { min-width: 0; max-width: 100%; font-size: 16px; }
+  main h1 { font-size: clamp(1.8rem, 8vw, 2.6rem); line-height: 1.08; }
+  main p { overflow-wrap: anywhere; }
+  main .rounded-2xl { border-radius: 1rem; }
+  main .krya-safe-px { padding-left: max(.9rem, env(safe-area-inset-left)); padding-right: max(.9rem, env(safe-area-inset-right)); }
+  main .krya-safe-pb { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+}
+
+/* Telas médias: evita colunas apertadas em tablets pequenos e celulares grandes */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .site-demo-shell .grid[class*="grid-cols-3"],
+  main .grid[class*="grid-cols-3"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site-demo-shell .max-w-6xl,
+  main .max-w-\[1440px\] { max-width: 100%; }
+}
+
+/* Monitores ultrawide: mantém leitura confortável e não estica linhas */
+@media (min-width: 1600px) {
+  .site-demo-shell .max-w-6xl { max-width: 76rem; }
+  main .max-w-\[1440px\] { max-width: 90rem; }
+}
