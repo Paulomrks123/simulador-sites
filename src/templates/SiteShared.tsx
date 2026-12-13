@@ -50,14 +50,14 @@ export const DemoInquiryModal: React.FC<DemoInquiryModalProps> = ({
   const btnTextOnAccent = palette.isDarkPage ? '#111215' : '#FFFFFF';
 
   const message = [
-    'Olá! Gostei do site apresentado na KRYA.',
-    `Meu nome: ${visitorName.trim()}`,
-    `Nome da empresa: ${companyName.trim() || 'Minha Empresa'}`,
-    `Nicho escolhido: ${categoryName || 'Não informado'}`,
-    `Layout escolhido: ${layoutLabel}`,
-    serviceName ? `Interesse: ${serviceName}` : null,
-    'Gostaria de solicitar a personalização deste site.',
-  ].filter(Boolean).join('\\n');
+    `Olá! Eu gostei do Layout: ${layoutLabel}`,
+    `Meu Nicho: ${categoryName || 'Não informado'}`,
+    `Loja: ${companyName.trim() || 'Não informado'}`,
+    'Vamos personalizar para ficar a cara da minha empresa.',
+    'Fico aguardando resposta.',
+    '',
+    `Nome: ${visitorName.trim()}`,
+  ].join('\\n');
 
   const whatsappUrl = visitorName.trim() && whatsappNumber
     ? buildWhatsAppUrl(whatsappNumber, message)
