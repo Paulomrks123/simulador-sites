@@ -910,8 +910,8 @@ export const FinalConversionSection: React.FC<{
         onClick={onClick}
         className="krya-metallic-cta krya-final-cta-button inline-flex min-h-[76px] w-full max-w-[620px] items-center justify-center gap-4 rounded-full px-7 py-5 text-xl font-bold text-[#052014] shadow-[0_14px_38px_rgba(34,197,94,.22)] transition-all duration-300 hover:-translate-y-1 hover:brightness-105 active:scale-[.98] sm:min-h-[92px] sm:text-2xl"
         style={{ background: 'linear-gradient(110deg, #8BFFC0 0%, #35E982 28%, #12B85A 62%, #087A3D 100%)', color: '#032313', boxShadow: 'inset 0 2px 1px rgba(255,255,255,.65), inset 0 -3px 5px rgba(0,45,22,.38), 0 14px 34px rgba(18,184,90,.32)' }}
-        whileHover={{ scale: 1.025 }}
-        whileTap={{ scale: 0.98 }}
+        whileHover={reduceMotion ? undefined : { scale: 1.025 }}
+        whileTap={reduceMotion ? undefined : { scale: 0.98 }}
         initial={reduceMotion ? false : { opacity: 0, y: 18 }}
         whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.4 }}
