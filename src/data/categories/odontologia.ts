@@ -188,7 +188,8 @@ const bundle: CategoryBundle = {
             title: 'Arquitetura do sorriso',
             subtitle: 'Proporção e naturalidade no planejamento estético',
             visual: {
-              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1600&q=85',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1600&q=85',
               alt: 'Estudo visual de harmonia dental',
               accentHex: '#1D5FA7',
               secondaryHex: '#60A5FA',
@@ -202,7 +203,8 @@ const bundle: CategoryBundle = {
             title: 'Precisão ortodôntica',
             subtitle: 'Acompanhamento gradual de alinhamento e oclusão',
             visual: {
-              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=1600&q=85',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=1600&q=85',
               alt: 'Estudo de alinhamento dentário',
               accentHex: '#0369A1',
               secondaryHex: '#93C5FD',
@@ -438,7 +440,8 @@ const bundle: CategoryBundle = {
             title: 'Planejamento de alinhamento',
             subtitle: 'Simetria e oclusão funcional',
             visual: {
-              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=1600&q=85',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=1600&q=85',
               alt: 'Ilustração de precisão ortodôntica',
               accentHex: '#60A5FA',
               secondaryHex: '#163A63',
@@ -452,7 +455,8 @@ const bundle: CategoryBundle = {
             title: 'Harmonia dental',
             subtitle: 'Proporções pensadas para naturalidade',
             visual: {
-              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1600&q=85',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1600&q=85',
               alt: 'Estudo de proporção do sorriso',
               accentHex: '#163A63',
               secondaryHex: '#C9B38C',
@@ -691,7 +695,8 @@ const bundle: CategoryBundle = {
             title: 'Harmonia do sorriso',
             subtitle: 'Planejamento estético e funcional',
             visual: {
-              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1600&q=85',
+              kind: 'photo',
+              src: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1600&q=85',
               alt: 'Ilustração minimalista de sorriso',
               accentHex: '#0284C7',
               secondaryHex: '#7DD3FC',
