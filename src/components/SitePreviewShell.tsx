@@ -91,8 +91,8 @@ export const SitePreviewShell: React.FC<SitePreviewShellProps> = ({
             className="inline-flex items-center gap-1.5 min-h-[38px] px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-slate-200 whitespace-nowrap shrink-0 transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Voltar aos 3 modelos</span>
-            <span className="sm:hidden">Modelos</span>
+            <span className="hidden sm:inline">Trocar empresa</span>
+            <span className="sm:hidden">Voltar</span>
           </button>
           <span className="hidden xl:inline-block text-xs text-slate-400 truncate max-w-[180px]">
             {companyName}
