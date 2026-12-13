@@ -848,24 +848,28 @@ export const FinalConversionSection: React.FC<{
   const reduceMotion = useReducedMotion();
   return (
   <section className="krya-final-cta relative isolate overflow-hidden text-center px-4 sm:px-6 py-20 sm:py-24 lg:py-28" style={{ background: 'linear-gradient(180deg, #0A162B 0%, #081225 48%, #070D1B 100%)', color: '#F8FAFC' }}>
-    {/* Divisor delicado com duas ondas contínuas: branca acima e azul abaixo. */}
-    <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-9 sm:h-11 overflow-hidden" aria-hidden="true">
+    {/* Divisor de três linhas fluidas, alongadas e em movimento contínuo. */}
+    <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-10 sm:h-12 overflow-hidden" aria-hidden="true">
       <motion.svg
-        viewBox="0 0 2880 54"
+        viewBox="0 0 2880 60"
         preserveAspectRatio="none"
         className="absolute inset-0 h-full w-[200%]"
         animate={reduceMotion ? { x: '0%' } : { x: ['0%', '-50%'] }}
-        transition={reduceMotion ? { duration: 0 } : { duration: 24, repeat: Infinity, ease: 'linear' }}
+        transition={reduceMotion ? { duration: 0 } : { duration: 15, repeat: Infinity, ease: 'linear' }}
       >
         <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M0 19 C120 7 240 7 360 19 S600 31 720 19 S960 7 1080 19 S1320 31 1440 19"
-            stroke="#FFFFFF" strokeWidth="1.6" opacity="0.92" />
-          <path d="M1440 19 C1560 7 1680 7 1800 19 S2040 31 2160 19 S2400 7 2520 19 S2760 31 2880 19"
-            stroke="#FFFFFF" strokeWidth="1.6" opacity="0.92" />
-          <path d="M0 27 C120 15 240 15 360 27 S600 39 720 27 S960 15 1080 27 S1320 39 1440 27"
-            stroke="#8CCBFF" strokeWidth="1.8" opacity="0.9" />
-          <path d="M1440 27 C1560 15 1680 15 1800 27 S2040 39 2160 27 S2400 15 2520 27 S2760 39 2880 27"
-            stroke="#8CCBFF" strokeWidth="1.8" opacity="0.9" />
+          <path d="M0 16 C180 -1 300 -1 480 16 S780 33 960 16 S1260 -1 1440 16"
+            stroke="#FFFFFF" strokeWidth="1.45" opacity="0.95" />
+          <path d="M1440 16 C1620 -1 1740 -1 1920 16 S2220 33 2400 16 S2700 -1 2880 16"
+            stroke="#FFFFFF" strokeWidth="1.45" opacity="0.95" />
+          <path d="M0 27 C180 10 300 10 480 27 S780 44 960 27 S1260 10 1440 27"
+            stroke="#8CCBFF" strokeWidth="1.7" opacity="0.95" />
+          <path d="M1440 27 C1620 10 1740 10 1920 27 S2220 44 2400 27 S2700 10 2880 27"
+            stroke="#8CCBFF" strokeWidth="1.7" opacity="0.95" />
+          <path d="M0 38 C180 21 300 21 480 38 S780 55 960 38 S1260 21 1440 38"
+            stroke="#B9E2FF" strokeWidth="1.2" opacity="0.62" />
+          <path d="M1440 38 C1620 21 1740 21 1920 38 S2220 55 2400 38 S2700 21 2880 38"
+            stroke="#B9E2FF" strokeWidth="1.2" opacity="0.62" />
         </g>
       </motion.svg>
     </div>
@@ -914,8 +918,6 @@ export const FinalConversionSection: React.FC<{
         <p aria-hidden="true">&nbsp;</p>
         <p aria-hidden="true">&nbsp;</p>
       </motion.div>
-
-      <motion.span className="mb-8 text-4xl" aria-hidden="true" animate={reduceMotion ? undefined : { y: [0, -9, 0], rotate: [0, -7, 0] }} transition={reduceMotion ? { duration: 0 } : { duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}>🚀</motion.span>
 
       <motion.button
         type="button"
