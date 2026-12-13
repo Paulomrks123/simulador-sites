@@ -767,3 +767,35 @@ main button { max-width: 100%; white-space: normal; }
   .site-demo-shell { font-size: 1.02rem; }
   .site-demo-shell .max-w-6xl { max-width: 82rem; }
 }
+
+
+/* KRYA COMPACT DENSITY — redução proporcional da plataforma inteira. */
+html {
+  font-size: 14px;
+}
+body {
+  font-size: .9375rem;
+}
+.site-demo-shell {
+  font-size: .9375rem;
+}
+.site-preview-shell {
+  font-size: .9375rem;
+}
+.site-preview-toolbar {
+  min-height: 3.1rem;
+  padding-block: .35rem;
+}
+.site-preview-toolbar button {
+  min-height: 2.15rem;
+}
+@media (max-width: 639px) {
+  html { font-size: 14px; }
+  .site-demo-shell,
+  .site-preview-shell { font-size: .92rem; }
+  .site-demo-shell section[class*="py-"],
+  .site-demo-shell footer { scroll-margin-top: 3.5rem; }
+}
+@media (min-width: 1600px) {
+  html { font-size: 14px; }
+}
