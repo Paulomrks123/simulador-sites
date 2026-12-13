@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { X, MessageCircle, ExternalLink } from 'lucide-react';
+import { X, MessageCircle } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { getActiveWhatsAppNumber, buildWhatsAppUrl } from '../config/krya';
 import { CINEMATIC_EASE } from './CinematicMotion';
@@ -19,7 +19,7 @@ export const WhatsAppActionModal: React.FC<WhatsAppActionModalProps> = ({
   const activeNumber = useMemo(() => getActiveWhatsAppNumber(), []);
   const message = [
     'Olá! Gostei do modelo de site apresentado na KRYA.',
-    `Meu nome: ${contactName.trim() || 'Não informado'}`,
+    `Meu nome: ${contactName.trim()}`,
     `Nome da empresa: ${companyName.trim() || 'Minha Empresa'}`,
     `Nicho escolhido: ${categoryName || 'Ainda não escolhido'}`,
     `Modelo escolhido: ${modelLabel || 'Interesse inicial KRYA'}`,
@@ -36,7 +36,7 @@ export const WhatsAppActionModal: React.FC<WhatsAppActionModalProps> = ({
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           transition={{ duration: .2 }}
           className="fixed inset-0 z-[70] flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
-          role="dialog" aria-modal="true" aria-label="Solicitar criação do site pelo WhatsApp"
+          role="dialog" aria-modal="true" aria-label="Enviar mensagem para a KRYA"
           onClick={onClose}
         >
           <motion.div
@@ -45,48 +45,47 @@ export const WhatsAppActionModal: React.FC<WhatsAppActionModalProps> = ({
             exit={{ opacity: 0, scale: .96, y: 8 }}
             transition={{ duration: .24, ease: CINEMATIC_EASE }}
             onClick={(event) => event.stopPropagation()}
-            className="w-full max-w-md overflow-hidden rounded-2xl border border-white/15 bg-[#0D1322] text-slate-100 shadow-2xl"
+            className="w-full max-w-sm overflow-hidden rounded-2xl border border-[#24416d] bg-[#081326] text-slate-100 shadow-[0_24px_80px_rgba(0,0,0,.55)]"
           >
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+            <div className="flex items-center justify-between px-5 pb-2 pt-4">
               <div>
-                <p className="text-xs font-semibold tracking-wider text-[#D4AF37]">QUERO MEU SITE · KRYA</p>
-                <h3 className="mt-1 text-lg font-semibold">Vamos preparar sua mensagem</h3>
+                <p className="text-xs font-semibold tracking-wider text-[#a9c5f2]">KRYA · PROJETO DO SEU SITE</p>
+                <h3 className="mt-1 text-lg font-semibold text-white">Como podemos chamar você?</h3>
               </div>
-              <button type="button" onClick={onClose} aria-label="Fechar" className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-400 hover:bg-white/5 hover:text-white">
+              <button type="button" onClick={onClose} aria-label="Fechar" className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 hover:bg-white/5 hover:text-white">
                 <X className="h-5 w-5" />
               </button>
             </div>
             <form
-              className="space-y-5 p-5 sm:p-6"
+              className="space-y-4 px-5 pb-5 pt-3"
               onSubmit={(event) => {
                 event.preventDefault();
                 if (whatsappUrl) window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
               }}
             >
-              <div>
-                <label htmlFor="krya-contact-name" className="mb-2 block text-sm font-medium text-slate-200">Seu nome</label>
-                <input
-                  id="krya-contact-name"
-                  autoFocus
-                  required
-                  value={contactName}
-                  onChange={(event) => setContactName(event.target.value)}
-                  placeholder="Digite seu nome"
-                  className="min-h-12 w-full rounded-xl border border-white/15 bg-[#070B14] px-4 py-3 text-base text-white outline-none placeholder:text-slate-500 focus:border-[#D4AF37]"
-                />
-              </div>
-              <p className="text-xs leading-relaxed text-slate-400">
-                Sua mensagem será preenchida automaticamente com a empresa, o nicho e o modelo que você escolheu.
-              </p>
+              <input
+                id="krya-contact-name"
+                autoFocus
+                required
+                value={contactName}
+                onChange={(event) => setContactName(event.target.value)}
+                placeholder="Digite somente seu nome"
+                aria-label="Seu nome"
+                maxLength={80}
+                className="min-h-12 w-full rounded-xl border border-white/15 bg-[#050d1c] px-4 py-3 text-base text-white outline-none placeholder:text-slate-400 focus:border-[#8fb5ef] focus:ring-2 focus:ring-[#8fb5ef]/20"
+              />
               {activeNumber ? (
-                <button type="submit" disabled={!contactName.trim()} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#34EA80] to-[#1EC860] px-5 py-3 text-sm font-bold text-[#052313] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-40">
+                <button
+                  type="submit"
+                  disabled={!contactName.trim()}
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#34e879] to-[#19c964] px-5 py-3 text-sm font-bold text-[#052313] shadow-[0_10px_28px_-8px_rgba(34,197,94,.35)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-40"
+                >
                   <MessageCircle className="h-5 w-5" />
-                  <span>Continuar para o WhatsApp</span>
-                  <ExternalLink className="h-4 w-4" />
+                  <span>Enviar mensagem</span>
                 </button>
               ) : (
                 <p className="rounded-xl border border-amber-400/25 bg-amber-500/10 p-3 text-sm text-amber-100">
-                  O WhatsApp oficial da KRYA ainda não está configurado.
+                  O WhatsApp da KRYA ainda não está configurado.
                 </p>
               )}
             </form>
