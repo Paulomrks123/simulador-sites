@@ -5,6 +5,7 @@ import { GalleryItem } from '../types/simulator';
 import { VisualPlate } from '../components/VisualPlate';
 import {
   CloudAtmosphere,
+  FinalConversionSection,
   DemoInquiryModal,
   GalleryHoverHint,
   GalleryLightbox,
@@ -490,44 +491,16 @@ export const MinimalistaTemplate: React.FC<SiteTemplateProps> = ({
         </CinematicReveal>
       </section>
 
-      {/* Closing Quiet CTA */}
-      <section
-        className="relative isolate overflow-hidden py-14 @3xl:py-20 px-4 @3xl:px-8 border-t text-center"
-        style={{ backgroundColor: palette.surfaceBg, borderColor: palette.borderSubtle }}
-      >
-        <CloudAtmosphere palette={palette} />
-        <CinematicReveal className="relative z-10 max-w-xl mx-auto space-y-4">
-          <h2
-            className="font-semibold tracking-tight"
-            style={{
-              fontFamily: 'var(--font-display)',
-              fontSize: 'clamp(1.35rem, 2.5cqw, 2rem)',
-            }}
-          >
-            {model.closingSection.headline}
-          </h2>
-          <p className="text-sm leading-relaxed" style={{ color: palette.textSecondary }}>
-            {model.closingSection.description}
-          </p>
-          <div className="pt-2">
-            <button
-              type="button"
-              onClick={() => openInquiry('Quero criar meu site')}
-              className="krya-metallic-cta min-h-[52px] max-w-full inline-flex items-center justify-center gap-2.5 px-7 @3xl:px-9 py-4 rounded-full text-sm @3xl:text-base font-bold tracking-wide text-center whitespace-normal min-[360px]:whitespace-nowrap shadow-lg shadow-[#D4AF37]/20 transition-all duration-300 hover:brightness-110 hover:-translate-y-0.5 active:scale-[0.98]"
-              style={{ background: 'linear-gradient(110deg, #F1D98A 0%, #D4AF37 48%, #B88A24 100%)', color: '#101114' }}
-            >
-              <span>Quero criar meu site</span>
-              <ArrowRight className="w-4 h-4 shrink-0" />
-            </button>
-          </div>
-        </CinematicReveal>
-      </section>
-
       <InlineContactSection
         id="sim-min-contato"
         companyName={companyName}
         model={model}
         variant="minimalista"
+      />
+
+      <FinalConversionSection
+        layoutLabel="3. Minimalista"
+        onClick={() => openInquiry('Construa minha loja')}
       />
 
       {/* Minimal Footer */}
