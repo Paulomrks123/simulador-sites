@@ -92,7 +92,7 @@ export const DemoInquiryModal: React.FC<DemoInquiryModalProps> = ({
             onClick={(event) => event.stopPropagation()}
             className="w-full max-w-sm overflow-hidden rounded-2xl border p-5 shadow-2xl sm:p-6"
             style={{
-              backgroundColor: palette.pageBg,
+              backgroundColor: '#202A38',
               color: palette.textPrimary,
               borderColor: palette.borderSubtle,
             }}
@@ -848,20 +848,33 @@ export const FinalConversionSection: React.FC<{
   const reduceMotion = useReducedMotion();
   return (
   <section className="krya-final-cta relative isolate overflow-hidden text-center px-4 sm:px-6 py-20 sm:py-24 lg:py-28" style={{ background: 'linear-gradient(180deg, #0A162B 0%, #081225 48%, #070D1B 100%)', color: '#F8FAFC' }}>
-    {/* Duas ondas brancas em fluxo contínuo, com velocidades independentes. */}
-    <div className="pointer-events-none absolute inset-x-0 top-0 -translate-y-5 sm:-translate-y-8 h-16 sm:h-20 overflow-hidden" aria-hidden="true">
-      <motion.svg viewBox="0 0 2880 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-[200%]" animate={reduceMotion ? { x: '0%' } : { x: ['0%', '-50%'] }} transition={reduceMotion ? { duration: 0 } : { duration: 9, repeat: Infinity, ease: 'linear' }}>
-        <g fill="none" stroke="#FFFFFF" strokeWidth="2.8" strokeLinecap="round" opacity="0.95">
-          <path d="M0 48 C120 8 220 88 360 48 S600 8 740 48 S980 88 1120 48 S1360 8 1440 42" />
-          <path transform="translate(1440 0)" d="M0 48 C120 8 220 88 360 48 S600 8 740 48 S980 88 1120 48 S1360 8 1440 42" />
+    {/* Ondas ilustradas estilo desenho animado, totalmente visíveis e em movimento contínuo. */}
+    <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-24 sm:h-28 overflow-hidden" aria-hidden="true">
+      <motion.svg
+        viewBox="0 0 2880 120"
+        preserveAspectRatio="none"
+        className="absolute inset-0 h-full w-[200%]"
+        animate={reduceMotion ? { x: '0%' } : { x: ['0%', '-50%'] }}
+        transition={reduceMotion ? { duration: 0 } : { duration: 12, repeat: Infinity, ease: 'linear' }}
+      >
+        <g fill="none" stroke="#FFFFFF" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M0 54 C70 4 140 4 210 54 S350 104 420 54 S560 4 630 54 S770 104 840 54 S980 4 1050 54 S1190 104 1260 54 S1400 4 1440 32 L1440 54 C1370 104 1300 104 1230 54 S1090 4 1020 54 S880 104 810 54 S670 4 600 54 S460 104 390 54 S250 4 180 54 S40 104 0 78 Z" strokeWidth="3.2" opacity="0.96" />
+          <path transform="translate(1440 0)" d="M0 54 C70 4 140 4 210 54 S350 104 420 54 S560 4 630 54 S770 104 840 54 S980 4 1050 54 S1190 104 1260 54 S1400 4 1440 32 L1440 54 C1370 104 1300 104 1230 54 S1090 4 1020 54 S880 104 810 54 S670 4 600 54 S460 104 390 54 S250 4 180 54 S40 104 0 78 Z" strokeWidth="3.2" opacity="0.96" />
+        </g>
+        <g fill="none" stroke="#FFFFFF" strokeLinecap="round" opacity="0.62">
+          <path d="M0 78 C95 38 175 38 270 78 S445 118 540 78 S715 38 810 78 S985 118 1080 78 S1255 38 1350 78 S1420 98 1440 88" strokeWidth="2" />
+          <path transform="translate(1440 0)" d="M0 78 C95 38 175 38 270 78 S445 118 540 78 S715 38 810 78 S985 118 1080 78 S1255 38 1350 78 S1420 98 1440 88" strokeWidth="2" />
+        </g>
+        <g fill="#FFFFFF" opacity="0.8">
+          <circle cx="190" cy="18" r="3" /><circle cx="760" cy="18" r="2.5" /><circle cx="1320" cy="22" r="3" />
+          <circle cx="1630" cy="18" r="3" /><circle cx="2200" cy="18" r="2.5" /><circle cx="2760" cy="22" r="3" />
         </g>
       </motion.svg>
-      <motion.svg viewBox="0 0 2880 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-[200%]" animate={reduceMotion ? { x: '0%' } : { x: ['-50%', '0%'] }} transition={reduceMotion ? { duration: 0 } : { duration: 13, repeat: Infinity, ease: 'linear' }}>
-        <g fill="none" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" opacity="0.58">
-          <path d="M0 62 C130 22 230 102 380 62 S620 22 770 62 S1010 102 1160 62 S1380 22 1440 56" />
-          <path transform="translate(1440 0)" d="M0 62 C130 22 230 102 380 62 S620 22 770 62 S1010 102 1160 62 S1380 22 1440 56" />
-        </g>
-      </motion.svg>
+      <motion.div
+        className="absolute inset-0"
+        animate={reduceMotion ? { y: 0 } : { y: [0, 5, 0] }}
+        transition={reduceMotion ? { duration: 0 } : { duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+      />
     </div>
 
     <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center">
