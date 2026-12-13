@@ -118,7 +118,7 @@ export const SitePreviewShell: React.FC<SitePreviewShellProps> = ({
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <div className="hidden lg:flex items-center gap-1 p-1 rounded-lg bg-[#04070E] border border-white/10">
+          <div className="flex items-center gap-1 p-1 rounded-lg bg-[#04070E] border border-white/10">
             <button
               type="button"
               onClick={() => setViewportMode('desktop')}
