@@ -497,11 +497,6 @@ export const MinimalistaTemplate: React.FC<SiteTemplateProps> = ({
         variant="minimalista"
       />
 
-      <FinalConversionSection
-        layoutLabel="3. Minimalista"
-        onClick={() => openInquiry('Construa minha loja')}
-      />
-
       {/* Minimal Footer */}
       <footer
         className="py-8 px-4 @3xl:px-8 border-t text-xs"
@@ -522,6 +517,11 @@ export const MinimalistaTemplate: React.FC<SiteTemplateProps> = ({
           </div>
         </div>
       </footer>
+
+      <FinalConversionSection
+        layoutLabel="3. Minimalista"
+        onClick={() => openInquiry('Quero meu site')}
+      />
 
       <DemoInquiryModal
         isOpen={inquiryState.open}
