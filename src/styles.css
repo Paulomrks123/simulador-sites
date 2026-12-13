@@ -446,3 +446,58 @@
     animation: none !important;
   }
 }
+
+/* Final polish: photography and gallery motion across every institutional category. */
+.site-demo-shell img {
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  transition:
+    transform 850ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 650ms ease;
+}
+
+.site-demo-shell section [class*="overflow-hidden"] img,
+.site-demo-shell section .group img {
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-demo-shell section .group:hover img {
+    transform: scale(1.045) translateZ(0);
+    filter: saturate(1.12) contrast(1.025);
+  }
+  .site-demo-shell section a:hover img {
+    transform: scale(1.035) translateZ(0);
+  }
+}
+
+.site-demo-shell [data-cinematic-photo="true"] {
+  position: relative;
+  isolation: isolate;
+}
+
+.site-demo-shell [data-cinematic-photo="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 48%, color-mix(in srgb, var(--site-accent) 13%, transparent));
+  opacity: .42;
+  transition: opacity 500ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-demo-shell [data-cinematic-photo="true"]:hover::after {
+    opacity: .72;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-demo-shell img,
+  .site-demo-shell section .group:hover img,
+  .site-demo-shell section a:hover img {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
