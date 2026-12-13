@@ -848,14 +848,15 @@ export const FinalConversionSection: React.FC<{
   const reduceMotion = useReducedMotion();
   return (
   <section className="krya-final-cta relative isolate overflow-hidden text-center px-4 sm:px-6 py-20 sm:py-24 lg:py-28" style={{ background: 'linear-gradient(180deg, #0A162B 0%, #081225 48%, #070D1B 100%)', color: '#F8FAFC' }}>
-    <div className="pointer-events-none absolute inset-x-0 top-0 h-36 sm:h-48 overflow-hidden" aria-hidden="true">
-      <motion.svg viewBox="0 0 1440 260" preserveAspectRatio="none" className="absolute inset-0 h-full w-[112%] opacity-95" animate={reduceMotion ? { x: '0%' } : { x: ['-2%', '0%', '-2%'] }} transition={reduceMotion ? { duration: 0 } : { duration: 13, repeat: Infinity, ease: 'easeInOut' }}>
-        <path d="M0 86 C125 18 210 28 330 76 S535 142 660 78 S875 22 1000 78 S1210 130 1320 72 S1400 48 1440 58 L1440 260 L0 260Z" fill="#102A50" />
+    {/* Divisor orgânico: ondas animadas que separam o conteúdo anterior da chamada final. */}
+    <div className="pointer-events-none absolute inset-x-0 top-0 h-24 sm:h-32 overflow-hidden" aria-hidden="true">
+      <motion.svg viewBox="0 0 1440 150" preserveAspectRatio="none" className="absolute inset-0 h-full w-[118%]" animate={reduceMotion ? { x: '0%' } : { x: ['-3%', '0%', '-3%'] }} transition={reduceMotion ? { duration: 0 } : { duration: 12, repeat: Infinity, ease: 'easeInOut' }}>
+        <path d="M0 58 C115 8 205 104 340 57 S560 15 690 62 S900 112 1030 58 S1240 10 1360 55 S1420 68 1440 48 L1440 150 L0 150Z" fill="#102A50" />
       </motion.svg>
-      <motion.svg viewBox="0 0 1440 260" preserveAspectRatio="none" className="absolute inset-0 h-full w-[115%] opacity-90" animate={reduceMotion ? { x: '0%' } : { x: ['0%', '-2.5%', '0%'] }} transition={reduceMotion ? { duration: 0 } : { duration: 17, repeat: Infinity, ease: 'easeInOut' }}>
-        <path d="M0 126 C110 82 205 164 330 130 S520 70 650 126 S850 180 980 126 S1160 82 1290 130 S1390 142 1440 112 L1440 260 L0 260Z" fill="#09162B" />
+      <motion.svg viewBox="0 0 1440 150" preserveAspectRatio="none" className="absolute inset-0 h-full w-[120%] opacity-90" animate={reduceMotion ? { x: '0%' } : { x: ['0%', '-3.5%', '0%'] }} transition={reduceMotion ? { duration: 0 } : { duration: 16, repeat: Infinity, ease: 'easeInOut' }}>
+        <path d="M0 82 C130 38 220 120 360 82 S570 38 710 84 S920 126 1060 82 S1270 42 1390 80 S1425 88 1440 72 L1440 150 L0 150Z" fill="#09162B" />
       </motion.svg>
-      <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-blue-300/20 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#D4AF37]/35 to-transparent" />
     </div>
 
     <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center">
