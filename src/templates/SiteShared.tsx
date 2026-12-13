@@ -848,13 +848,19 @@ export const FinalConversionSection: React.FC<{
   const reduceMotion = useReducedMotion();
   return (
   <section className="krya-final-cta relative isolate overflow-hidden text-center px-4 sm:px-6 py-20 sm:py-24 lg:py-28" style={{ background: 'linear-gradient(180deg, #0A162B 0%, #081225 48%, #070D1B 100%)', color: '#F8FAFC' }}>
-    {/* Duas linhas brancas de onda, elevadas para formar um divisor leve e elegante. */}
+    {/* Duas ondas brancas em fluxo contínuo, com velocidades independentes. */}
     <div className="pointer-events-none absolute inset-x-0 top-0 -translate-y-5 sm:-translate-y-8 h-16 sm:h-20 overflow-hidden" aria-hidden="true">
-      <motion.svg viewBox="0 0 1440 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-[125%]" animate={reduceMotion ? { x: '0%' } : { x: ['-4%', '0%', '-4%'] }} transition={reduceMotion ? { duration: 0 } : { duration: 10, repeat: Infinity, ease: 'easeInOut' }}>
-        <path d="M0 48 C120 8 220 88 360 48 S600 8 740 48 S980 88 1120 48 S1360 8 1440 42" fill="none" stroke="#FFFFFF" strokeWidth="2.8" strokeLinecap="round" opacity="0.95" />
+      <motion.svg viewBox="0 0 2880 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-[200%]" animate={reduceMotion ? { x: '0%' } : { x: ['0%', '-50%'] }} transition={reduceMotion ? { duration: 0 } : { duration: 9, repeat: Infinity, ease: 'linear' }}>
+        <g fill="none" stroke="#FFFFFF" strokeWidth="2.8" strokeLinecap="round" opacity="0.95">
+          <path d="M0 48 C120 8 220 88 360 48 S600 8 740 48 S980 88 1120 48 S1360 8 1440 42" />
+          <path transform="translate(1440 0)" d="M0 48 C120 8 220 88 360 48 S600 8 740 48 S980 88 1120 48 S1360 8 1440 42" />
+        </g>
       </motion.svg>
-      <motion.svg viewBox="0 0 1440 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-[125%]" animate={reduceMotion ? { x: '0%' } : { x: ['0%', '-5%', '0%'] }} transition={reduceMotion ? { duration: 0 } : { duration: 14, repeat: Infinity, ease: 'easeInOut' }}>
-        <path d="M0 62 C130 22 230 102 380 62 S620 22 770 62 S1010 102 1160 62 S1380 22 1440 56" fill="none" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" opacity="0.58" />
+      <motion.svg viewBox="0 0 2880 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-[200%]" animate={reduceMotion ? { x: '0%' } : { x: ['-50%', '0%'] }} transition={reduceMotion ? { duration: 0 } : { duration: 13, repeat: Infinity, ease: 'linear' }}>
+        <g fill="none" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" opacity="0.58">
+          <path d="M0 62 C130 22 230 102 380 62 S620 22 770 62 S1010 102 1160 62 S1380 22 1440 56" />
+          <path transform="translate(1440 0)" d="M0 62 C130 22 230 102 380 62 S620 22 770 62 S1010 102 1160 62 S1380 22 1440 56" />
+        </g>
       </motion.svg>
     </div>
 
