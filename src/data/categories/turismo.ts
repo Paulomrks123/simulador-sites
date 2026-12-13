@@ -176,7 +176,7 @@ const bundle: CategoryBundle = {
             title: 'Roteiros de arquipélago',
             subtitle: 'Combinações de praia, trilhas leves e gastronomia local',
             visual: {
-              kind: 'turismo-archipelago',
+              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1600&q=85',
               alt: 'Mapa estilizado de arquipélago turístico',
               accentHex: '#0EA5E9',
               secondaryHex: '#2DD4BF',
@@ -444,7 +444,7 @@ const bundle: CategoryBundle = {
             title: 'Rotas tropicais',
             subtitle: 'Planejamento marítimo e ilhas conectadas',
             visual: {
-              kind: 'turismo-archipelago',
+              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1600&q=85',
               alt: 'Arquipélago em azul profundo e turquesa',
               accentHex: '#2DD4BF',
               secondaryHex: '#0C4A6E',
@@ -695,7 +695,7 @@ const bundle: CategoryBundle = {
             title: 'Roteiros integrados',
             subtitle: 'Conexões e paradas planejadas',
             visual: {
-              kind: 'turismo-archipelago',
+              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1600&q=85',
               alt: 'Roteiro minimalista de ilhas',
               accentHex: '#0284C7',
               secondaryHex: '#5EEAD4',
