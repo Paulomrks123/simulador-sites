@@ -14,7 +14,7 @@ import {
   Navigation,
   MessageCircle,
 } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { FaqItem, GalleryItem, ModelPalette, SiteModelData } from '../types/simulator';
 import { VisualPlate } from '../components/VisualPlate';
 import { getActiveWhatsAppNumber, buildWhatsAppUrl } from '../config/krya';
@@ -840,17 +840,19 @@ export const CloudAtmosphere: React.FC<{ palette: ModelPalette }> = ({ palette }
 );
 
 
-/** CTA final de conversão inspirado na referência enviada: ondas, título cinético e botão WhatsApp. */
+/** CTA final de conversão: movimento cinematográfico adaptado a prefers-reduced-motion. */
 export const FinalConversionSection: React.FC<{
   onClick: () => void;
   layoutLabel: string;
-}> = ({ onClick, layoutLabel }) => (
+}> = ({ onClick, layoutLabel }) => {
+  const reduceMotion = useReducedMotion();
+  return (
   <section className="krya-final-cta relative isolate overflow-hidden text-center px-4 sm:px-6 py-20 sm:py-24 lg:py-28" style={{ background: 'linear-gradient(180deg, #0A162B 0%, #081225 48%, #070D1B 100%)', color: '#F8FAFC' }}>
     <div className="pointer-events-none absolute inset-x-0 top-0 h-36 sm:h-48 overflow-hidden" aria-hidden="true">
-      <motion.svg viewBox="0 0 1440 260" preserveAspectRatio="none" className="absolute inset-0 h-full w-[112%] opacity-95" animate={{ x: ['-2%', '0%', '-2%'] }} transition={{ duration: 13, repeat: Infinity, ease: 'easeInOut' }}>
+      <motion.svg viewBox="0 0 1440 260" preserveAspectRatio="none" className="absolute inset-0 h-full w-[112%] opacity-95" animate={reduceMotion ? { x: '0%' } : { x: ['-2%', '0%', '-2%'] }} transition={reduceMotion ? { duration: 0 } : { duration: 13, repeat: Infinity, ease: 'easeInOut' }}>
         <path d="M0 86 C125 18 210 28 330 76 S535 142 660 78 S875 22 1000 78 S1210 130 1320 72 S1400 48 1440 58 L1440 260 L0 260Z" fill="#102A50" />
       </motion.svg>
-      <motion.svg viewBox="0 0 1440 260" preserveAspectRatio="none" className="absolute inset-0 h-full w-[115%] opacity-90" animate={{ x: ['0%', '-2.5%', '0%'] }} transition={{ duration: 17, repeat: Infinity, ease: 'easeInOut' }}>
+      <motion.svg viewBox="0 0 1440 260" preserveAspectRatio="none" className="absolute inset-0 h-full w-[115%] opacity-90" animate={reduceMotion ? { x: '0%' } : { x: ['0%', '-2.5%', '0%'] }} transition={reduceMotion ? { duration: 0 } : { duration: 17, repeat: Infinity, ease: 'easeInOut' }}>
         <path d="M0 126 C110 82 205 164 330 130 S520 70 650 126 S850 180 980 126 S1160 82 1290 130 S1390 142 1440 112 L1440 260 L0 260Z" fill="#09162B" />
       </motion.svg>
       <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-blue-300/20 to-transparent" />
@@ -859,8 +861,8 @@ export const FinalConversionSection: React.FC<{
     <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center">
       <motion.p
         className="mb-8 text-base font-semibold tracking-wide text-blue-200 sm:mb-9 sm:text-xl lg:text-2xl"
-        initial={{ opacity: 0, y: 14 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+        whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.5 }}
         transition={{ duration: 0.65 }}
       >
@@ -870,19 +872,19 @@ export const FinalConversionSection: React.FC<{
       <motion.h2
         className="krya-final-title mb-7 max-w-5xl text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl"
         style={{ fontFamily: 'var(--font-serif-editorial, var(--font-display, Georgia, serif))', textWrap: 'balance', textShadow: '0 0 28px rgba(147,197,253,.10)' }}
-        initial={{ opacity: 0, y: 24, filter: 'blur(8px)' }}
-        whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+        initial={reduceMotion ? false : { opacity: 0, y: 24, filter: 'blur(8px)' }}
+        whileInView={reduceMotion ? undefined : { opacity: 1, y: 0, filter: 'blur(0px)' }}
         viewport={{ once: true, amount: 0.45 }}
-        animate={{ textShadow: ['0 0 18px rgba(147,197,253,.08)', '0 0 34px rgba(147,197,253,.24)', '0 0 18px rgba(147,197,253,.08)'] }}
-        transition={{ opacity: { duration: 0.8 }, y: { duration: 0.8 }, filter: { duration: 0.8 }, textShadow: { duration: 4.5, repeat: Infinity, ease: 'easeInOut' } }}
+        animate={reduceMotion ? undefined : { textShadow: ['0 0 18px rgba(147,197,253,.08)', '0 0 34px rgba(147,197,253,.24)', '0 0 18px rgba(147,197,253,.08)'] }}
+        transition={reduceMotion ? { duration: 0 } : { opacity: { duration: 0.8 }, y: { duration: 0.8 }, filter: { duration: 0.8 }, textShadow: { duration: 4.5, repeat: Infinity, ease: 'easeInOut' } }}
       >
         Gostou desse layout?
       </motion.h2>
 
       <motion.p
         className="mb-5 max-w-4xl text-xl font-medium leading-relaxed text-orange-400 sm:text-2xl md:text-3xl lg:text-4xl"
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+        whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.4 }}
         transition={{ delay: 0.12, duration: 0.7 }}
       >
@@ -892,8 +894,8 @@ export const FinalConversionSection: React.FC<{
 
       <motion.div
         className="mb-8 space-y-2 text-base leading-relaxed text-slate-200 sm:text-xl md:text-2xl"
-        initial={{ opacity: 0, y: 14 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+        whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.4 }}
         transition={{ delay: 0.22, duration: 0.7 }}
       >
@@ -901,7 +903,7 @@ export const FinalConversionSection: React.FC<{
         <p aria-hidden="true">&nbsp;</p>
       </motion.div>
 
-      <motion.span className="mb-8 text-4xl" aria-hidden="true" animate={{ y: [0, -9, 0], rotate: [0, -7, 0] }} transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}>🚀</motion.span>
+      <motion.span className="mb-8 text-4xl" aria-hidden="true" animate={reduceMotion ? undefined : { y: [0, -9, 0], rotate: [0, -7, 0] }} transition={reduceMotion ? { duration: 0 } : { duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}>🚀</motion.span>
 
       <motion.button
         type="button"
@@ -910,8 +912,8 @@ export const FinalConversionSection: React.FC<{
         style={{ background: 'linear-gradient(110deg, #8BFFC0 0%, #35E982 28%, #12B85A 62%, #087A3D 100%)', color: '#032313', boxShadow: 'inset 0 2px 1px rgba(255,255,255,.65), inset 0 -3px 5px rgba(0,45,22,.38), 0 14px 34px rgba(18,184,90,.32)' }}
         whileHover={{ scale: 1.025 }}
         whileTap={{ scale: 0.98 }}
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+        whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.4 }}
         transition={{ delay: 0.3, duration: 0.65 }}
       >
@@ -920,4 +922,5 @@ export const FinalConversionSection: React.FC<{
       </motion.button>
     </div>
   </section>
-);
+  );
+};
