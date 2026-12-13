@@ -627,11 +627,6 @@ export const ModernoTemplate: React.FC<SiteTemplateProps> = ({
         variant="moderno"
       />
 
-      <FinalConversionSection
-        layoutLabel="1. Moderno"
-        onClick={() => openInquiry('Construa minha loja')}
-      />
-
       {/* Footer */}
       <footer
         className="py-10 px-4 @3xl:px-8 border-t"
@@ -683,6 +678,11 @@ export const ModernoTemplate: React.FC<SiteTemplateProps> = ({
           <span>Modelo Moderno · Demonstração comercial</span>
         </div>
       </footer>
+
+      <FinalConversionSection
+        layoutLabel="1. Moderno"
+        onClick={() => openInquiry('Quero meu site')}
+      />
 
       <DemoInquiryModal
         isOpen={inquiryState.open}
