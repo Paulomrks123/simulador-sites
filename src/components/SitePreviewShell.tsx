@@ -4,7 +4,6 @@ import {
   Monitor,
   Tablet,
   Smartphone,
-  MessageCircle,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { CategoryBundle, ModelStyleId } from '../types/simulator';
@@ -12,9 +11,6 @@ import { ModernoTemplate } from '../templates/ModernoTemplate';
 import { PremiumTemplate } from '../templates/PremiumTemplate';
 import { MinimalistaTemplate } from '../templates/MinimalistaTemplate';
 import {
-  buildWhatsAppMessage,
-  buildWhatsAppUrl,
-  getActiveWhatsAppNumber,
 } from '../config/krya';
 import {
   CINEMATIC_EASE,
@@ -52,12 +48,6 @@ export const SitePreviewShell: React.FC<SitePreviewShellProps> = ({
   const previewScrollRef = useRef<HTMLDivElement>(null);
   const activeModel = bundle.models[activeStyle];
   const modelLabel = `Modelo ${Number(activeModel.modelNumber)}: ${activeModel.styleLabel}`;
-
-  const activePhone = getActiveWhatsAppNumber();
-  const directWhatsAppUrl = buildWhatsAppUrl(
-    activePhone,
-    buildWhatsAppMessage(companyName, bundle.name, modelLabel)
-  );
 
   useEffect(() => {
     if (viewportMode === 'desktop') {
@@ -176,28 +166,7 @@ export const SitePreviewShell: React.FC<SitePreviewShellProps> = ({
             </button>
           </div>
 
-          {directWhatsAppUrl ? (
-            <a
-              href={directWhatsAppUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="krya-metallic-cta inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 sm:px-5 py-2 rounded-full bg-gradient-to-r from-[#34EA80] to-[#1EC860] text-[#052313] text-[11px] sm:text-xs font-bold whitespace-nowrap shrink-0 shadow-[0_10px_28px_-8px_rgba(34,197,94,0.45)] hover:brightness-105 transition-all"
-            >
-              <MessageCircle className="w-3.5 h-3.5" />
-              <span className="hidden min-[380px]:inline">QUERO MEU SITE</span>
-              <span className="min-[380px]:hidden">QUERO</span>
-            </a>
-          ) : (
-            <button
-              type="button"
-              onClick={() => onRequestWhatsApp(modelLabel)}
-              className="krya-metallic-cta inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 sm:px-5 py-2 rounded-full bg-gradient-to-r from-[#34EA80] to-[#1EC860] text-[#052313] text-[11px] sm:text-xs font-bold whitespace-nowrap shrink-0 shadow-[0_10px_28px_-8px_rgba(34,197,94,0.45)] hover:brightness-105 transition-all"
-            >
-              <MessageCircle className="w-3.5 h-3.5" />
-              <span className="hidden min-[380px]:inline">QUERO MEU SITE</span>
-              <span className="min-[380px]:hidden">QUERO</span>
-            </button>
-          )}
+
         </div>
       </div>
 
