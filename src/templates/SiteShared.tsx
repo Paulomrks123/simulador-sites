@@ -977,7 +977,7 @@ export const FinalConversionSection: React.FC<{
         transition={{ delay: 0.3, duration: 0.65 }}
       >
         <MessageSquare className="h-7 w-7 shrink-0 sm:h-9 sm:w-9" strokeWidth={2.2} />
-        <span>Construa minha loja</span>
+        <span>Quero meu site</span>
       </motion.button>
     </div>
   </section>
