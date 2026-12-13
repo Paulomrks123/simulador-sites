@@ -11,6 +11,7 @@ import { CategoryBundle, ModelStyleId } from '../types/simulator';
 import { ModernoTemplate } from '../templates/ModernoTemplate';
 import { PremiumTemplate } from '../templates/PremiumTemplate';
 import { MinimalistaTemplate } from '../templates/MinimalistaTemplate';
+import { SiteSalesCTA } from './SiteSalesCTA';
 import {
   AtmosphericBackdrop,
   CINEMATIC_EASE,
@@ -285,6 +286,8 @@ export const ModelComparison: React.FC<ModelComparisonProps> = ({
           })}
         </section>
       </main>
+
+      <SiteSalesCTA onRequestWhatsApp={onRequestWhatsApp} />
     </div>
   );
 };
