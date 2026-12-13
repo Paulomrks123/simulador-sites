@@ -92,7 +92,7 @@ export const DemoInquiryModal: React.FC<DemoInquiryModalProps> = ({
             onClick={(event) => event.stopPropagation()}
             className="w-full max-w-sm overflow-hidden rounded-2xl border p-5 shadow-2xl sm:p-6"
             style={{
-              backgroundColor: palette.surfaceBg,
+              backgroundColor: palette.pageBg,
               color: palette.textPrimary,
               borderColor: palette.borderSubtle,
             }}
