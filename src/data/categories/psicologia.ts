@@ -173,7 +173,7 @@ const bundle: CategoryBundle = {
             title: 'Horizonte emocional',
             subtitle: 'Construção gradual de clareza interna',
             visual: {
-              kind: 'psico-horizon',
+              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1600&q=85',
               alt: 'Composição de serenidade emocional',
               accentHex: '#52796F',
               secondaryHex: '#D8C7B4',
@@ -187,7 +187,7 @@ const bundle: CategoryBundle = {
             title: 'Equilíbrio cotidiano',
             subtitle: 'Pausas para reorganizar pensamentos e limites',
             visual: {
-              kind: 'psico-balance',
+              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=1600&q=85',
               alt: 'Composição visual de equilíbrio',
               accentHex: '#6B7F6E',
               secondaryHex: '#B89F83',
@@ -201,7 +201,7 @@ const bundle: CategoryBundle = {
             title: 'Atendimento online reservado',
             subtitle: 'Acolhimento com privacidade onde você estiver',
             visual: {
-              kind: 'psico-horizon',
+              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1600&q=85',
               alt: 'Representação de atendimento online acolhedor',
               accentHex: '#355747',
               secondaryHex: '#C9B79C',
@@ -438,7 +438,7 @@ const bundle: CategoryBundle = {
             title: 'Luz e contemplação',
             subtitle: 'Calma para organizar ideias e sentimentos',
             visual: {
-              kind: 'psico-balance',
+              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=1600&q=85',
               alt: 'Composição contemplativa em verde musgo',
               accentHex: '#C5AA84',
               secondaryHex: '#2A4035',
@@ -452,7 +452,7 @@ const bundle: CategoryBundle = {
             title: 'Diálogo terapêutico',
             subtitle: 'Presença e atenção genuína em cada encontro',
             visual: {
-              kind: 'psico-horizon',
+              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1600&q=85',
               alt: 'Composição de equilíbrio e calma',
               accentHex: '#527060',
               secondaryHex: '#D6C8B6',
@@ -688,7 +688,7 @@ const bundle: CategoryBundle = {
             title: 'Atenção plena',
             subtitle: 'Pausa semanal para cuidar de si',
             visual: {
-              kind: 'psico-balance',
+              kind: 'photo',\n              src: 'https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=1600&q=85',
               alt: 'Representação de equilíbrio emocional',
               accentHex: '#495A4B',
               secondaryHex: '#C5B8A0',
