@@ -181,7 +181,7 @@ export const SitePreviewShell: React.FC<SitePreviewShellProps> = ({
               href={directWhatsAppUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="krya-metallic-cta inline-flex items-center gap-1.5 min-h-[38px] px-2.5 sm:px-4 py-1.5 rounded-lg bg-gradient-to-r from-[#E5C76B] via-[#D4AF37] to-[#B08A22] text-[#050811] text-[11px] sm:text-xs font-bold whitespace-nowrap shrink-0 shadow-md shadow-[#D4AF37]/20 hover:brightness-105 transition-all"
+              className="krya-metallic-cta inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 sm:px-5 py-2 rounded-full bg-gradient-to-r from-[#34EA80] to-[#1EC860] text-[#052313] text-[11px] sm:text-xs font-bold whitespace-nowrap shrink-0 shadow-[0_10px_28px_-8px_rgba(34,197,94,0.45)] hover:brightness-105 transition-all"
             >
               <MessageCircle className="w-3.5 h-3.5" />
               <span className="hidden min-[380px]:inline">QUERO MEU SITE</span>
@@ -191,7 +191,7 @@ export const SitePreviewShell: React.FC<SitePreviewShellProps> = ({
             <button
               type="button"
               onClick={() => onRequestWhatsApp(modelLabel)}
-              className="krya-metallic-cta inline-flex items-center gap-1.5 min-h-[38px] px-2.5 sm:px-4 py-1.5 rounded-lg bg-gradient-to-r from-[#E5C76B] via-[#D4AF37] to-[#B08A22] text-[#050811] text-[11px] sm:text-xs font-bold whitespace-nowrap shrink-0 shadow-md shadow-[#D4AF37]/20 hover:brightness-105 transition-all"
+              className="krya-metallic-cta inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 sm:px-5 py-2 rounded-full bg-gradient-to-r from-[#34EA80] to-[#1EC860] text-[#052313] text-[11px] sm:text-xs font-bold whitespace-nowrap shrink-0 shadow-[0_10px_28px_-8px_rgba(34,197,94,0.45)] hover:brightness-105 transition-all"
             >
               <MessageCircle className="w-3.5 h-3.5" />
               <span className="hidden min-[380px]:inline">QUERO MEU SITE</span>
