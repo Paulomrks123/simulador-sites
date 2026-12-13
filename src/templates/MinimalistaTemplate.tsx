@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { GalleryItem } from '../types/simulator';
 import { VisualPlate } from '../components/VisualPlate';
 import {
-  DemoInquiryModal,
+  CloudAtmosphere,\n  DemoInquiryModal,
   GalleryHoverHint,
   GalleryLightbox,
   InlineContactSection,
@@ -491,10 +491,11 @@ export const MinimalistaTemplate: React.FC<SiteTemplateProps> = ({
 
       {/* Closing Quiet CTA */}
       <section
-        className="py-14 @3xl:py-20 px-4 @3xl:px-8 border-t text-center"
+        className="relative isolate overflow-hidden py-14 @3xl:py-20 px-4 @3xl:px-8 border-t text-center"
         style={{ backgroundColor: palette.surfaceBg, borderColor: palette.borderSubtle }}
       >
-        <CinematicReveal className="max-w-xl mx-auto space-y-4">
+        <CloudAtmosphere palette={palette} />
+        <CinematicReveal className="relative z-10 max-w-xl mx-auto space-y-4">
           <h2
             className="font-semibold tracking-tight"
             style={{
