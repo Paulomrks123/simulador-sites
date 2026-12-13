@@ -5,6 +5,7 @@ import { GalleryItem, SiteModelData } from '../types/simulator';
 import { VisualPlate } from '../components/VisualPlate';
 import {
   CloudAtmosphere,
+  FinalConversionSection,
   DemoInquiryModal,
   GalleryHoverHint,
   GalleryLightbox,
@@ -620,46 +621,16 @@ export const ModernoTemplate: React.FC<SiteTemplateProps> = ({
         </CinematicReveal>
       </section>
 
-      {/* Closing CTA */}
-      <section className="relative isolate overflow-hidden pb-12 @3xl:pb-20 px-4 @3xl:px-8">
-        <CloudAtmosphere palette={palette} />
-        <CinematicReveal className="relative z-10">
-          <div
-            className="max-w-6xl mx-auto rounded-2xl p-6 @3xl:p-12 border flex flex-col @5xl:flex-row @5xl:items-center justify-between gap-6"
-            style={{ backgroundColor: palette.surfaceAltBg, borderColor: palette.borderSubtle }}
-          >
-            <div className="max-w-2xl">
-              <h2
-                className="font-bold tracking-tight"
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  fontSize: 'clamp(1.35rem, 2.6cqw, 2.05rem)',
-                }}
-              >
-                {model.closingSection.headline}
-              </h2>
-              <p className="text-sm @3xl:text-base mt-2" style={{ color: palette.textSecondary }}>
-                {model.closingSection.description}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => openInquiry('Quero criar meu site')}
-              className="krya-metallic-cta min-h-[52px] max-w-full inline-flex items-center justify-center gap-2.5 px-7 @3xl:px-9 py-4 rounded-full text-sm @3xl:text-base font-bold tracking-wide text-center whitespace-normal min-[360px]:whitespace-nowrap shadow-lg shadow-[#D4AF37]/20 transition-all duration-300 hover:brightness-110 hover:-translate-y-0.5 active:scale-[0.98]"
-              style={{ background: 'linear-gradient(110deg, #F1D98A 0%, #D4AF37 48%, #B88A24 100%)', color: '#101114' }}
-            >
-              <span>Quero criar meu site</span>
-              <ArrowRight className="w-4 h-4 shrink-0" />
-            </button>
-          </div>
-        </CinematicReveal>
-      </section>
-
       <InlineContactSection
         id="sim-mod-contato"
         companyName={companyName}
         model={model}
         variant="moderno"
+      />
+
+      <FinalConversionSection
+        layoutLabel="1. Moderno"
+        onClick={() => openInquiry('Construa minha loja')}
       />
 
       {/* Footer */}
