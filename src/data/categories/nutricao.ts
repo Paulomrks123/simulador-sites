@@ -2,6 +2,8 @@ import { CategoryBundle } from '../../types/simulator';
 
 import NUTRITION_PHOTO_ASSET from '../../assets/images/nutrition_organic_table_1797190931977.jpg.asset.json';
 const NUTRITION_PHOTO = NUTRITION_PHOTO_ASSET.url;
+const NUTRITION_PHOTO_DETAIL_2 = 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1600&q=85';
+const NUTRITION_PHOTO_DETAIL_3 = 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1600&q=85';
 
 const bundle: CategoryBundle = {
   id: 'nutricao',
@@ -201,7 +203,7 @@ const bundle: CategoryBundle = {
             subtitle: 'Receitas práticas para café, almoço e jantar',
             visual: {
               kind: 'photo',
-              src: NUTRITION_PHOTO,
+              src: NUTRITION_PHOTO_DETAIL_2,
               alt: 'Tigelas com frutas vermelhas e tomates frescos',
               accentHex: '#166534',
               secondaryHex: '#86EFAC',
