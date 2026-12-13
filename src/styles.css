@@ -649,3 +649,24 @@ main, section, header, footer, nav, article { min-width: 0; }
   .site-demo-shell .max-w-6xl { max-width: 76rem; }
   main .max-w-\[1440px\] { max-width: 90rem; }
 }
+
+
+/* Barra do preview: três áreas flexíveis sem esmagar controles em 320px. */
+.site-preview-shell { width: 100%; max-width: 100%; min-width: 320px; }
+.site-preview-toolbar { width: 100%; min-width: 0; }
+.site-preview-toolbar > * { min-width: 0; }
+@media (max-width: 480px) {
+  .site-preview-toolbar { gap: .35rem; padding-left: max(.45rem, env(safe-area-inset-left)); padding-right: max(.45rem, env(safe-area-inset-right)); }
+  .site-preview-toolbar > div:first-child { flex: 0 1 auto; }
+  .site-preview-toolbar > div:nth-child(2) { flex: 1 1 auto; justify-content: center; max-width: 42vw; }
+  .site-preview-toolbar > div:last-child { flex: 0 0 auto; gap: .25rem; }
+  .site-preview-toolbar > div:nth-child(2) button { padding-left: .4rem; padding-right: .4rem; }
+  .site-preview-toolbar > div:last-child a,
+  .site-preview-toolbar > div:last-child button { padding-left: .5rem; padding-right: .5rem; }
+}
+@media (max-width: 359px) {
+  .site-preview-toolbar > div:first-child button { padding-left: .4rem; padding-right: .4rem; }
+  .site-preview-toolbar > div:nth-child(2) { max-width: 39vw; }
+  .site-preview-toolbar > div:nth-child(2) button { font-size: 10px; }
+  .site-preview-toolbar > div:last-child span { letter-spacing: -.02em; }
+}
