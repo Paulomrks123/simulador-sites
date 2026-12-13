@@ -3,7 +3,6 @@ import { CategoryBundle } from '../../types/simulator';
 import TATTOO_PHOTO_ASSET from '../../assets/images/tattoo_studio_craft_1797190933166.jpg.asset.json';
 const TATTOO_PHOTO = TATTOO_PHOTO_ASSET.url;
 const TATTOO_PHOTO_DETAIL_2 = 'https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&w=1600&q=85';
-const TATTOO_PHOTO_DETAIL_3 = 'https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=1600&q=85';
 
 const bundle: CategoryBundle = {
   id: 'tatuagem',
