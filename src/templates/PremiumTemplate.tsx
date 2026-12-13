@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { GalleryItem } from '../types/simulator';
 import { VisualPlate } from '../components/VisualPlate';
 import {
-  DemoInquiryModal,
+  CloudAtmosphere,\n  DemoInquiryModal,
   GalleryHoverHint,
   GalleryLightbox,
   InlineContactSection,
@@ -619,7 +619,7 @@ export const PremiumTemplate: React.FC<SiteTemplateProps> = ({
 
       {/* Closing Full-Width Statement */}
       <section
-        className="py-14 @3xl:py-24 px-4 @3xl:px-10 text-center"
+        className="relative isolate overflow-hidden py-14 @3xl:py-24 px-4 @3xl:px-10 text-center"
         style={{ backgroundColor: palette.heroBg, color: palette.heroText }}
       >
         <CinematicReveal className="max-w-2xl mx-auto space-y-5">
