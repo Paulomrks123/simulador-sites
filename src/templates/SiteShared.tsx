@@ -12,10 +12,12 @@ import {
   Minus,
   LocateFixed,
   Navigation,
+  MessageCircle,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { FaqItem, GalleryItem, ModelPalette, SiteModelData } from '../types/simulator';
 import { VisualPlate } from '../components/VisualPlate';
+import { getActiveWhatsAppNumber, buildWhatsAppUrl } from '../config/krya';
 import {
   CINEMATIC_EASE,
   CinematicReveal,
@@ -26,41 +28,45 @@ interface DemoInquiryModalProps {
   isOpen: boolean;
   onClose: () => void;
   companyName: string;
+  categoryName: string;
+  layoutLabel: string;
   actionLabel: string;
   serviceName?: string | undefined;
   palette: ModelPalette;
-  onRequestKryaSite: () => void;
 }
 
 export const DemoInquiryModal: React.FC<DemoInquiryModalProps> = ({
   isOpen,
   onClose,
   companyName,
+  categoryName,
+  layoutLabel,
   actionLabel,
   serviceName,
   palette,
-  onRequestKryaSite,
 }) => {
   const [visitorName, setVisitorName] = useState('');
-  const [contactInput, setContactInput] = useState('');
-  const [notes, setNotes] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const whatsappNumber = getActiveWhatsAppNumber();
+  const btnTextOnAccent = palette.isDarkPage ? '#111215' : '#FFFFFF';
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!visitorName.trim()) return;
-    setSubmitted(true);
-  };
+  const message = [
+    'Olá! Gostei do site apresentado na KRYA.',
+    `Meu nome: ${visitorName.trim()}`,
+    `Nome da empresa: ${companyName.trim() || 'Minha Empresa'}`,
+    `Nicho escolhido: ${categoryName || 'Não informado'}`,
+    `Layout escolhido: ${layoutLabel}`,
+    serviceName ? `Interesse: ${serviceName}` : null,
+    'Gostaria de solicitar a personalização deste site.',
+  ].filter(Boolean).join('\\n');
+
+  const whatsappUrl = visitorName.trim() && whatsappNumber
+    ? buildWhatsAppUrl(whatsappNumber, message)
+    : null;
 
   const resetAndClose = () => {
-    setSubmitted(false);
     setVisitorName('');
-    setContactInput('');
-    setNotes('');
     onClose();
   };
-
-  const btnTextOnAccent = palette.isDarkPage ? '#111215' : '#FFFFFF';
 
   return (
     <AnimatePresence>
@@ -70,164 +76,95 @@ export const DemoInquiryModal: React.FC<DemoInquiryModalProps> = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md"
+          className="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-black/75 backdrop-blur-md"
           role="dialog"
           aria-modal="true"
-          aria-label={`Simulação de contato para ${companyName}`}
+          aria-label="Solicitar personalização do site"
           onClick={resetAndClose}
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
-            transition={{ duration: 0.26, ease: CINEMATIC_EASE }}
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-2xl p-5 sm:p-6 shadow-2xl border max-h-[90vh] overflow-y-auto"
+            transition={{ duration: 0.24, ease: CINEMATIC_EASE }}
+            onClick={(event) => event.stopPropagation()}
+            className="w-full max-w-sm overflow-hidden rounded-2xl border p-5 shadow-2xl sm:p-6"
             style={{
               backgroundColor: palette.surfaceBg,
               color: palette.textPrimary,
               borderColor: palette.borderSubtle,
             }}
           >
-            <div className="flex items-start justify-between gap-4 mb-4">
+            <div className="mb-5 flex items-start justify-between gap-3">
               <div>
-                <p className="text-xs font-medium tracking-wide" style={{ color: palette.accentText }}>
-                  Atendimento demonstrativo · {companyName}
+                <p className="text-xs font-semibold tracking-wide" style={{ color: palette.accentText }}>
+                  KRYA · PERSONALIZAÇÃO DE SITE
                 </p>
-                <h3 className="text-lg font-semibold mt-1">{actionLabel}</h3>
-                {serviceName && (
-                  <p className="text-sm mt-0.5" style={{ color: palette.textSecondary }}>
-                    Interesse: {serviceName}
-                  </p>
-                )}
+                <h3 className="mt-1 text-lg font-semibold">Qual é o seu nome?</h3>
+                <p className="mt-1 text-sm" style={{ color: palette.textSecondary }}>
+                  Os dados do site e do layout serão preenchidos automaticamente.
+                </p>
               </div>
               <button
                 type="button"
                 onClick={resetAndClose}
-                className="p-2 rounded-lg transition-opacity hover:opacity-75 focus-visible:outline-2 min-h-[40px] min-w-[40px] flex items-center justify-center"
+                aria-label="Fechar"
+                className="flex min-h-9 min-w-9 items-center justify-center rounded-lg"
                 style={{ color: palette.textMuted }}
-                aria-label="Fechar janela"
               >
-                <X className="w-5 h-5" />
+                <X className="h-5 w-5" />
               </button>
             </div>
 
-            {submitted ? (
-              <div className="py-4 space-y-4">
-                <div
-                  className="p-4 rounded-xl border flex items-start gap-3"
+            <form
+              className="space-y-4"
+              onSubmit={(event) => {
+                event.preventDefault();
+                if (whatsappUrl) {
+                  window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+                  resetAndClose();
+                }
+              }}
+            >
+              <div>
+                <label htmlFor="krya-visitor-name" className="mb-1.5 block text-xs font-semibold" style={{ color: palette.textSecondary }}>
+                  Seu nome
+                </label>
+                <input
+                  id="krya-visitor-name"
+                  type="text"
+                  autoFocus
+                  required
+                  maxLength={80}
+                  value={visitorName}
+                  onChange={(event) => setVisitorName(event.target.value)}
+                  placeholder="Digite somente seu nome"
+                  className="min-h-12 w-full rounded-xl border px-4 py-3 text-sm outline-none focus:ring-2"
                   style={{
-                    backgroundColor: palette.accentSoftBg,
-                    borderColor: palette.accentBorder,
-                  }}
-                >
-                  <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" style={{ color: palette.accentText }} />
-                  <div className="text-sm leading-relaxed">
-                    <p className="font-semibold">Solicitação registrada na demonstração.</p>
-                    <p className="mt-1" style={{ color: palette.textSecondary }}>
-                      No site oficial da <strong>{companyName}</strong>, este contato será encaminhado diretamente para o canal oficial da empresa.
-                    </p>
-                  </div>
-                </div>
-                <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      resetAndClose();
-                      onRequestKryaSite();
-                    }}
-                    className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-opacity hover:opacity-90"
-                    style={{ backgroundColor: palette.accentBg, color: btnTextOnAccent }}
-                  >
-                    <span>QUERO MEU SITE</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={resetAndClose}
-                    className="min-h-[44px] px-4 py-2.5 rounded-lg text-sm font-medium border transition-opacity hover:opacity-80"
-                    style={{ borderColor: palette.borderSubtle, color: palette.textSecondary }}
-                  >
-                    Voltar ao site
-                  </button>
-                </div>
+                    backgroundColor: palette.pageBg,
+                    borderColor: palette.borderSubtle,
+                    color: palette.textPrimary,
+                    '--tw-ring-color': palette.accentBg,
+                  } as React.CSSProperties}
+                />
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-3.5">
-                <p className="text-xs leading-relaxed" style={{ color: palette.textMuted }}>
-                  Demonstração do formulário de atendimento para visitantes do site da {companyName}.
+
+              {whatsappNumber ? (
+                <button
+                  type="submit"
+                  disabled={!visitorName.trim()}
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                  style={{ backgroundColor: palette.accentBg, color: btnTextOnAccent }}
+                >
+                  <MessageCircle className="h-5 w-5" />
+                  <span>Enviar direto para o WhatsApp</span>
+                </button>
+              ) : (
+                <p className="rounded-xl border p-3 text-sm" style={{ borderColor: palette.accentBorder, color: palette.textSecondary }}>
+                  O WhatsApp da KRYA ainda não está configurado.
                 </p>
-                <div>
-                  <label className="block text-xs font-medium mb-1" style={{ color: palette.textSecondary }}>
-                    Seu nome
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={visitorName}
-                    onChange={(e) => setVisitorName(e.target.value)}
-                    placeholder="Ex.: Mariana Silva"
-                    className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg border text-sm outline-none focus:ring-2"
-                    style={{
-                      backgroundColor: palette.pageBg,
-                      borderColor: palette.borderSubtle,
-                      color: palette.textPrimary,
-                    }}
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium mb-1" style={{ color: palette.textSecondary }}>
-                    WhatsApp ou e-mail
-                  </label>
-                  <input
-                    type="text"
-                    value={contactInput}
-                    onChange={(e) => setContactInput(e.target.value)}
-                    placeholder="Contato ilustrativo"
-                    className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg border text-sm outline-none focus:ring-2"
-                    style={{
-                      backgroundColor: palette.pageBg,
-                      borderColor: palette.borderSubtle,
-                      color: palette.textPrimary,
-                    }}
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium mb-1" style={{ color: palette.textSecondary }}>
-                    Mensagem
-                  </label>
-                  <textarea
-                    rows={2}
-                    value={notes}
-                    onChange={(e) => setNotes(e.target.value)}
-                    placeholder="Ex.: Gostaria de consultar horários disponíveis."
-                    className="w-full px-3.5 py-2 rounded-lg border text-sm outline-none resize-none focus:ring-2"
-                    style={{
-                      backgroundColor: palette.pageBg,
-                      borderColor: palette.borderSubtle,
-                      color: palette.textPrimary,
-                    }}
-                  />
-                </div>
-                <div className="flex items-center justify-end gap-2.5 pt-2">
-                  <button
-                    type="button"
-                    onClick={resetAndClose}
-                    className="min-h-[42px] px-4 py-2 rounded-lg text-sm font-medium border"
-                    style={{ borderColor: palette.borderSubtle, color: palette.textSecondary }}
-                  >
-                    Cancelar
-                  </button>
-                  <button
-                    type="submit"
-                    className="min-h-[42px] px-5 py-2 rounded-lg text-sm font-semibold transition-opacity hover:opacity-90"
-                    style={{ backgroundColor: palette.accentBg, color: btnTextOnAccent }}
-                  >
-                    Enviar solicitação
-                  </button>
-                </div>
-              </form>
-            )}
+              )}
+            </form>
           </motion.div>
         </motion.div>
       )}
