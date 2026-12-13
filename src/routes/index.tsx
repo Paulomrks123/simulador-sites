@@ -48,7 +48,8 @@ function Index() {
     try {
       const loaded = await entry.load();
       setRawBundle(loaded);
-      setView('comparison');
+      setActiveStyle('premium');
+      setView('preview');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch {
       setLoadError('Não foi possível carregar os sites deste nicho. Tente novamente.');
@@ -158,7 +159,7 @@ function Index() {
               activeStyle={activeStyle}
               companyName={companyName.trim() || 'Sua Empresa'}
               onSelectStyle={setActiveStyle}
-              onBackToModels={() => setView('comparison')}
+              onBackToModels={() => setView('home')}
               onRequestWhatsApp={handleOpenWhatsApp}
             />
           </motion.div>
