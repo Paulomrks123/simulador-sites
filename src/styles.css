@@ -799,3 +799,70 @@ body {
 @media (min-width: 1600px) {
   html { font-size: 14px; }
 }
+
+
+/* KRYA COMPACT + FULL PREVIEW FIX — escala menor e conteúdo demonstrativo sem cortes. */
+html {
+  font-size: 13px;
+}
+body {
+  font-size: .9rem;
+}
+.site-demo-shell,
+.site-preview-shell {
+  font-size: .9rem;
+}
+.site-demo-shell section {
+  scroll-margin-top: 3.75rem;
+}
+
+/* A prévia em tablet/celular ocupa a área disponível e rola até o último bloco. */
+.site-preview-shell {
+  min-height: 100dvh;
+}
+.site-preview-shell > div:nth-child(2) {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.site-preview-shell > div:nth-child(2) > div {
+  min-height: 0;
+}
+.site-preview-shell .max-h-\\[calc\\(100vh-104px\\)\\] {
+  height: calc(100dvh - 132px);
+  max-height: none;
+  min-height: 260px;
+  overflow-x: clip;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+@media (max-width: 767px) {
+  html { font-size: 13px; }
+  body { font-size: .875rem; }
+  .site-demo-shell,
+  .site-preview-shell { font-size: .875rem; }
+  .site-preview-shell > div:nth-child(2) {
+    padding: .45rem;
+  }
+  .site-preview-shell .max-h-\\[calc\\(100vh-104px\\)\\] {
+    height: calc(100dvh - 124px);
+    min-height: 220px;
+  }
+  .site-preview-toolbar {
+    padding-block: .3rem;
+    gap: .3rem;
+  }
+  .site-preview-toolbar button {
+    min-height: 1.9rem;
+  }
+}
+@media (max-width: 380px) {
+  .site-preview-shell .max-h-\\[calc\\(100vh-104px\\)\\] {
+    height: calc(100dvh - 118px);
+  }
+}
+@media (min-width: 1600px) {
+  html { font-size: 13px; }
+  .site-demo-shell,
+  .site-preview-shell { font-size: .9rem; }
+}
