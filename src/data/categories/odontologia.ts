@@ -2,6 +2,8 @@ import { CategoryBundle } from '../../types/simulator';
 
 import DENTAL_PHOTO_ASSET from '../../assets/images/dental_clinic_interior_1797190933945.jpg.asset.json';
 const DENTAL_PHOTO = DENTAL_PHOTO_ASSET.url;
+const DENTAL_PHOTO_DETAIL_2 = 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1600&q=85';
+const DENTAL_PHOTO_DETAIL_3 = 'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=1600&q=85';
 
 const bundle: CategoryBundle = {
   id: 'odontologia',
@@ -173,7 +175,7 @@ const bundle: CategoryBundle = {
             subtitle: 'Conforto e acolhimento desde a chegada',
             visual: {
               kind: 'photo',
-              src: DENTAL_PHOTO,
+              src: DENTAL_PHOTO_DETAIL_2,
               alt: 'Recepção de clínica odontológica com madeira e branco',
               accentHex: '#1D5FA7',
               secondaryHex: '#BAE6FD',
