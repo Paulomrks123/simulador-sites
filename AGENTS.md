@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## KRYA simulator
+- Keep the simulator orchestration in the home route and reusable screens in src/components; this preserves the TanStack route structure.
+- Keep the fixed ten category bundles lazy-loaded in src/data/categories and the three layouts in src/templates; this preserves the supplied simulator without loading every model upfront.
+- Import photographs via src/assets/images/*.asset.json URLs; source-directory image strings do not survive publication.
+- Treat template enquiries and maps as explicitly illustrative simulations, not real submissions or geolocation; they showcase proposed sites.
+- Keep browser capability detection in effects and test-number overrides ephemeral; initial HTML must match hydration and test numbers must not become production settings.

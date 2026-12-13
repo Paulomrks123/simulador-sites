@@ -1,0 +1,108 @@
+{
+  "source": "code-archive",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "React simulator with 10 categories and 3 templates",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "schema",
+      "source": "No database calls or schema in application",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "records",
+      "source": "Fixed bundled model content",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "auth identities",
+      "source": "No sign-in or user accounts in source",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "authorization",
+      "source": "Public simulator",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "12 category photographs",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "external providers",
+      "source": "WhatsApp outbound links, number empty",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "User must supply official WhatsApp number"
+    },
+    {
+      "capability": "public endpoints",
+      "source": "No server endpoints in source",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "callbacks",
+      "source": "None in source",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "webhooks",
+      "source": "None in source",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "schedules",
+      "source": "None in source",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "secrets",
+      "source": "No runtime AI calls or private integrations",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "cutover",
+      "source": "New Lovable project",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "User publishes app"
+    },
+    {
+      "capability": "verification",
+      "source": "Source simulator behavior",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": ""
+    }
+  ],
+  "verification": {
+    "tests": "6 passed",
+    "browser": "Company validation, Fisioterapia comparison, three styles, 375px device preview, WhatsApp request dialog and 390px home checked without runtime errors",
+    "scope": "Demo enquiries and maps remain illustrative as in the source; no WhatsApp message sent"
+  }
+}
