@@ -156,7 +156,7 @@ export const DemoInquiryModal: React.FC<DemoInquiryModalProps> = ({
                   type="submit"
                   disabled={!visitorName.trim()}
                   className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
-                  style={{ backgroundColor: palette.accentBg, color: btnTextOnAccent }}
+                  style={{ background: 'linear-gradient(110deg, #8BFFC0 0%, #35E982 28%, #12B85A 62%, #087A3D 100%)', color: '#032313', boxShadow: 'inset 0 2px 1px rgba(255,255,255,.55), inset 0 -2px 4px rgba(0,45,22,.35), 0 10px 26px rgba(18,184,90,.25)' }}
                 >
                   <MessageCircle className="h-5 w-5" />
                   <span>Enviar direto para o WhatsApp</span>
@@ -906,8 +906,8 @@ export const FinalConversionSection: React.FC<{
       <motion.button
         type="button"
         onClick={onClick}
-        className="krya-final-cta-button inline-flex min-h-[76px] w-full max-w-[620px] items-center justify-center gap-4 rounded-full px-7 py-5 text-xl font-bold text-[#052014] shadow-[0_14px_38px_rgba(34,197,94,.22)] transition-all duration-300 hover:-translate-y-1 hover:brightness-105 active:scale-[.98] sm:min-h-[92px] sm:text-2xl"
-        style={{ background: 'linear-gradient(110deg, #24D66B 0%, #18C964 100%)' }}
+        className="krya-metallic-cta krya-final-cta-button inline-flex min-h-[76px] w-full max-w-[620px] items-center justify-center gap-4 rounded-full px-7 py-5 text-xl font-bold text-[#052014] shadow-[0_14px_38px_rgba(34,197,94,.22)] transition-all duration-300 hover:-translate-y-1 hover:brightness-105 active:scale-[.98] sm:min-h-[92px] sm:text-2xl"
+        style={{ background: 'linear-gradient(110deg, #8BFFC0 0%, #35E982 28%, #12B85A 62%, #087A3D 100%)', color: '#032313', boxShadow: 'inset 0 2px 1px rgba(255,255,255,.65), inset 0 -3px 5px rgba(0,45,22,.38), 0 14px 34px rgba(18,184,90,.32)' }}
         whileHover={{ scale: 1.025 }}
         whileTap={{ scale: 0.98 }}
         initial={{ opacity: 0, y: 18 }}
