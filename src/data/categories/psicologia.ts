@@ -2,8 +2,6 @@ import { CategoryBundle } from '../../types/simulator';
 
 import PSICO_PHOTO_ASSET from '../../assets/images/psico_therapy_sanctuary_1797196175175.jpg.asset.json';
 const PSICO_PHOTO = PSICO_PHOTO_ASSET.url;
-const PSICO_PHOTO_DETAIL_2 = 'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1600&q=85';
-const PSICO_PHOTO_DETAIL_3 = 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=85';
 
 const bundle: CategoryBundle = {
   id: 'psicologia',
