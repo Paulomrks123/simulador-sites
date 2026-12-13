@@ -81,9 +81,9 @@ export const SitePreviewShell: React.FC<SitePreviewShellProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#050811] flex flex-col overflow-x-clip">
+    <div className="site-preview-shell min-h-screen bg-[#050811] flex flex-col overflow-x-clip">
       {/* Compact Simulator Bar (stays <= 15% mobile height) */}
-      <div className="sticky top-0 z-40 h-14 bg-[#070B15]/92 backdrop-blur-xl border-b border-white/12 px-2.5 sm:px-6 flex items-center justify-between gap-2 sm:gap-4">
+      <div className="site-preview-toolbar sticky top-0 z-40 min-h-14 h-auto bg-[#070B15]/92 backdrop-blur-xl border-b border-white/12 px-2.5 sm:px-6 py-1.5 flex items-center justify-between gap-2 sm:gap-4">
         <div className="flex items-center gap-2 min-w-0">
           <button
             type="button"
