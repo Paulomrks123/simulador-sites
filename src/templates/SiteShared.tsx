@@ -820,22 +820,6 @@ export const CloudAtmosphere: React.FC<{ palette: ModelPalette }> = ({ palette }
       animate={{ x: [0, -30, 0], y: [0, -16, 0], scale: [1.06, 1, 1.06] }}
       transition={{ duration: 19, repeat: Infinity, ease: 'easeInOut' }}
     />
-    <motion.svg
-      viewBox="0 0 1440 300"
-      preserveAspectRatio="none"
-      className="absolute bottom-0 left-0 h-36 w-full opacity-35 sm:h-48"
-      animate={{ x: [0, -22, 0] }}
-      transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
-    >
-      <defs>
-        <linearGradient id="krya-cloud-gradient" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0%" stopColor={palette.accentBg} stopOpacity="0.10" />
-          <stop offset="100%" stopColor={palette.accentBg} stopOpacity="0.42" />
-        </linearGradient>
-      </defs>
-      <path d="M0 180 C90 125 145 160 220 125 C300 88 365 142 430 118 C510 78 570 120 640 142 C720 168 790 104 870 124 C960 148 1005 92 1080 118 C1170 150 1240 98 1320 132 C1370 150 1405 145 1440 120 L1440 300 L0 300 Z" fill="url(#krya-cloud-gradient)" />
-      <path d="M0 220 C110 175 180 205 270 174 C360 142 430 196 520 180 C620 150 700 200 790 184 C890 160 970 208 1060 184 C1160 158 1260 206 1350 178 C1390 166 1420 172 1440 164 L1440 300 L0 300 Z" fill="url(#krya-cloud-gradient)" opacity="0.7" />
-    </motion.svg>
   </div>
 );
 
