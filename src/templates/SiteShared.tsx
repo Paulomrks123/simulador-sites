@@ -836,7 +836,7 @@ export const FinalConversionSection: React.FC<{
       <motion.p
         className="mb-8 text-base font-semibold tracking-wide text-blue-200 sm:mb-9 sm:text-xl lg:text-2xl"
         initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-        whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+        {...(reduceMotion ? {} : { whileInView: { opacity: 1, y: 0 } })}
         viewport={{ once: true, amount: 0.5 }}
         transition={{ duration: 0.65 }}
       >
@@ -847,9 +847,9 @@ export const FinalConversionSection: React.FC<{
         className="krya-final-title mb-7 max-w-5xl text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl"
         style={{ fontFamily: 'var(--font-serif-editorial, var(--font-display, Georgia, serif))', textWrap: 'balance', textShadow: '0 0 28px rgba(147,197,253,.10)' }}
         initial={reduceMotion ? false : { opacity: 0, y: 24, filter: 'blur(8px)' }}
-        whileInView={reduceMotion ? undefined : { opacity: 1, y: 0, filter: 'blur(0px)' }}
+        {...(reduceMotion ? {} : { whileInView: { opacity: 1, y: 0, filter: 'blur(0px)' } })}
         viewport={{ once: true, amount: 0.45 }}
-        animate={reduceMotion ? undefined : { textShadow: ['0 0 18px rgba(147,197,253,.08)', '0 0 34px rgba(147,197,253,.24)', '0 0 18px rgba(147,197,253,.08)'] }}
+        {...(reduceMotion ? {} : { animate: { textShadow: ['0 0 18px rgba(147,197,253,.08)', '0 0 34px rgba(147,197,253,.24)', '0 0 18px rgba(147,197,253,.08)'] } })}
         transition={reduceMotion ? { duration: 0 } : { opacity: { duration: 0.8 }, y: { duration: 0.8 }, filter: { duration: 0.8 }, textShadow: { duration: 4.5, repeat: Infinity, ease: 'easeInOut' } }}
       >
         Gostou desse layout?
@@ -858,7 +858,7 @@ export const FinalConversionSection: React.FC<{
       <motion.p
         className="mb-5 max-w-4xl text-xl font-medium leading-relaxed text-orange-400 sm:text-2xl md:text-3xl lg:text-4xl"
         initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-        whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+        {...(reduceMotion ? {} : { whileInView: { opacity: 1, y: 0 } })}
         viewport={{ once: true, amount: 0.4 }}
         transition={{ delay: 0.12, duration: 0.7 }}
       >
@@ -869,7 +869,7 @@ export const FinalConversionSection: React.FC<{
       <motion.div
         className="mb-8 space-y-2 text-base leading-relaxed text-slate-200 sm:text-xl md:text-2xl"
         initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-        whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+        {...(reduceMotion ? {} : { whileInView: { opacity: 1, y: 0 } })}
         viewport={{ once: true, amount: 0.4 }}
         transition={{ delay: 0.22, duration: 0.7 }}
       >
@@ -882,10 +882,10 @@ export const FinalConversionSection: React.FC<{
         onClick={onClick}
         className="krya-metallic-cta krya-final-cta-button inline-flex min-h-[76px] w-full max-w-[620px] items-center justify-center gap-4 rounded-full px-7 py-5 text-xl font-bold text-[#052014] shadow-[0_14px_38px_rgba(34,197,94,.22)] transition-all duration-300 hover:-translate-y-1 hover:brightness-105 active:scale-[.98] sm:min-h-[92px] sm:text-2xl"
         style={{ background: 'linear-gradient(110deg, #8BFFC0 0%, #35E982 28%, #12B85A 62%, #087A3D 100%)', color: '#032313', boxShadow: 'inset 0 2px 1px rgba(255,255,255,.65), inset 0 -3px 5px rgba(0,45,22,.38), 0 14px 34px rgba(18,184,90,.32)' }}
-        whileHover={reduceMotion ? undefined : { scale: 1.025 }}
-        whileTap={reduceMotion ? undefined : { scale: 0.98 }}
+        {...(reduceMotion ? {} : { whileHover: { scale: 1.025 } })}
+        {...(reduceMotion ? {} : { whileTap: { scale: 0.98 } })}
         initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-        whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+        {...(reduceMotion ? {} : { whileInView: { opacity: 1, y: 0 } })}
         viewport={{ once: true, amount: 0.4 }}
         transition={{ delay: 0.3, duration: 0.65 }}
       >
