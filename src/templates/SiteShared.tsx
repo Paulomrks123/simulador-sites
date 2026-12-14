@@ -871,7 +871,7 @@ export const FinalConversionSection: React.FC<{
       </motion.h2>
 
       <motion.p
-        className="mb-5 max-w-4xl text-xl font-medium leading-relaxed text-orange-400 sm:text-2xl md:text-3xl lg:text-4xl"
+        className="mb-2 max-w-4xl text-xl font-medium leading-relaxed text-orange-400 sm:text-2xl md:text-3xl lg:text-4xl"
         initial={reduceMotion ? false : { opacity: 0, y: 18 }}
         {...(reduceMotion ? {} : { whileInView: { opacity: 1, y: 0 } })}
         viewport={{ once: true, amount: 0.4 }}
@@ -880,17 +880,6 @@ export const FinalConversionSection: React.FC<{
         <span className="mr-2 inline-block" aria-hidden="true">😀</span>
         Clique no botão abaixo e solicite a personalização do seu site.
       </motion.p>
-
-      <motion.div
-        className="mb-8 space-y-2 text-base leading-relaxed text-slate-200 sm:text-xl md:text-2xl"
-        initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-        {...(reduceMotion ? {} : { whileInView: { opacity: 1, y: 0 } })}
-        viewport={{ once: true, amount: 0.4 }}
-        transition={{ delay: 0.22, duration: 0.7 }}
-      >
-        <p aria-hidden="true">&nbsp;</p>
-        <p aria-hidden="true">&nbsp;</p>
-      </motion.div>
 
       <motion.button
         type="button"
