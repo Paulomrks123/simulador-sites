@@ -70,7 +70,6 @@ export const SitePreviewShell: React.FC<SitePreviewShellProps> = ({
           aria-label="Escolher modelo de site"
         >
           {(['moderno', 'premium', 'minimalista'] as ModelStyleId[]).map((styleKey) => {
-            const m = bundle.models[styleKey];
             const active = activeStyle === styleKey;
             const label = styleKey === 'moderno' ? 'Moderno' : styleKey === 'premium' ? 'Premium' : 'Minimalista';
             return (
