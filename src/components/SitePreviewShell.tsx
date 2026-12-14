@@ -53,19 +53,19 @@ export const SitePreviewShell: React.FC<SitePreviewShellProps> = ({
 
   return (
     <div className="site-preview-shell min-h-screen bg-[#050811] flex flex-col overflow-x-clip">
-      {/* Compact Simulator Bar (stays <= 15% mobile height) */}
-      <div className="site-preview-toolbar sticky top-0 z-40 min-h-14 bg-[#070B15]/92 backdrop-blur-xl border-b border-white/12 px-1.5 sm:px-3 py-1.5 flex items-center gap-1.5">
+      {/* Top navigation: all four controls share one row and one vertical alignment */}
+      <div className="site-preview-toolbar sticky top-0 z-40 h-14 shrink-0 bg-[#070B15]/95 backdrop-blur-xl border-b border-white/12 px-1.5 sm:px-3 flex flex-nowrap items-center gap-1">
         <button
           type="button"
           onClick={onBackToModels}
-          className="inline-flex items-center gap-1.5 min-h-[38px] px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-slate-200 whitespace-nowrap shrink-0 transition-colors"
+          className="inline-flex h-10 shrink-0 items-center justify-center gap-1 rounded-lg border border-white/10 bg-white/5 px-2 text-[11px] min-[380px]:text-xs font-semibold text-slate-200 whitespace-nowrap transition-colors hover:bg-white/10"
         >
-          <ArrowLeft className="w-3.5 h-3.5" />
+          <ArrowLeft className="h-3.5 w-3.5" />
           <span>Voltar</span>
         </button>
 
         <div
-          className="flex flex-1 items-center gap-1 p-0.5 rounded-lg bg-[#04070E] border border-white/10 min-w-0 self-center"
+          className="flex h-10 min-w-0 flex-1 flex-nowrap items-center gap-0.5"
           role="tablist"
           aria-label="Escolher modelo de site"
         >
@@ -79,7 +79,7 @@ export const SitePreviewShell: React.FC<SitePreviewShellProps> = ({
                 role="tab"
                 aria-selected={active}
                 onClick={() => onSelectStyle(styleKey)}
-                className={`flex-1 min-w-0 min-h-[38px] px-1 py-1.5 rounded-md text-[10px] min-[380px]:text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
+                className={`inline-flex h-10 min-w-0 flex-1 items-center justify-center rounded-lg px-0.5 text-[10px] min-[380px]:text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
                   active
                     ? 'bg-gradient-to-r from-[#E5C76B] to-[#C8A130] text-[#050811] shadow-sm'
                     : 'text-slate-300 hover:text-white hover:bg-white/5'
