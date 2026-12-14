@@ -1225,3 +1225,28 @@ footer .krya-footer-wave {
   .site-preview-stage { padding-inline: max(.35rem, env(safe-area-inset-left)) max(.35rem, env(safe-area-inset-right)); }
   .site-preview-frame { width: 100%; max-width: 375px; border-radius: 1rem; }
 }
+
+
+/* CORREÇÃO DEFINITIVA: o frame deve preencher toda a área abaixo da barra.
+   Remove o limite antigo de altura que deixava uma faixa escura sobrando no rodapé. */
+.site-preview-stage {
+  box-sizing: border-box;
+  min-height: 0;
+  height: 100%;
+  padding-top: 44px;
+  padding-bottom: 0;
+}
+.site-preview-frame {
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+}
+@media (max-width: 767px) {
+  .site-preview-stage { padding-bottom: 0; }
+  .site-preview-frame {
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+  }
+}
