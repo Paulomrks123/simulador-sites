@@ -1182,3 +1182,46 @@ footer .krya-footer-wave {
   .krya-home-setup .krya-home-card { gap: .42rem; }
   .krya-home-setup footer { padding-block: .55rem; }
 }
+
+
+/* PREVIEW MOBILE FIXO: elimina qualquer deslocamento horizontal da página de exemplo. */
+.site-preview-stage {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+  touch-action: pan-y pinch-zoom;
+}
+.site-preview-frame {
+  width: min(100%, 375px);
+  max-width: 375px;
+  min-width: 0;
+  margin-inline: auto;
+  left: auto;
+  right: auto;
+  overflow-x: hidden !important;
+  overscroll-behavior-x: none;
+  touch-action: pan-y pinch-zoom;
+}
+.site-preview-frame > * {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.site-preview-frame .site-demo-shell {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-inline: 0;
+  overflow-x: clip !important;
+  overscroll-behavior-x: none;
+}
+.site-preview-shell,
+.site-preview-shell * {
+  scrollbar-width: thin;
+}
+@media (max-width: 390px) {
+  .site-preview-stage { padding-inline: max(.35rem, env(safe-area-inset-left)) max(.35rem, env(safe-area-inset-right)); }
+  .site-preview-frame { width: 100%; max-width: 375px; border-radius: 1rem; }
+}
