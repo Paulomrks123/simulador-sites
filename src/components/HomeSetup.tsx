@@ -414,7 +414,7 @@ export const HomeSetup: React.FC<HomeSetupProps> = ({
                     <button
                       type="button"
                       onClick={onRequestWhatsApp}
-                      className="krya-metallic-cta w-full sm:w-auto min-w-[190px] min-h-[38px] px-4 py-1.5 rounded-full bg-gradient-to-r from-[#34EA80] to-[#1EC860] text-[#051F0E] text-sm font-bold inline-flex items-center justify-center gap-2 shadow-[0_10px_28px_-8px_rgba(34,197,94,0.45)]"
+                      className="btn-metallic-3d w-full sm:w-auto min-w-[190px] min-h-[38px] px-4 py-1.5 rounded-full text-white text-sm font-bold inline-flex items-center justify-center gap-2"
                     >
                       <MessageCircle className="w-4 h-4 shrink-0" />
                       <span>Falar no WhatsApp</span>
