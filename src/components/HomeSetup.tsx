@@ -462,27 +462,6 @@ export const HomeSetup: React.FC<HomeSetupProps> = ({
       </main>
 
       <footer className="relative z-10 isolate overflow-hidden border-t border-white/[0.08] bg-[#070A10] py-8 krya-safe-px krya-safe-pb">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-px h-16 sm:h-20 overflow-hidden">
-          <motion.svg
-            viewBox="0 0 1440 120"
-            preserveAspectRatio="none"
-            className="absolute inset-0 h-full w-[110%]"
-            animate={reduceMotion ? undefined : { x: ['-2%', '0%', '-2%'] }}
-            transition={reduceMotion ? { duration: 0 } : { duration: 12, repeat: Infinity, ease: 'easeInOut' }}
-          >
-            <path d="M0 48 C150 8 260 8 390 45 S640 94 790 46 S1080 4 1220 42 S1370 68 1440 38 L1440 120 L0 120Z" fill="#10213A" opacity=".9" />
-          </motion.svg>
-          <motion.svg
-            viewBox="0 0 1440 120"
-            preserveAspectRatio="none"
-            className="absolute inset-0 h-full w-[112%]"
-            animate={reduceMotion ? undefined : { x: ['0%', '-2.5%', '0%'] }}
-            transition={reduceMotion ? { duration: 0 } : { duration: 16, repeat: Infinity, ease: 'easeInOut' }}
-          >
-            <path d="M0 68 C170 110 270 12 430 50 S680 112 850 62 S1100 12 1260 58 S1390 82 1440 56 L1440 120 L0 120Z" fill="#070A10" />
-          </motion.svg>
-          <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#D4AF37]/25 to-transparent" />
-        </div>
         <div className="relative z-10 max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 pt-8 text-xs text-[#7D7566] text-center sm:text-left">
           <span>KRYA Site Simulator · Demonstrações comerciais prontas</span>
           <span>10 nichos · 30 sites completos personalizados</span>
