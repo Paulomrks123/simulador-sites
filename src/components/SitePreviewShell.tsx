@@ -95,6 +95,7 @@ export const SitePreviewShell: React.FC<SitePreviewShellProps> = ({
       {/* Interactive Preview Stage */}
       <div
         className="site-preview-stage w-full min-w-0 flex-1 flex justify-center items-stretch bg-[#04070E] px-0 py-0"
+        style={{ paddingTop: "44px" }}
       >
         <div
           ref={previewScrollRef}
