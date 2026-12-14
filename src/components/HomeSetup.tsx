@@ -127,7 +127,7 @@ export const HomeSetup: React.FC<HomeSetupProps> = ({
       <main className="relative z-10 flex-1 flex items-center justify-center">
         <HeroDepthStage
           stageRef={heroRef}
-          className="relative w-full max-w-[1440px] mx-auto krya-safe-px py-8 sm:py-12 lg:py-14 flex flex-col items-center"
+          className="relative w-full max-w-[1440px] mx-auto krya-safe-px py-4 sm:py-7 lg:py-9 flex flex-col items-center"
         >
           {/* Plane 1 & 2: Subtle 5-plane ambient radial depth behind center stack */}
           <HeroParallaxLayer
@@ -153,7 +153,7 @@ export const HomeSetup: React.FC<HomeSetupProps> = ({
             heroRef={heroRef}
             depthSpeed={-18}
             cursorFactor={7}
-            className="relative z-10 text-center max-w-xl mx-auto space-y-3 sm:space-y-3.5 mb-7 sm:mb-8"
+            className="relative z-10 text-center max-w-xl mx-auto space-y-2 sm:space-y-2.5 mb-4 sm:mb-5"
           >
             <motion.div
               className="relative isolate"
@@ -174,7 +174,7 @@ export const HomeSetup: React.FC<HomeSetupProps> = ({
                 className="relative font-semibold tracking-tight leading-[1.06] text-[#F5EFE3] max-w-md mx-auto"
                 style={{
                   fontFamily: 'var(--font-serif-editorial)',
-                  fontSize: 'clamp(2.15rem, 5vw, 3.65rem)',
+                  fontSize: 'clamp(1.8rem, 4.2vw, 3rem)',
                 }}
               />
               <motion.span
@@ -189,7 +189,7 @@ export const HomeSetup: React.FC<HomeSetupProps> = ({
 
             <HeroEntrance delay={0.14}>
               <p
-                className="text-base sm:text-xl font-semibold leading-snug text-[#E59228] max-w-lg mx-auto"
+                className="text-sm sm:text-lg font-semibold leading-snug text-[#E59228] max-w-lg mx-auto"
                 style={{ fontFamily: 'var(--font-display)' }}
               >
                 Veja como sua empresa pode se apresentar na internet com três sites profissionais já prontos.
@@ -202,13 +202,13 @@ export const HomeSetup: React.FC<HomeSetupProps> = ({
             heroRef={heroRef}
             depthSpeed={16}
             cursorFactor={12}
-            className="relative z-20 w-full max-w-[460px] sm:max-w-[500px] mx-auto"
+            className="relative z-20 w-full max-w-[420px] sm:max-w-[460px] mx-auto"
           >
             <HeroEntrance delay={0.22} withBlur={false}>
               <Interactive3DStage intensity={2.2} glowColor="rgba(229, 199, 107, 0.14)">
                 <form
                   onSubmit={handleSubmit}
-                  className="relative rounded-[22px] bg-gradient-to-b from-[#131310]/95 to-[#0B0B09]/98 backdrop-blur-xl border border-[#C7B284]/25 p-5 sm:p-7 shadow-[0_32px_90px_-24px_rgba(0,0,0,0.9)] space-y-4"
+                  className="relative rounded-[20px] bg-gradient-to-b from-[#131310]/95 to-[#0B0B09]/98 backdrop-blur-xl border border-[#C7B284]/25 p-4 sm:p-5 shadow-[0_24px_64px_-24px_rgba(0,0,0,0.9)] space-y-3"
                 >
                   {/* Top Golden Rim Hairline */}
                   <div
@@ -246,7 +246,7 @@ export const HomeSetup: React.FC<HomeSetupProps> = ({
                       placeholder="Digite o nome da sua empresa."
                       maxLength={60}
                       autoFocus
-                      className={`w-full min-h-[48px] px-3.5 sm:px-4 py-3 rounded-xl bg-[#070706] border text-base text-[#FAF5EB] placeholder:text-[#787163] outline-none transition-all ${
+                      className={`w-full min-h-[42px] px-3 sm:px-3.5 py-2.5 rounded-xl bg-[#070706] border text-base text-[#FAF5EB] placeholder:text-[#787163] outline-none transition-all ${
                         nameError
                           ? 'border-amber-400 ring-2 ring-amber-400/25'
                           : 'border-white/[0.12] focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20'
@@ -387,7 +387,7 @@ export const HomeSetup: React.FC<HomeSetupProps> = ({
                       whileHover={{ scale: 1.01 }}
                       whileTap={{ scale: 0.98 }}
                       transition={{ duration: 0.15, ease: CINEMATIC_EASE }}
-                      className="krya-metallic-cta w-full min-h-[52px] px-5 py-3.5 rounded-2xl border border-[#6E97E0]/45 text-white text-sm sm:text-base font-semibold inline-flex items-center justify-center gap-2.5 shadow-[0_14px_34px_-10px_rgba(37,99,235,0.45)]"
+                      className="krya-metallic-cta w-full min-h-[46px] px-4 py-3 rounded-2xl border border-[#6E97E0]/45 text-white text-sm sm:text-base font-semibold inline-flex items-center justify-center gap-2.5 shadow-[0_14px_34px_-10px_rgba(37,99,235,0.45)]"
                       style={{
                         background:
                           'linear-gradient(180deg, #2B4C88 0%, #16305E 52%, #0D1E3F 100%)',
@@ -414,7 +414,7 @@ export const HomeSetup: React.FC<HomeSetupProps> = ({
                     <button
                       type="button"
                       onClick={onRequestWhatsApp}
-                      className="krya-metallic-cta w-full sm:w-auto min-w-[210px] min-h-[46px] px-6 py-2.5 rounded-full bg-gradient-to-r from-[#34EA80] to-[#1EC860] text-[#051F0E] text-sm font-bold inline-flex items-center justify-center gap-2 shadow-[0_10px_28px_-8px_rgba(34,197,94,0.45)]"
+                      className="krya-metallic-cta w-full sm:w-auto min-w-[210px] min-h-[42px] px-5 py-2 rounded-full bg-gradient-to-r from-[#34EA80] to-[#1EC860] text-[#051F0E] text-sm font-bold inline-flex items-center justify-center gap-2 shadow-[0_10px_28px_-8px_rgba(34,197,94,0.45)]"
                     >
                       <MessageCircle className="w-4 h-4 shrink-0" />
                       <span>Falar no WhatsApp</span>
@@ -433,6 +433,12 @@ export const HomeSetup: React.FC<HomeSetupProps> = ({
       </main>
 
       <footer className="relative z-10 isolate overflow-hidden border-t border-white/[0.08] bg-[#070A10] py-8 krya-safe-px krya-safe-pb">
+        <div className="krya-footer-wave" aria-hidden="true">
+          <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+            <path className="krya-footer-wave-back" d="M0,48 C180,5 330,5 510,48 S840,91 1020,48 S1260,5 1440,48 L1440,100 L0,100 Z" />
+            <path className="krya-footer-wave-front" d="M0,62 C180,102 330,102 510,62 S840,22 1020,62 S1260,102 1440,62 L1440,100 L0,100 Z" />
+          </svg>
+        </div>
         <div className="relative z-10 max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 pt-8 text-xs text-[#7D7566] text-center sm:text-left">
           <span>KRYA Site Simulator · Demonstrações comerciais prontas</span>
           <span>10 nichos · 30 sites completos personalizados</span>
