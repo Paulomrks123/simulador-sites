@@ -1250,3 +1250,84 @@ footer .krya-footer-wave {
     max-height: none;
   }
 }
+
+/* Barra de escolha dos modelos, conforme a referência enviada. */
+:root {
+  --preview-navigation-height: clamp(48px, 14.75vw, 84px);
+  --preview-navigation-bg: oklch(0.137 0.021 265);
+  --preview-navigation-text: oklch(0.97 0.003 265);
+  --preview-navigation-back-bg: oklch(0.18 0.023 265);
+  --preview-navigation-border: oklch(0.31 0.018 265);
+  --preview-navigation-gold-start: oklch(0.85 0.14 91);
+  --preview-navigation-gold-end: oklch(0.78 0.145 88);
+  --preview-navigation-selected-text: oklch(0.12 0.014 265);
+}
+
+.site-preview-navigation {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: clamp(32px, 11.3vw, 64px) minmax(0, 1fr);
+  align-items: center;
+  gap: 2.5%;
+  height: var(--preview-navigation-height);
+  padding-inline: max(1.9%, env(safe-area-inset-left)) max(1.9%, env(safe-area-inset-right));
+  background: var(--preview-navigation-bg);
+  color: var(--preview-navigation-text);
+}
+
+.site-preview-navigation-back {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid var(--preview-navigation-border);
+  border-radius: 28%;
+  background: var(--preview-navigation-back-bg);
+  color: inherit;
+  cursor: pointer;
+}
+
+.site-preview-navigation-back svg {
+  width: 38%;
+  height: 38%;
+  stroke-width: 2.4;
+}
+
+.site-preview-navigation-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 2%;
+  min-width: 0;
+}
+
+.site-preview-navigation-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: clamp(30px, 9.45vw, 56px);
+  padding: 0;
+  border: 0;
+  border-radius: clamp(9px, 2.5vw, 18px);
+  background: transparent;
+  color: inherit;
+  font-size: clamp(10px, 4vw, 24px);
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.site-preview-navigation-tab[aria-selected='true'] {
+  background: linear-gradient(110deg, var(--preview-navigation-gold-start), var(--preview-navigation-gold-end));
+  color: var(--preview-navigation-selected-text);
+}
+
+.site-preview-navigation button:focus-visible {
+  outline: 2px solid var(--preview-navigation-gold-start);
+  outline-offset: 3px;
+}

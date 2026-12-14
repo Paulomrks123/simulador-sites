@@ -54,18 +54,18 @@ export const SitePreviewShell: React.FC<SitePreviewShellProps> = ({
   return (
     <div className="site-preview-shell relative min-h-screen h-[100dvh] bg-[#050811] flex flex-col overflow-x-clip">
       {/* Fixed navigation pinned to the very top of the mobile viewport */}
-      <div className="site-preview-toolbar fixed inset-x-0 top-0 z-50 h-11 bg-[#070B15]/95 backdrop-blur-xl border-b border-white/12 px-1.5 sm:px-3 flex flex-nowrap items-center gap-1">
+      <div className="site-preview-navigation">
         <button
           type="button"
           onClick={onBackToModels}
           aria-label="Voltar"
-          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-200 transition-colors hover:bg-white/10"
+          className="site-preview-navigation-back"
         >
-          <ArrowLeft className="h-3.5 w-3.5" />
+          <ArrowLeft aria-hidden="true" />
         </button>
 
         <div
-          className="flex h-9 min-w-0 flex-1 flex-nowrap items-center gap-0.5"
+          className="site-preview-navigation-tabs"
           role="tablist"
           aria-label="Escolher modelo de site"
         >
@@ -79,11 +79,7 @@ export const SitePreviewShell: React.FC<SitePreviewShellProps> = ({
                 role="tab"
                 aria-selected={active}
                 onClick={() => onSelectStyle(styleKey)}
-                className={`inline-flex h-9 min-w-0 flex-1 items-center justify-center rounded-lg px-0.5 text-[10px] min-[380px]:text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
-                  active
-                    ? 'bg-gradient-to-r from-[#E5C76B] to-[#C8A130] text-[#050811] shadow-sm'
-                    : 'text-slate-300 hover:text-white hover:bg-white/5'
-                }`}
+                className="site-preview-navigation-tab"
               >
                 {label}
               </button>
@@ -95,7 +91,7 @@ export const SitePreviewShell: React.FC<SitePreviewShellProps> = ({
       {/* Interactive Preview Stage */}
       <div
         className="site-preview-stage w-full min-w-0 flex-1 flex justify-center items-stretch bg-[#04070E] px-0 py-0"
-        style={{ paddingTop: "44px" }}
+        style={{ paddingTop: 'var(--preview-navigation-height)' }}
       >
         <div
           ref={previewScrollRef}
