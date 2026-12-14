@@ -988,7 +988,8 @@ footer .krya-footer-wave {
   animation: krya-wave-right 11s ease-in-out infinite alternate;
 }
 .krya-footer-wave-front {
-  fill: #070A10;
+  /* Transparência sutil para revelar a segunda onda que se desloca no sentido oposto. */
+  fill: rgba(7, 10, 16, .88);
   animation: krya-wave-left 9s ease-in-out infinite alternate;
 }
 @keyframes krya-wave-right {
