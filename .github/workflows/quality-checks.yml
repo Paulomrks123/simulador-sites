@@ -30,7 +30,7 @@ jobs:
         run: bun run test
 
       - name: Run ESLint (functional rules)
-        run: bun run lint -- --rule 'prettier/prettier: off'
+        run: "bun run lint -- --rule 'prettier/prettier: off'"
 
       - name: TypeScript type check
         run: bunx tsc --noEmit
