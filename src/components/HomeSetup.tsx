@@ -19,11 +19,6 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { CATEGORY_REGISTRY } from '../data/categoryRegistry';
 import { CategoryId } from '../types/simulator';
 import {
-  getActiveWhatsAppNumber,
-  buildWhatsAppMessage,
-  buildWhatsAppUrl,
-} from '../config/krya';
-import {
   AtmosphericBackdrop,
   CINEMATIC_EASE,
   HeroDepthStage,
@@ -81,15 +76,6 @@ export const HomeSetup: React.FC<HomeSetupProps> = ({
   const [nicheError, setNicheError] = useState(false);
 
   const selectedEntry = CATEGORY_REGISTRY.find((c) => c.id === draftCategoryId) || null;
-  const activePhone = getActiveWhatsAppNumber();
-  const directWhatsAppUrl = buildWhatsAppUrl(
-    activePhone,
-    buildWhatsAppMessage(
-      companyName,
-      selectedEntry?.name || 'Ainda não escolhido',
-      'Interesse inicial KRYA'
-    )
-  );
 
   useEffect(() => {
     if (!nicheOpen) return;
@@ -427,28 +413,15 @@ export const HomeSetup: React.FC<HomeSetupProps> = ({
                       <span className="flex-1 h-px bg-white/10" aria-hidden="true" />
                     </div>
 
-                    {directWhatsAppUrl ? (
-                      <a
-                        href={directWhatsAppUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="krya-metallic-cta w-full sm:w-auto min-w-[210px] min-h-[46px] px-6 py-2.5 rounded-full bg-gradient-to-r from-[#34EA80] to-[#1EC860] text-[#051F0E] text-sm font-bold inline-flex items-center justify-center gap-2 shadow-[0_10px_28px_-8px_rgba(34,197,94,0.45)]"
-                      >
-                        <MessageCircle className="w-4 h-4 shrink-0" />
-                        <span>Falar no WhatsApp</span>
-                        <ArrowRight className="w-4 h-4 shrink-0" />
-                      </a>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={onRequestWhatsApp}
-                        className="krya-metallic-cta w-full sm:w-auto min-w-[210px] min-h-[46px] px-6 py-2.5 rounded-full bg-gradient-to-r from-[#34EA80] to-[#1EC860] text-[#051F0E] text-sm font-bold inline-flex items-center justify-center gap-2 shadow-[0_10px_28px_-8px_rgba(34,197,94,0.45)]"
-                      >
-                        <MessageCircle className="w-4 h-4 shrink-0" />
-                        <span>Falar no WhatsApp</span>
-                        <ArrowRight className="w-4 h-4 shrink-0" />
-                      </button>
-                    )}
+                    <button
+                      type="button"
+                      onClick={onRequestWhatsApp}
+                      className="krya-metallic-cta w-full sm:w-auto min-w-[210px] min-h-[46px] px-6 py-2.5 rounded-full bg-gradient-to-r from-[#34EA80] to-[#1EC860] text-[#051F0E] text-sm font-bold inline-flex items-center justify-center gap-2 shadow-[0_10px_28px_-8px_rgba(34,197,94,0.45)]"
+                    >
+                      <MessageCircle className="w-4 h-4 shrink-0" />
+                      <span>Falar no WhatsApp</span>
+                      <ArrowRight className="w-4 h-4 shrink-0" />
+                    </button>
 
                     <p className="text-[11px] text-[#7D7566] leading-relaxed">
                       Deixe seus dados e visualize seus modelos ou fale pelo WhatsApp.
