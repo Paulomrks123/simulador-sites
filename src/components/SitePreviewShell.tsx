@@ -54,7 +54,7 @@ export const SitePreviewShell: React.FC<SitePreviewShellProps> = ({
   return (
     <div className="site-preview-shell min-h-screen bg-[#050811] flex flex-col overflow-x-clip">
       {/* Compact Simulator Bar (stays <= 15% mobile height) */}
-      <div className="site-preview-toolbar sticky top-0 z-40 min-h-14 bg-[#070B15]/92 backdrop-blur-xl border-b border-white/12 px-2 sm:px-3 py-1.5 flex items-center gap-2">
+      <div className="site-preview-toolbar sticky top-0 z-40 min-h-14 bg-[#070B15]/92 backdrop-blur-xl border-b border-white/12 px-1.5 sm:px-3 py-1.5 flex items-center gap-1.5">
         <button
           type="button"
           onClick={onBackToModels}
@@ -65,7 +65,7 @@ export const SitePreviewShell: React.FC<SitePreviewShellProps> = ({
         </button>
 
         <div
-          className="flex flex-1 items-center gap-1 p-1 rounded-lg bg-[#04070E] border border-white/10 min-w-0 -translate-y-0.5"
+          className="flex flex-1 items-center gap-1 p-0.5 rounded-lg bg-[#04070E] border border-white/10 min-w-0 self-center"
           role="tablist"
           aria-label="Escolher modelo de site"
         >
@@ -79,7 +79,7 @@ export const SitePreviewShell: React.FC<SitePreviewShellProps> = ({
                 role="tab"
                 aria-selected={active}
                 onClick={() => onSelectStyle(styleKey)}
-                className={`flex-1 min-w-0 px-1.5 py-2.5 rounded-md text-[11px] min-[380px]:text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
+                className={`flex-1 min-w-0 min-h-[38px] px-1 py-1.5 rounded-md text-[10px] min-[380px]:text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
                   active
                     ? 'bg-gradient-to-r from-[#E5C76B] to-[#C8A130] text-[#050811] shadow-sm'
                     : 'text-slate-300 hover:text-white hover:bg-white/5'
