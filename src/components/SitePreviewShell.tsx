@@ -52,9 +52,9 @@ export const SitePreviewShell: React.FC<SitePreviewShellProps> = ({
   };
 
   return (
-    <div className="site-preview-shell min-h-screen h-[100dvh] bg-[#050811] flex flex-col overflow-x-clip">
+    <div className="site-preview-shell relative min-h-screen h-[100dvh] bg-[#050811] flex flex-col overflow-x-clip">
       {/* Fixed navigation pinned to the very top of the mobile viewport */}
-      <div className="site-preview-toolbar fixed inset-x-0 top-0 z-50 h-11 bg-[#070B15]/95 backdrop-blur-xl border-b border-white/12 px-1.5 sm:px-3 flex flex-nowrap items-center gap-1">
+      <div className="site-preview-toolbar absolute inset-x-0 top-0 z-50 h-11 bg-[#070B15]/95 backdrop-blur-xl border-b border-white/12 px-1.5 sm:px-3 flex flex-nowrap items-center gap-1">
         <button
           type="button"
           onClick={onBackToModels}
