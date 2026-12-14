@@ -997,9 +997,14 @@ footer .krya-footer-wave {
 /* Ondas luminosas em movimento acima do rótulo do layout escolhido no CTA final. */
 .krya-layout-wave-wrap { isolation: isolate; padding-top: 2px; }
 .krya-layout-wave {
-  width: min( min(82vw, 520px), 100%);
+  /* A onda atravessa toda a largura visível, de uma borda à outra. */
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  max-width: none;
   height: 42px;
-  margin-bottom: 8px;
+  margin: 0 0 8px;
+  transform: translateX(-50%);
   overflow: hidden;
   opacity: .95;
   filter: drop-shadow(0 0 8px rgba(96,165,250,.28));
