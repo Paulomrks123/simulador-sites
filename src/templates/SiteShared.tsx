@@ -895,7 +895,7 @@ export const FinalConversionSection: React.FC<{
       <motion.button
         type="button"
         onClick={onClick}
-        className="btn-metallic-3d krya-final-cta-button inline-flex min-h-[76px] w-full max-w-[620px] items-center justify-center gap-4 rounded-full px-7 py-5 text-xl font-bold text-white sm:min-h-[92px] sm:text-2xl"
+        className="btn-metallic-3d krya-final-cta-button -mt-3 inline-flex min-h-[76px] w-full max-w-[620px] items-center justify-center gap-4 rounded-full px-7 py-5 text-xl font-bold text-white sm:min-h-[92px] sm:text-2xl"
         {...(reduceMotion ? {} : { whileHover: { scale: 1.025 } })}
         {...(reduceMotion ? {} : { whileTap: { scale: 0.98 } })}
         initial={reduceMotion ? false : { opacity: 0, y: 18 }}
