@@ -17,15 +17,16 @@ export const WhatsAppActionModal: React.FC<WhatsAppActionModalProps> = ({
 }) => {
   const [contactName, setContactName] = useState('');
   const activeNumber = useMemo(() => getActiveWhatsAppNumber(), []);
+  const hasRequiredBusinessData = Boolean(companyName.trim() && categoryName.trim());
   const message = [
     'Olá! Gostei do modelo de site apresentado na KRYA.',
-    `Meu nome: ${contactName.trim()}`,
-    `Nome da empresa: ${companyName.trim() || 'Minha Empresa'}`,
-    `Nicho escolhido: ${categoryName || 'Ainda não escolhido'}`,
-    `Modelo escolhido: ${modelLabel || 'Interesse inicial KRYA'}`,
+    `Nome do cliente: ${contactName.trim()}`,
+    `Nome da empresa: ${companyName.trim()}`,
+    `Nicho escolhido: ${categoryName.trim()}`,
+    `Modelo escolhido: ${modelLabel.trim()}`,
     'Gostaria de solicitar a criação do meu site personalizado.',
   ].join('\n');
-  const whatsappUrl = contactName.trim()
+  const whatsappUrl = contactName.trim() && hasRequiredBusinessData
     ? buildWhatsAppUrl(activeNumber, message)
     : null;
 
@@ -76,12 +77,15 @@ export const WhatsAppActionModal: React.FC<WhatsAppActionModalProps> = ({
                   maxLength={80}
                   className="min-h-12 w-full rounded-xl border border-slate-500/50 bg-[#111c2e] px-4 py-3 text-base text-white outline-none placeholder:text-slate-400 focus:border-[#8fb5ef] focus:ring-2 focus:ring-[#8fb5ef]/20"
                 />
-                <p className="text-xs text-slate-300">Os dados do site e do layout serão preenchidos automaticamente.</p>
+                <p className="text-xs text-slate-300">Empresa, nicho e modelo serão incluídos automaticamente na mensagem.</p>
+                {!hasRequiredBusinessData && (
+                  <p className="text-xs text-amber-300">Volte e informe o nome da empresa e escolha um nicho antes de enviar.</p>
+                )}
               </div>
               {activeNumber ? (
                 <button
                   type="submit"
-                  disabled={!contactName.trim()}
+                  disabled={!contactName.trim() || !hasRequiredBusinessData}
                   className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#34e879] to-[#19c964] px-5 py-3 text-sm font-bold text-[#052313] shadow-[0_10px_28px_-8px_rgba(34,197,94,.35)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <MessageCircle className="h-5 w-5" />
