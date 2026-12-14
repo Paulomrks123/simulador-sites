@@ -833,15 +833,31 @@ export const FinalConversionSection: React.FC<{
   return (
   <section className="krya-final-cta relative isolate overflow-hidden text-center px-4 sm:px-6 py-20 sm:py-24 lg:py-28" style={{ background: 'linear-gradient(180deg, #0A162B 0%, #081225 48%, #070D1B 100%)', color: '#F8FAFC' }}>
     <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center">
-      <motion.p
-        className="mb-8 text-base font-semibold tracking-wide text-blue-200 sm:mb-9 sm:text-xl lg:text-2xl"
-        initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-        {...(reduceMotion ? {} : { whileInView: { opacity: 1, y: 0 } })}
-        viewport={{ once: true, amount: 0.5 }}
-        transition={{ duration: 0.65 }}
-      >
-        Layout selecionado: {layoutLabel}
-      </motion.p>
+      <div className="krya-layout-wave-wrap relative mb-8 flex flex-col items-center sm:mb-9">
+        <div className="krya-layout-wave" aria-hidden="true">
+          <svg viewBox="0 0 520 54" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="krya-layout-wave-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#60A5FA" stopOpacity="0" />
+                <stop offset="28%" stopColor="#93C5FD" stopOpacity=".95" />
+                <stop offset="58%" stopColor="#E5C76B" stopOpacity=".95" />
+                <stop offset="100%" stopColor="#60A5FA" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <path className="krya-layout-wave-line krya-layout-wave-line-a" d="M-20 28 C35 4 75 4 130 28 S225 52 280 28 S375 4 430 28 S510 52 550 24" />
+            <path className="krya-layout-wave-line krya-layout-wave-line-b" d="M-20 31 C35 51 75 51 130 31 S225 10 280 31 S375 51 430 31 S510 10 550 34" />
+          </svg>
+        </div>
+        <motion.p
+          className="relative z-10 text-base font-semibold tracking-wide text-blue-200 sm:text-xl lg:text-2xl"
+          initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+          {...(reduceMotion ? {} : { whileInView: { opacity: 1, y: 0 } })}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.65 }}
+        >
+          Layout selecionado: {layoutLabel}
+        </motion.p>
+      </div>
 
       <motion.h2
         className="krya-final-title mb-7 max-w-5xl text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl"
