@@ -422,7 +422,7 @@ export const ParallaxLayer: React.FC<ParallaxLayerProps> = ({
   );
   const scale = useTransform(smoothProgress, [0, 1], scaleRange ?? [1, 1]);
 
-  if (isStaticThumbnail || prefersReduced) {
+  if (isStaticThumbnail || prefersReduced || isCompactViewport) {
     return (
       <div ref={ref} className={className} style={style}>
         {children}
@@ -511,7 +511,7 @@ export const HeroParallaxLayer: React.FC<HeroMultiLayerParallaxProps> = ({
   const combinedY = useTransform([scrollY, cursorY], ([sy, cy]: number[]) => (sy ?? 0) + (cy ?? 0));
   const combinedX = useTransform([scrollX, cursorX], ([sx, cx]: number[]) => (sx ?? 0) + (cx ?? 0));
 
-  if (isStaticThumbnail || prefersReduced) {
+  if (isStaticThumbnail || prefersReduced || isCompactViewport) {
     return (
       <div className={className} style={style}>
         {children}
