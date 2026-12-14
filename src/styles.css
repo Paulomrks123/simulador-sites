@@ -1020,3 +1020,73 @@ footer .krya-footer-wave {
 @media (prefers-reduced-motion: reduce) {
   .krya-layout-wave svg, .krya-layout-wave-line { animation: none !important; }
 }
+
+
+/* Botões WhatsApp: acabamento metálico 3D em verde-escuro com brilho móvel. */
+.btn-metallic-3d {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #F0FFF6 !important;
+  background: linear-gradient(180deg, #35A875 0%, #087A4B 42%, #055B39 100%);
+  border: 1px solid rgba(167, 243, 208, .32);
+  box-shadow:
+    0 4px 0 #03452E,
+    0 10px 30px -5px rgba(3, 92, 57, .58),
+    inset 0 1px 0 rgba(255, 255, 255, .34),
+    inset 0 -1px 0 rgba(0, 30, 18, .42);
+  transition: transform .1s ease, box-shadow .1s ease, filter .2s ease;
+}
+.btn-metallic-3d > * {
+  position: relative;
+  z-index: 2;
+}
+.btn-metallic-3d::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: -50%;
+  left: -70%;
+  width: 70%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,.28) 50%, transparent 100%);
+  transform: rotate(30deg);
+  opacity: 0;
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-metallic-3d:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.12);
+    box-shadow:
+      0 6px 0 #03452E,
+      0 15px 40px -5px rgba(3, 92, 57, .68),
+      inset 0 1px 0 rgba(255, 255, 255, .4);
+  }
+  .btn-metallic-3d:hover:not(:disabled)::after {
+    opacity: 1;
+    animation: krya-metallic-shimmer .8s forwards;
+  }
+}
+.btn-metallic-3d:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    0 0 0 #03452E,
+    inset 0 2px 5px rgba(0, 25, 15, .38);
+}
+.btn-metallic-3d:focus-visible {
+  outline: 2px solid #86EFAC;
+  outline-offset: 3px;
+}
+.btn-metallic-3d:disabled {
+  filter: saturate(.55);
+  box-shadow: 0 2px 0 #03452E, inset 0 1px 0 rgba(255,255,255,.2);
+}
+@keyframes krya-metallic-shimmer {
+  from { transform: translateX(-35%) rotate(30deg); }
+  to { transform: translateX(260%) rotate(30deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-metallic-3d { transition: none; }
+  .btn-metallic-3d:hover:not(:disabled)::after { animation: none; }
+}
