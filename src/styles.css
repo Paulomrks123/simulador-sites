@@ -1046,7 +1046,7 @@ footer .krya-footer-wave {
 
 /* Mais respiro após o CTA final no preview mobile, incluindo a área segura do aparelho. */
 @media (max-width: 767px) {
-  .site-preview-frame .krya-final-cta {
+  .site-preview-frame .site-demo-shell section.krya-final-cta {
     padding-bottom: calc(7rem + env(safe-area-inset-bottom));
   }
 }
