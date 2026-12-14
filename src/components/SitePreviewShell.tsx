@@ -91,7 +91,7 @@ export const SitePreviewShell: React.FC<SitePreviewShellProps> = ({
 
         {/* Switch between the 3 ready models */}
         <div
-          className="flex items-center gap-1 p-1 rounded-lg bg-[#04070E] border border-white/10 overflow-x-auto krya-scrollbar min-w-0 max-w-[144px] min-[360px]:max-w-[178px] sm:max-w-none"
+          className="flex items-center gap-1 p-1 rounded-lg bg-[#04070E] border border-white/10 overflow-x-auto krya-scrollbar min-w-0 max-w-[112px] max-[359px]:max-w-[92px] min-[360px]:max-w-[178px] sm:max-w-none"
           role="tablist"
           aria-label="Escolher modelo pronto"
         >
@@ -181,7 +181,7 @@ export const SitePreviewShell: React.FC<SitePreviewShellProps> = ({
           className={`@container ${VIEWPORT_WIDTHS[viewportMode]} transition-[max-width] duration-300 ${
             viewportMode === 'desktop'
               ? 'min-h-full'
-              : 'rounded-2xl overflow-x-clip border border-white/15 shadow-2xl max-h-[calc(100vh-104px)] overflow-y-auto krya-scrollbar'
+              : 'rounded-2xl overflow-x-clip border border-white/15 shadow-2xl max-h-[calc(100vh-104px)] max-h-[calc(100dvh-104px)] min-h-[min(60dvh,480px)] overflow-y-auto overscroll-contain krya-scrollbar'
           }`}
         >
           <ScrollContainerProvider
