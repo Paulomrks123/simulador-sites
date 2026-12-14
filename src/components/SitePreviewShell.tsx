@@ -172,13 +172,13 @@ export const SitePreviewShell: React.FC<SitePreviewShellProps> = ({
 
       {/* Interactive Preview Stage */}
       <div
-        className={`flex-1 flex justify-center ${
+        className={`w-full min-w-0 flex-1 flex justify-center items-start ${
           viewportMode === 'desktop' ? '' : 'py-6 px-3 bg-[#04070E]'
         }`}
       >
         <div
           ref={previewScrollRef}
-          className={`@container ${VIEWPORT_WIDTHS[viewportMode]} transition-[max-width] duration-300 ${
+          className={`@container relative mx-auto min-w-0 max-w-full ${VIEWPORT_WIDTHS[viewportMode]} transition-[max-width] duration-300 ${
             viewportMode === 'desktop'
               ? 'min-h-full'
               : 'site-preview-frame rounded-2xl overflow-x-clip border border-white/15 shadow-2xl overflow-y-auto overscroll-contain krya-scrollbar'
