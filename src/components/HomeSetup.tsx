@@ -36,7 +36,7 @@ interface HomeSetupProps {
   onCompanyAddressChange: (addr: string) => void;
   selectedCategoryId: CategoryId | null;
   onSelectCategory: (id: CategoryId) => void;
-  onRequestWhatsApp: () => void;
+  onRequestWhatsApp: (categoryId: CategoryId) => void;
   isLoadingCategory: boolean;
 }
 
@@ -94,6 +94,22 @@ export const HomeSetup: React.FC<HomeSetupProps> = ({
       document.removeEventListener('keydown', onKeyDown);
     };
   }, [nicheOpen]);
+
+  const handleWhatsAppRequest = () => {
+    if (!companyName.trim()) {
+      setNameError(true);
+      inputRef.current?.focus();
+      return;
+    }
+    setNameError(false);
+    if (!draftCategoryId) {
+      setNicheError(true);
+      setNicheOpen(true);
+      return;
+    }
+    setNicheError(false);
+    onRequestWhatsApp(draftCategoryId);
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -413,7 +429,7 @@ export const HomeSetup: React.FC<HomeSetupProps> = ({
 
                     <button
                       type="button"
-                      onClick={onRequestWhatsApp}
+                      onClick={handleWhatsAppRequest}
                       className="btn-metallic-3d w-full sm:w-auto min-w-[190px] min-h-[38px] px-4 py-1.5 rounded-full text-white text-sm font-bold inline-flex items-center justify-center gap-2"
                     >
                       <MessageCircle className="w-4 h-4 shrink-0" />
