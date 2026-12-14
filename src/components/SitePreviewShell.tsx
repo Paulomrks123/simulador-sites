@@ -54,24 +54,25 @@ export const SitePreviewShell: React.FC<SitePreviewShellProps> = ({
   return (
     <div className="site-preview-shell min-h-screen bg-[#050811] flex flex-col overflow-x-clip">
       {/* Compact Simulator Bar (stays <= 15% mobile height) */}
-      <div className="site-preview-toolbar sticky top-0 z-40 min-h-14 h-auto bg-[#070B15]/92 backdrop-blur-xl border-b border-white/12 px-2 sm:px-3 py-1.5 flex items-center gap-2">
+      <div className="site-preview-toolbar sticky top-0 z-40 min-h-14 bg-[#070B15]/92 backdrop-blur-xl border-b border-white/12 px-2 sm:px-3 py-1.5 flex items-center gap-2">
         <button
           type="button"
           onClick={onBackToModels}
-          className="inline-flex items-center gap-1 min-h-[38px] px-2 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-slate-200 whitespace-nowrap shrink-0 transition-colors"
+          className="inline-flex items-center gap-1.5 min-h-[38px] px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-slate-200 whitespace-nowrap shrink-0 transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Voltar</span>
         </button>
 
         <div
-          className="flex flex-1 items-center justify-center gap-1 p-1 rounded-lg bg-[#04070E] border border-white/10 min-w-0"
+          className="flex flex-1 items-center gap-0.5 p-1 rounded-lg bg-[#04070E] border border-white/10 min-w-0"
           role="tablist"
           aria-label="Escolher modelo de site"
         >
           {(['moderno', 'premium', 'minimalista'] as ModelStyleId[]).map((styleKey) => {
             const m = bundle.models[styleKey];
             const active = activeStyle === styleKey;
+            const label = styleKey === 'moderno' ? 'Moderno' : styleKey === 'premium' ? 'Premium' : 'Minimalista';
             return (
               <button
                 key={styleKey}
@@ -79,13 +80,13 @@ export const SitePreviewShell: React.FC<SitePreviewShellProps> = ({
                 role="tab"
                 aria-selected={active}
                 onClick={() => onSelectStyle(styleKey)}
-                className={`flex-1 min-w-0 px-1.5 sm:px-3 py-2 rounded-md text-[10px] min-[380px]:text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-all ${
+                className={`flex-1 min-w-0 px-1 py-2 rounded-md text-[10px] min-[380px]:text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-all ${
                   active
                     ? 'bg-gradient-to-r from-[#E5C76B] to-[#C8A130] text-[#050811] shadow-sm'
                     : 'text-slate-300 hover:text-white hover:bg-white/5'
                 }`}
               >
-                {m.styleLabel}
+                {label}
               </button>
             );
           })}
