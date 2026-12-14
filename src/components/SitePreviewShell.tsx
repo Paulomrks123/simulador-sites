@@ -123,7 +123,7 @@ export const SitePreviewShell: React.FC<SitePreviewShellProps> = ({
               type="button"
               onClick={() => setViewportMode('desktop')}
               title="Visualização Desktop"
-              className={`p-1.5 rounded-md transition-colors ${
+              className={`p-1.5 max-[359px]:p-1 rounded-md transition-colors ${
                 viewportMode === 'desktop' ? 'bg-white/15 text-white' : 'text-slate-400 hover:text-white'
               }`}
               aria-label="Desktop"
@@ -145,7 +145,7 @@ export const SitePreviewShell: React.FC<SitePreviewShellProps> = ({
               type="button"
               onClick={() => setViewportMode('mobile375')}
               title="Visualização Celular (375px)"
-              className={`inline-flex items-center gap-1 px-1.5 py-1 rounded-md text-[10px] font-mono transition-colors ${
+              className={`inline-flex items-center gap-1 px-1.5 max-[359px]:px-1 py-1 rounded-md text-[10px] font-mono transition-colors ${
                 viewportMode === 'mobile375' ? 'bg-white/15 text-white' : 'text-slate-400 hover:text-white'
               }`}
               aria-label="Celular 375px"
@@ -181,7 +181,7 @@ export const SitePreviewShell: React.FC<SitePreviewShellProps> = ({
           className={`@container ${VIEWPORT_WIDTHS[viewportMode]} transition-[max-width] duration-300 ${
             viewportMode === 'desktop'
               ? 'min-h-full'
-              : 'rounded-2xl overflow-x-clip border border-white/15 shadow-2xl max-h-[calc(100vh-104px)] max-h-[calc(100dvh-104px)] min-h-[min(60dvh,480px)] overflow-y-auto overscroll-contain krya-scrollbar'
+              : 'site-preview-frame rounded-2xl overflow-x-clip border border-white/15 shadow-2xl overflow-y-auto overscroll-contain krya-scrollbar'
           }`}
         >
           <ScrollContainerProvider
