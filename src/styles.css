@@ -899,3 +899,64 @@ body {
     min-height: 3rem;
   }
 }
+
+
+/* CENTRALIZAÇÃO DEFINITIVA DAS PÁGINAS DE EXEMPLO.
+   Evita deslocamento lateral causado por largura intrínseca, transformações
+   de camadas animadas e containers de preview em telas estreitas ou largas. */
+.site-preview-shell {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+}
+.site-preview-shell > div:nth-child(2) {
+  width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+  justify-content: center;
+}
+.site-preview-frame {
+  position: relative;
+  left: auto;
+  right: auto;
+  margin-inline: auto;
+  min-width: 0;
+  max-width: 100%;
+}
+.site-demo-shell {
+  position: relative;
+  inset-inline: auto;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin-inline: auto;
+  overflow-x: clip;
+}
+.site-demo-shell > header,
+.site-demo-shell > section,
+.site-demo-shell > footer,
+.site-demo-shell > div {
+  min-width: 0;
+  max-width: 100%;
+}
+.site-demo-shell .mx-auto {
+  margin-inline: auto;
+}
+.site-demo-shell [data-cinematic-photo="true"],
+.site-demo-shell [data-cinematic-photo="true"] img {
+  max-width: 100%;
+}
+@media (max-width: 767px) {
+  .site-preview-shell > div:nth-child(2) {
+    padding-inline: max(.5rem, env(safe-area-inset-left)) max(.5rem, env(safe-area-inset-right));
+  }
+  .site-preview-frame {
+    width: min(100%, 100vw - 1rem);
+  }
+  .site-demo-shell {
+    width: 100%;
+    margin-inline: 0;
+  }
+}
