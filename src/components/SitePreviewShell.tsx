@@ -52,7 +52,7 @@ export const SitePreviewShell: React.FC<SitePreviewShellProps> = ({
   };
 
   return (
-    <div className="site-preview-shell min-h-screen bg-[#050811] flex flex-col overflow-x-clip pt-11">
+    <div className="site-preview-shell min-h-screen h-[100dvh] bg-[#050811] flex flex-col overflow-x-clip">
       {/* Fixed navigation pinned to the very top of the mobile viewport */}
       <div className="site-preview-toolbar fixed inset-x-0 top-0 z-50 h-11 bg-[#070B15]/95 backdrop-blur-xl border-b border-white/12 px-1.5 sm:px-3 flex flex-nowrap items-center gap-1">
         <button
@@ -94,11 +94,11 @@ export const SitePreviewShell: React.FC<SitePreviewShellProps> = ({
 
       {/* Interactive Preview Stage */}
       <div
-        className="site-preview-stage w-full min-w-0 flex-1 flex justify-center items-start bg-[#04070E] px-2 py-3"
+        className="site-preview-stage w-full min-w-0 flex-1 flex justify-center items-stretch bg-[#04070E] px-0 py-0"
       >
         <div
           ref={previewScrollRef}
-          className="@container site-preview-frame relative mx-auto w-full max-w-[375px] min-w-0 rounded-2xl overflow-x-hidden border border-white/15 shadow-2xl overflow-y-auto overscroll-contain krya-scrollbar"
+          className="@container site-preview-frame relative mx-auto h-full w-full max-w-[375px] min-w-0 rounded-none sm:rounded-2xl overflow-x-hidden border-x border-white/15 shadow-2xl overflow-y-auto overscroll-contain krya-scrollbar"
         >
           <ScrollContainerProvider
             containerRef={previewScrollRef}
