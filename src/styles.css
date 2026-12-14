@@ -983,9 +983,22 @@ footer .krya-footer-wave {
   animation: none;
 }
 .krya-footer-wave path { transform-origin: center; }
-.krya-footer-wave-back { fill: rgba(212, 175, 55, .16); animation: krya-wave-float 7s ease-in-out infinite alternate; }
-.krya-footer-wave-front { fill: #070A10; animation: krya-wave-float 9s ease-in-out infinite alternate-reverse; }
-@keyframes krya-wave-float { from { transform: translateY(-3px); } to { transform: translateY(3px); } }
+.krya-footer-wave-back {
+  fill: rgba(212, 175, 55, .16);
+  animation: krya-wave-right 11s ease-in-out infinite alternate;
+}
+.krya-footer-wave-front {
+  fill: #070A10;
+  animation: krya-wave-left 9s ease-in-out infinite alternate;
+}
+@keyframes krya-wave-right {
+  from { transform: translate(-18px, -3px); }
+  to { transform: translate(18px, 3px); }
+}
+@keyframes krya-wave-left {
+  from { transform: translate(18px, 3px); }
+  to { transform: translate(-18px, -3px); }
+}
 @media (prefers-reduced-motion: reduce) {
   .krya-footer-wave svg, .krya-footer-wave path { animation: none !important; }
 }
