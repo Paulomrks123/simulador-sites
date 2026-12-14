@@ -157,16 +157,14 @@ export const HomeSetup: React.FC<HomeSetupProps> = ({
           >
             <motion.div
               className="relative isolate"
-              animate={reduceMotion ? undefined : {
-                filter: ['drop-shadow(0 0 0px rgba(229,154,56,0))', 'drop-shadow(0 0 18px rgba(229,154,56,.18))', 'drop-shadow(0 0 0px rgba(229,154,56,0))'],
-              }}
+              {...(reduceMotion ? {} : { animate: { filter: ['drop-shadow(0 0 0px rgba(229,154,56,0))', 'drop-shadow(0 0 18px rgba(229,154,56,.18))', 'drop-shadow(0 0 0px rgba(229,154,56,0))'] } })}
               transition={reduceMotion ? { duration: 0 } : { duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
             >
               <motion.span
                 aria-hidden="true"
                 className="pointer-events-none absolute -inset-x-8 top-1/2 -z-10 h-20 -translate-y-1/2 rounded-full blur-3xl"
                 style={{ background: 'radial-gradient(ellipse, rgba(229,154,56,.18) 0%, rgba(212,175,55,.07) 42%, transparent 72%)' }}
-                animate={reduceMotion ? undefined : { opacity: [.28, .72, .28], scale: [.92, 1.08, .92] }}
+                {...(reduceMotion ? {} : { animate: { opacity: [.28, .72, .28], scale: [.92, 1.08, .92] } })}
                 transition={reduceMotion ? { duration: 0 } : { duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
               />
               <KineticHeadline
@@ -184,7 +182,7 @@ export const HomeSetup: React.FC<HomeSetupProps> = ({
                 className="mx-auto mt-3 block h-px w-24 sm:w-32"
                 style={{ background: 'linear-gradient(90deg, transparent, #E5A044, #F7D98B, #E5A044, transparent)' }}
                 initial={reduceMotion ? false : { scaleX: 0, opacity: 0 }}
-                animate={reduceMotion ? undefined : { scaleX: [0, 1, 1], opacity: [0, .9, .55] }}
+                {...(reduceMotion ? {} : { animate: { scaleX: [0, 1, 1], opacity: [0, .9, .55] } })}
                 transition={reduceMotion ? { duration: 0 } : { duration: 1.25, delay: .55, ease: CINEMATIC_EASE }}
               />
             </motion.div>
