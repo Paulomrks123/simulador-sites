@@ -1042,6 +1042,15 @@ footer .krya-footer-wave {
 }
 
 
+
+
+/* Mais respiro após o CTA final no preview mobile, incluindo a área segura do aparelho. */
+@media (max-width: 767px) {
+  .site-preview-frame .krya-final-cta {
+    padding-bottom: calc(7rem + env(safe-area-inset-bottom));
+  }
+}
+
 /* Botões WhatsApp: acabamento metálico 3D em verde-escuro com brilho móvel. */
 .btn-metallic-3d {
   position: relative;
