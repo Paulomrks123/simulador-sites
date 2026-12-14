@@ -1,10 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import {
-  ArrowLeft,
-  Monitor,
-  Tablet,
-  Smartphone,
-} from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
+import { ArrowLeft } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { CategoryBundle, ModelStyleId } from '../types/simulator';
 import { ModernoTemplate } from '../templates/ModernoTemplate';
@@ -18,8 +13,6 @@ import {
   ScrollProgressHorizon,
 } from './CinematicMotion';
 
-type ViewportMode = 'desktop' | 'tablet' | 'mobile375' | 'mobile320';
-
 interface SitePreviewShellProps {
   bundle: CategoryBundle;
   activeStyle: ModelStyleId;
@@ -29,13 +22,6 @@ interface SitePreviewShellProps {
   onRequestWhatsApp: (modelLabel: string) => void;
 }
 
-const VIEWPORT_WIDTHS: Record<ViewportMode, string> = {
-  desktop: 'w-full',
-  tablet: 'w-full max-w-[768px]',
-  mobile375: 'w-full max-w-[375px]',
-  mobile320: 'w-full max-w-[320px]',
-};
-
 export const SitePreviewShell: React.FC<SitePreviewShellProps> = ({
   bundle,
   activeStyle,
@@ -44,18 +30,13 @@ export const SitePreviewShell: React.FC<SitePreviewShellProps> = ({
   onBackToModels,
   onRequestWhatsApp,
 }) => {
-  const [viewportMode, setViewportMode] = useState<ViewportMode>('desktop');
   const previewScrollRef = useRef<HTMLDivElement>(null);
   const activeModel = bundle.models[activeStyle];
   const modelLabel = `Modelo ${Number(activeModel.modelNumber)}: ${activeModel.styleLabel}`;
 
   useEffect(() => {
-    if (viewportMode === 'desktop') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else if (previewScrollRef.current) {
-      previewScrollRef.current.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  }, [activeStyle, viewportMode]);
+    previewScrollRef.current?.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+  }, [activeStyle]);
 
   const renderTemplate = () => {
     const props = {
@@ -117,84 +98,26 @@ export const SitePreviewShell: React.FC<SitePreviewShellProps> = ({
           })}
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
-          <div className="flex items-center gap-1 p-1 rounded-lg bg-[#04070E] border border-white/10">
-            <button
-              type="button"
-              onClick={() => setViewportMode('desktop')}
-              title="Visualização Desktop"
-              className={`p-1.5 max-[359px]:p-1 rounded-md transition-colors ${
-                viewportMode === 'desktop' ? 'bg-white/15 text-white' : 'text-slate-400 hover:text-white'
-              }`}
-              aria-label="Desktop"
-            >
-              <Monitor className="w-3.5 h-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewportMode('tablet')}
-              title="Visualização Tablet (768px)"
-              className={`p-1.5 rounded-md transition-colors ${
-                viewportMode === 'tablet' ? 'bg-white/15 text-white' : 'text-slate-400 hover:text-white'
-              }`}
-              aria-label="Tablet 768px"
-            >
-              <Tablet className="w-3.5 h-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewportMode('mobile375')}
-              title="Visualização Celular (375px)"
-              className={`inline-flex items-center gap-1 px-1.5 max-[359px]:px-1 py-1 rounded-md text-[10px] font-mono transition-colors ${
-                viewportMode === 'mobile375' ? 'bg-white/15 text-white' : 'text-slate-400 hover:text-white'
-              }`}
-              aria-label="Celular 375px"
-            >
-              <Smartphone className="w-3.5 h-3.5" />
-              <span>375</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewportMode('mobile320')}
-              title="Visualização Celular Compacto (320px)"
-              className={`inline-flex items-center gap-1 px-1.5 py-1 rounded-md text-[10px] font-mono transition-colors ${
-                viewportMode === 'mobile320' ? 'bg-white/15 text-white' : 'text-slate-400 hover:text-white'
-              }`}
-              aria-label="Celular 320px"
-            >
-              <span>320</span>
-            </button>
-          </div>
 
-
-        </div>
       </div>
 
       {/* Interactive Preview Stage */}
       <div
-        className={`w-full min-w-0 flex-1 flex justify-center items-start ${
-          viewportMode === 'desktop' ? '' : 'py-6 px-3 bg-[#04070E]'
-        }`}
+        className="site-preview-stage w-full min-w-0 flex-1 flex justify-center items-start bg-[#04070E] px-2 py-3"
       >
         <div
           ref={previewScrollRef}
-          className={`@container relative mx-auto min-w-0 max-w-full ${VIEWPORT_WIDTHS[viewportMode]} transition-[max-width] duration-300 ${
-            viewportMode === 'desktop'
-              ? 'min-h-full'
-              : 'site-preview-frame rounded-2xl overflow-x-clip border border-white/15 shadow-2xl overflow-y-auto overscroll-contain krya-scrollbar'
-          }`}
+          className="@container site-preview-frame relative mx-auto w-full max-w-[375px] min-w-0 rounded-2xl overflow-x-hidden border border-white/15 shadow-2xl overflow-y-auto overscroll-contain krya-scrollbar"
         >
           <ScrollContainerProvider
-            containerRef={viewportMode === 'desktop' ? undefined : previewScrollRef}
+            containerRef={previewScrollRef}
           >
-            {viewportMode === 'desktop' && (
-              <ScrollProgressHorizon
-                accentGradient={`linear-gradient(90deg, ${activeModel.palette.accentBg}, #E5C76B)`}
-              />
-            )}
+            <ScrollProgressHorizon
+              accentGradient={`linear-gradient(90deg, ${activeModel.palette.accentBg}, #E5C76B)`}
+            />
             <AnimatePresence mode="wait">
               <motion.div
-                key={`${activeStyle}-${viewportMode}`}
+                key={activeStyle}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
