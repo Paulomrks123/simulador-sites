@@ -848,32 +848,6 @@ export const FinalConversionSection: React.FC<{
   const reduceMotion = useReducedMotion();
   return (
   <section className="krya-final-cta relative isolate overflow-hidden text-center px-4 sm:px-6 py-20 sm:py-24 lg:py-28" style={{ background: 'linear-gradient(180deg, #0A162B 0%, #081225 48%, #070D1B 100%)', color: '#F8FAFC' }}>
-    {/* Divisor de três linhas fluidas, alongadas e em movimento contínuo. */}
-    <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-10 sm:h-12 overflow-hidden" aria-hidden="true">
-      <motion.svg
-        viewBox="0 0 2880 60"
-        preserveAspectRatio="none"
-        className="absolute inset-0 h-full w-[200%]"
-        animate={reduceMotion ? { x: '0%' } : { x: ['0%', '-50%'] }}
-        transition={reduceMotion ? { duration: 0 } : { duration: 15, repeat: Infinity, ease: 'linear' }}
-      >
-        <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M0 16 C180 -1 300 -1 480 16 S780 33 960 16 S1260 -1 1440 16"
-            stroke="#FFFFFF" strokeWidth="1.45" opacity="0.95" />
-          <path d="M1440 16 C1620 -1 1740 -1 1920 16 S2220 33 2400 16 S2700 -1 2880 16"
-            stroke="#FFFFFF" strokeWidth="1.45" opacity="0.95" />
-          <path d="M0 27 C180 10 300 10 480 27 S780 44 960 27 S1260 10 1440 27"
-            stroke="#8CCBFF" strokeWidth="1.7" opacity="0.95" />
-          <path d="M1440 27 C1620 10 1740 10 1920 27 S2220 44 2400 27 S2700 10 2880 27"
-            stroke="#8CCBFF" strokeWidth="1.7" opacity="0.95" />
-          <path d="M0 38 C180 21 300 21 480 38 S780 55 960 38 S1260 21 1440 38"
-            stroke="#B9E2FF" strokeWidth="1.2" opacity="0.62" />
-          <path d="M1440 38 C1620 21 1740 21 1920 38 S2220 55 2400 38 S2700 21 2880 38"
-            stroke="#B9E2FF" strokeWidth="1.2" opacity="0.62" />
-        </g>
-      </motion.svg>
-    </div>
-
     <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center">
       <motion.p
         className="mb-8 text-base font-semibold tracking-wide text-blue-200 sm:mb-9 sm:text-xl lg:text-2xl"
