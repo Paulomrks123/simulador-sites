@@ -120,9 +120,10 @@ function Index() {
               onCompanyAddressChange={setCompanyAddress}
               selectedCategoryId={selectedCategoryId}
               onSelectCategory={handleSelectCategory}
-              onRequestWhatsApp={() =>
-                handleOpenWhatsApp('Atendimento inicial KRYA')
-              }
+              onRequestWhatsApp={(categoryId) => {
+                setSelectedCategoryId(categoryId);
+                handleOpenWhatsApp('Atendimento inicial KRYA');
+              }}
               isLoadingCategory={isLoadingCategory}
             />
           </motion.div>
@@ -169,7 +170,7 @@ function Index() {
       <WhatsAppActionModal
         isOpen={whatsAppModal.open}
         onClose={() => setWhatsAppModal((prev) => ({ ...prev, open: false }))}
-        companyName={companyName.trim() || 'Não informado'}
+        companyName={companyName.trim()}
         categoryName={activeCategoryName}
         modelLabel={whatsAppModal.modelLabel}
       />
