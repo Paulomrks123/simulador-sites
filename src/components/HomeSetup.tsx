@@ -114,7 +114,7 @@ export const HomeSetup: React.FC<HomeSetupProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#070705] text-[#F5EFE3] flex flex-col relative overflow-x-clip">
+    <div className="krya-home-setup min-h-screen bg-[#070705] text-[#F5EFE3] flex flex-col relative overflow-x-clip">
       <ScrollProgressHorizon
         accentGradient="linear-gradient(90deg, #D98A2B, #E5C76B, #3B82F6)"
       />
@@ -127,7 +127,7 @@ export const HomeSetup: React.FC<HomeSetupProps> = ({
       <main className="relative z-10 flex-1 flex items-center justify-center">
         <HeroDepthStage
           stageRef={heroRef}
-          className="relative w-full max-w-[1440px] mx-auto krya-safe-px py-4 sm:py-7 lg:py-9 flex flex-col items-center"
+          className="relative w-full max-w-[1440px] mx-auto krya-safe-px py-3 sm:py-5 lg:py-6 flex flex-col items-center"
         >
           {/* Plane 1 & 2: Subtle 5-plane ambient radial depth behind center stack */}
           <HeroParallaxLayer
@@ -153,7 +153,7 @@ export const HomeSetup: React.FC<HomeSetupProps> = ({
             heroRef={heroRef}
             depthSpeed={-18}
             cursorFactor={7}
-            className="relative z-10 text-center max-w-xl mx-auto space-y-2 sm:space-y-2.5 mb-4 sm:mb-5"
+            className="relative z-10 text-center max-w-xl mx-auto space-y-1.5 sm:space-y-2 mb-3 sm:mb-4"
           >
             <motion.div
               className="relative isolate"
@@ -174,12 +174,12 @@ export const HomeSetup: React.FC<HomeSetupProps> = ({
                 className="relative font-semibold tracking-tight leading-[1.06] text-[#F5EFE3] max-w-md mx-auto"
                 style={{
                   fontFamily: 'var(--font-serif-editorial)',
-                  fontSize: 'clamp(1.8rem, 4.2vw, 3rem)',
+                  fontSize: 'clamp(1.45rem, 3.4vw, 2.45rem)',
                 }}
               />
               <motion.span
                 aria-hidden="true"
-                className="mx-auto mt-3 block h-px w-24 sm:w-32"
+                className="mx-auto mt-2 block h-px w-20 sm:w-28"
                 style={{ background: 'linear-gradient(90deg, transparent, #E5A044, #F7D98B, #E5A044, transparent)' }}
                 initial={reduceMotion ? false : { scaleX: 0, opacity: 0 }}
                 {...(reduceMotion ? {} : { animate: { scaleX: [0, 1, 1], opacity: [0, .9, .55] } })}
@@ -189,7 +189,7 @@ export const HomeSetup: React.FC<HomeSetupProps> = ({
 
             <HeroEntrance delay={0.14}>
               <p
-                className="text-sm sm:text-lg font-semibold leading-snug text-[#E59228] max-w-lg mx-auto"
+                className="text-[13px] sm:text-base font-semibold leading-snug text-[#E59228] max-w-lg mx-auto"
                 style={{ fontFamily: 'var(--font-display)' }}
               >
                 Veja como sua empresa pode se apresentar na internet com três sites profissionais já prontos.
@@ -202,13 +202,13 @@ export const HomeSetup: React.FC<HomeSetupProps> = ({
             heroRef={heroRef}
             depthSpeed={16}
             cursorFactor={12}
-            className="relative z-20 w-full max-w-[420px] sm:max-w-[460px] mx-auto"
+            className="relative z-20 w-full max-w-[390px] sm:max-w-[430px] mx-auto"
           >
             <HeroEntrance delay={0.22} withBlur={false}>
               <Interactive3DStage intensity={2.2} glowColor="rgba(229, 199, 107, 0.14)">
                 <form
                   onSubmit={handleSubmit}
-                  className="relative rounded-[20px] bg-gradient-to-b from-[#131310]/95 to-[#0B0B09]/98 backdrop-blur-xl border border-[#C7B284]/25 p-4 sm:p-5 shadow-[0_24px_64px_-24px_rgba(0,0,0,0.9)] space-y-3"
+                  className="krya-home-card relative rounded-[18px] bg-gradient-to-b from-[#131310]/95 to-[#0B0B09]/98 backdrop-blur-xl border border-[#C7B284]/25 p-3.5 sm:p-4 shadow-[0_20px_52px_-24px_rgba(0,0,0,0.9)] space-y-2.5"
                 >
                   {/* Top Golden Rim Hairline */}
                   <div
@@ -246,7 +246,7 @@ export const HomeSetup: React.FC<HomeSetupProps> = ({
                       placeholder="Digite o nome da sua empresa."
                       maxLength={60}
                       autoFocus
-                      className={`w-full min-h-[42px] px-3 sm:px-3.5 py-2.5 rounded-xl bg-[#070706] border text-base text-[#FAF5EB] placeholder:text-[#787163] outline-none transition-all ${
+                      className={`krya-home-field w-full min-h-[38px] px-3 py-2 rounded-lg bg-[#070706] border text-sm text-[#FAF5EB] placeholder:text-[#787163] outline-none transition-all ${
                         nameError
                           ? 'border-amber-400 ring-2 ring-amber-400/25'
                           : 'border-white/[0.12] focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20'
@@ -274,7 +274,7 @@ export const HomeSetup: React.FC<HomeSetupProps> = ({
                       onChange={(e) => onCompanyAddressChange(e.target.value)}
                       placeholder="Ex.: Rua das Flores, 123"
                       maxLength={80}
-                      className="w-full min-h-[48px] px-3.5 sm:px-4 py-3 rounded-xl bg-[#070706] border border-white/[0.12] text-base text-[#FAF5EB] placeholder:text-[#787163] outline-none focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 transition-all"
+                      className="krya-home-field w-full min-h-[40px] px-3 py-2 rounded-lg bg-[#070706] border border-white/[0.12] text-sm text-[#FAF5EB] placeholder:text-[#787163] outline-none focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 transition-all"
                     />
                   </div>
 
@@ -289,7 +289,7 @@ export const HomeSetup: React.FC<HomeSetupProps> = ({
                       onClick={() => setNicheOpen((prev) => !prev)}
                       aria-haspopup="listbox"
                       aria-expanded={nicheOpen}
-                      className={`w-full min-h-[48px] px-3.5 sm:px-4 py-3 rounded-xl bg-[#070706] border flex items-center justify-between gap-3 text-left transition-all ${
+                      className={`krya-home-field w-full min-h-[40px] px-3 py-2 rounded-lg bg-[#070706] border flex items-center justify-between gap-3 text-left transition-all ${
                         nicheError
                           ? 'border-amber-400 ring-2 ring-amber-400/25'
                           : nicheOpen
@@ -303,12 +303,12 @@ export const HomeSetup: React.FC<HomeSetupProps> = ({
                             <span className="text-[#E5C76B] shrink-0">
                               {CATEGORY_ICONS[selectedEntry.id]}
                             </span>
-                            <span className="text-base text-[#FAF5EB] font-medium truncate">
+                            <span className="text-sm text-[#FAF5EB] font-medium truncate">
                               {selectedEntry.name}
                             </span>
                           </>
                         ) : (
-                          <span className="text-base text-[#787163] truncate">
+                          <span className="text-sm text-[#787163] truncate">
                             Clique para escolher o nicho
                           </span>
                         )}
@@ -380,14 +380,14 @@ export const HomeSetup: React.FC<HomeSetupProps> = ({
                   </div>
 
                   {/* Primary Deep Metallic Glossy CTA */}
-                  <div className="pt-1 space-y-3">
+                  <div className="pt-0.5 space-y-2">
                     <motion.button
                       type="submit"
                       disabled={isLoadingCategory}
                       whileHover={{ scale: 1.01 }}
                       whileTap={{ scale: 0.98 }}
                       transition={{ duration: 0.15, ease: CINEMATIC_EASE }}
-                      className="krya-metallic-cta w-full min-h-[46px] px-4 py-3 rounded-2xl border border-[#6E97E0]/45 text-white text-sm sm:text-base font-semibold inline-flex items-center justify-center gap-2.5 shadow-[0_14px_34px_-10px_rgba(37,99,235,0.45)]"
+                      className="krya-metallic-cta w-full min-h-[40px] px-3.5 py-2 rounded-xl border border-[#6E97E0]/45 text-white text-sm font-semibold inline-flex items-center justify-center gap-2.5 shadow-[0_14px_34px_-10px_rgba(37,99,235,0.45)]"
                       style={{
                         background:
                           'linear-gradient(180deg, #2B4C88 0%, #16305E 52%, #0D1E3F 100%)',
@@ -404,7 +404,7 @@ export const HomeSetup: React.FC<HomeSetupProps> = ({
                   </div>
 
                   {/* Secondary WhatsApp Shortcut */}
-                  <div className="pt-2 space-y-3.5 text-center">
+                  <div className="pt-1 space-y-2 text-center">
                     <div className="flex items-center gap-3 text-xs text-[#7D7566]">
                       <span className="flex-1 h-px bg-white/10" aria-hidden="true" />
                       <span>Prefere uma mãozinha?</span>
@@ -414,7 +414,7 @@ export const HomeSetup: React.FC<HomeSetupProps> = ({
                     <button
                       type="button"
                       onClick={onRequestWhatsApp}
-                      className="krya-metallic-cta w-full sm:w-auto min-w-[210px] min-h-[42px] px-5 py-2 rounded-full bg-gradient-to-r from-[#34EA80] to-[#1EC860] text-[#051F0E] text-sm font-bold inline-flex items-center justify-center gap-2 shadow-[0_10px_28px_-8px_rgba(34,197,94,0.45)]"
+                      className="krya-metallic-cta w-full sm:w-auto min-w-[190px] min-h-[38px] px-4 py-1.5 rounded-full bg-gradient-to-r from-[#34EA80] to-[#1EC860] text-[#051F0E] text-sm font-bold inline-flex items-center justify-center gap-2 shadow-[0_10px_28px_-8px_rgba(34,197,94,0.45)]"
                     >
                       <MessageCircle className="w-4 h-4 shrink-0" />
                       <span>Falar no WhatsApp</span>
