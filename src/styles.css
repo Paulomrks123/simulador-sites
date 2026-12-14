@@ -992,3 +992,31 @@ footer .krya-footer-wave {
 @media (min-width: 640px) {
   .krya-footer-wave { height: 76px; }
 }
+
+
+/* Ondas luminosas em movimento acima do rótulo do layout escolhido no CTA final. */
+.krya-layout-wave-wrap { isolation: isolate; padding-top: 2px; }
+.krya-layout-wave {
+  width: min( min(82vw, 520px), 100%);
+  height: 42px;
+  margin-bottom: 8px;
+  overflow: hidden;
+  opacity: .95;
+  filter: drop-shadow(0 0 8px rgba(96,165,250,.28));
+  pointer-events: none;
+}
+.krya-layout-wave svg { display: block; width: 200%; height: 100%; overflow: visible; animation: krya-layout-wave-travel 8s linear infinite; }
+.krya-layout-wave-line {
+  fill: none;
+  stroke: url(#krya-layout-wave-gradient);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.krya-layout-wave-line-a { animation: krya-layout-wave-flow 3.8s ease-in-out infinite alternate; }
+.krya-layout-wave-line-b { opacity: .52; stroke-width: 1.5; animation: krya-layout-wave-flow 4.6s ease-in-out infinite alternate-reverse; }
+@keyframes krya-layout-wave-travel { from { transform: translateX(-25%); } to { transform: translateX(-50%); } }
+@keyframes krya-layout-wave-flow { from { transform: translateY(-4px); } to { transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .krya-layout-wave svg, .krya-layout-wave-line { animation: none !important; }
+}
