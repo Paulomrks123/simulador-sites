@@ -65,7 +65,7 @@ export const SitePreviewShell: React.FC<SitePreviewShellProps> = ({
         </button>
 
         <div
-          className="flex flex-1 items-center gap-0.5 p-1 rounded-lg bg-[#04070E] border border-white/10 min-w-0"
+          className="flex flex-1 items-center gap-1 p-1 rounded-lg bg-[#04070E] border border-white/10 min-w-0 -translate-y-0.5"
           role="tablist"
           aria-label="Escolher modelo de site"
         >
@@ -79,7 +79,7 @@ export const SitePreviewShell: React.FC<SitePreviewShellProps> = ({
                 role="tab"
                 aria-selected={active}
                 onClick={() => onSelectStyle(styleKey)}
-                className={`flex-1 min-w-0 px-1 py-2 rounded-md text-[10px] min-[380px]:text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-all ${
+                className={`flex-1 min-w-0 px-1.5 py-2.5 rounded-md text-[11px] min-[380px]:text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
                   active
                     ? 'bg-gradient-to-r from-[#E5C76B] to-[#C8A130] text-[#050811] shadow-sm'
                     : 'text-slate-300 hover:text-white hover:bg-white/5'
